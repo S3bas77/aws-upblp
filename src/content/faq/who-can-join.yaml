@@ -1,8 +1,8 @@
-order: 2
+order: 3
 onHome: true
 question:
-  pt: Quem pode participar?
-  en: Who can join?
+  es: "¿Tengo que estudiar una carrera de tecnología?"
+  en: "Do I have to study a technology degree?"
 answer:
-  pt: Qualquer pessoa com 18 anos ou mais. Não precisa estudar na UEPA, nem fazer curso de tecnologia. Recebemos estudantes de outras instituições e profissionais.
-  en: Anyone aged 18 or older. You do not need to study at UEPA or be in a technology course. Students from other institutions and professionals are welcome.
+  es: "No. La nube sirve para negocios, diseño, datos, ciencia y mucho más. Un buen equipo necesita miradas distintas."
+  en: "No. The cloud is useful for business, design, data, science and much more. A good team needs different points of view."

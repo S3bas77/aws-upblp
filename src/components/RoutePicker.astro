@@ -1,0 +1,248 @@
+---
+import chip from '../assets/brand/chip.svg?raw';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import type { Shape } from '../lib/shapes.ts';
+import Glyph from './Glyph.astro';
+
+/** Elige qué construir y la pista conecta los servicios. Funciona sin JavaScript. */
+interface Props {
+  locale: Locale;
+}
+
+const t = useTexts(Astro.props.locale).home;
+const SHAPES_BY_ROUTE: Shape[][] = [
+  ['punto', 'arco', 'mitades'],
+  ['medio', 'nodo', 'cinco'],
+  ['mitades', 'hueso', 'estrella'],
+  ['mitades', 'tres', 'anillo'],
+];
+const TILES = ['bg-purple', 'bg-lilac', 'bg-green'];
+---
+
+<div class="picker">
+  <fieldset>
+    <legend class="sr-only">{t.routeLegend}</legend>
+    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {
+        t.routes.map(({ name }, index) => (
+          <label class="choice">
+            <input type="radio" name="route" value={index} checked={index === 0} class="sr-only" />
+            <span aria-hidden="true">0{index + 1}</span>
+            {name}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div aria-live="polite">
+    {
+      t.routes.map(({ project, text, nodes }, route) => (
+        <div class="panel">
+          <div class="max-w-[46ch]">
+            <h3 class="text-heading">{project}</h3>
+            <p class="mt-2 text-soft">{text}</p>
+          </div>
+          <ol class="chain">
+            {nodes.map((node, index) => (
+              <li style={`--step:${index}`}>
+                <span class="wire" aria-hidden="true" />
+                <span class:list={['node text-night', TILES[index]]}>
+                  <Glyph shape={SHAPES_BY_ROUTE[route]?.[index] ?? 'punto'} />
+                </span>
+                <span class="label">
+                  <b class="block font-mono text-lg leading-tight">{node.name}</b>
+                  <span class="text-sm text-soft">{node.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <span class="core" aria-hidden="true" set:html={chip} />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .choice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--color-purple);
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    cursor: pointer;
+    transition:
+      background-color 160ms,
+      color 160ms;
+  }
+
+  .choice span {
+    color: var(--color-purple);
+  }
+
+  .choice:hover {
+    background: var(--color-dusk);
+  }
+
+  .choice:has(:checked) {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: var(--color-night);
+  }
+
+  .choice:has(:checked) span {
+    color: inherit;
+  }
+
+  .choice:has(:focus-visible) {
+    outline: 3px solid var(--color-cream);
+    outline-offset: 3px;
+  }
+
+  .panel {
+    display: none;
+    margin-top: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--color-dusk);
+  }
+
+  .picker:has(.choice:nth-child(1) :checked) .panel:nth-child(1),
+  .picker:has(.choice:nth-child(2) :checked) .panel:nth-child(2),
+  .picker:has(.choice:nth-child(3) :checked) .panel:nth-child(3),
+  .picker:has(.choice:nth-child(4) :checked) .panel:nth-child(4) {
+    display: grid;
+  }
+
+  .panel {
+    grid-template: "text" "core" "chain" / 1fr;
+    gap: 2rem 0;
+  }
+
+  .panel > :first-child {
+    grid-area: text;
+  }
+
+  .core {
+    grid-area: core;
+    width: 6rem;
+    color: var(--color-cream);
+  }
+
+  .chain {
+    grid-area: chain;
+    margin-top: -2rem;
+    padding-left: 1rem;
+  }
+
+  .chain li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    align-items: center;
+    column-gap: 1rem;
+  }
+
+  .wire {
+    position: relative;
+    grid-column: 1 / -1;
+    width: 4px;
+    height: 2.5rem;
+    margin-left: 1.875rem;
+    overflow: hidden;
+    background: var(--color-purple);
+  }
+
+  .wire::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-green);
+    animation: flow-down 2.4s linear calc(var(--step) * 0.8s) infinite backwards;
+  }
+
+  .node {
+    width: 4rem;
+    animation: pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--step) * 160ms) backwards;
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0) rotate(-90deg);
+    }
+  }
+
+  @keyframes flow-down {
+    0% {
+      transform: translateY(-100%);
+    }
+
+    34%,
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes flow-right {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    34%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .panel {
+      grid-template: "text text" "core chain" / 8rem 1fr;
+      align-items: start;
+    }
+
+    .core {
+      width: 8rem;
+    }
+
+    .chain {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 0;
+      padding: 0;
+    }
+
+    .chain li {
+      grid-template-columns: 1fr 6rem;
+      align-items: center;
+      gap: 0.75rem 0;
+      padding-top: 1rem;
+    }
+
+    .wire {
+      grid-column: auto;
+      width: auto;
+      height: 4px;
+      margin: 0;
+    }
+
+    .wire::after {
+      animation-name: flow-right;
+    }
+
+    .node {
+      width: 6rem;
+    }
+
+    .label {
+      grid-column: 1 / -1;
+      justify-self: end;
+      width: 9rem;
+      margin-right: -1.5rem;
+      text-align: center;
+    }
+  }
+</style>

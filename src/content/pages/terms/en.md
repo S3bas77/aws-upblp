@@ -1,23 +1,19 @@
 ---
 title: Terms of use
-description: How you may use the content and code of the AWS Student Builder Group UEPA site, and what the open licenses leave out.
-updated: 2026-12-11
+description: How you can use the content and code of the AWS Student Builder Group UPB La Paz site, and what the open licenses leave out.
+updated: 2026-12-29
 ---
 
 ## Content and code
 
-This site's code uses the MIT license, and its texts use the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license. You may copy, adapt and redistribute them as long as you credit AWS Student Builder Group UEPA.
+The code uses the MIT license. This site is based on the open project of [AWS Student Builder Group UEPA](https://github.com/aws-uepa/aws-uepa.github.io), whose texts use the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license and were translated and adapted.
 
-The licenses do not cover photos of people, the group's logo, the UEPA mark or Amazon Web Services trademarks. Using those requires permission from their owners.
+The licenses do not include photos of people, the group's logo, the UPB mark or the trademarks of Amazon Web Services.
 
 ## Accuracy
 
-We keep the information up to date, but dates, venues and third-party benefits may change. Before traveling to an event, check its Meetup page. For AWS benefits, the rules published by AWS apply.
+Dates, places and third-party benefits may change. Before going to an event, check its registration page. For AWS benefits, the rules published by AWS apply.
 
 ## Events
 
-By registering for an event, you accept our [Code of Conduct](/en/code-of-conduct) and the [AWS event terms](https://aws.amazon.com/events/terms/).
-
-## Contact
-
-Questions about these terms: [awscc.uepa@gmail.com](mailto:awscc.uepa@gmail.com).
+By taking part in an event you accept our [Code of Conduct](/en/code-of-conduct) and the [AWS event terms](https://aws.amazon.com/events/terms/).

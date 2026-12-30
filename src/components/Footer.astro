@@ -1,21 +1,25 @@
 ---
-import logo from '../assets/brand/logo.svg?url';
+import { getCollection } from 'astro:content';
+import logo from '../assets/brand/logo-cream.svg?url';
 import { useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { ROUTES, type RouteKey } from '../i18n/routes.ts';
-import { site } from '../lib/site.ts';
+import { COMMUNITY_LINKS, site } from '../lib/site.ts';
+import Mosaic from './Mosaic.astro';
+import SocialIcon from './SocialIcon.astro';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const { nav, footer, home } = useTexts(locale);
+const { nav, footer } = useTexts(locale);
 const { university, address } = site;
-const pages = [
+const hasTeam = (await getCollection('team')).length > 0;
+const pages: RouteKey[] = [
   'about',
   'events',
-  'team',
+  ...(hasTeam ? (['team'] as const) : []),
   'builderCenter',
   'startGroup',
   'faq',
@@ -23,76 +27,56 @@ const pages = [
   'conduct',
   'privacy',
   'terms',
-] as const satisfies RouteKey[];
+];
 const community = [
-  ['Meetup', site.links.meetup],
-  ['WhatsApp', site.links.whatsapp],
-  ['Instagram', site.links.instagram],
-  ['LinkedIn', site.links.linkedin],
-  ['YouTube', site.links.youtube],
-  ['GitHub', site.links.github],
-  [footer.drive, site.links.drive],
-] as const;
+  { name: 'AWS Builder Center', url: site.links.builderCenter },
+  ...(site.links.drive ? [{ name: footer.drive, url: site.links.drive }] : []),
+];
+const linkClass = 'inline-block py-1 text-soft hover:text-green hover:underline';
 ---
 
 <footer class="border-t border-line">
-  <div class="frame grid lg:grid-cols-[20rem_1fr]">
-    <img
-      src={logo}
-      alt={home.logoAlt}
-      width="720"
-      height="720"
-      loading="lazy"
-      class="aspect-square w-full max-w-80 lg:max-w-none"
-    />
-    <div class="pad grid content-between gap-10 py-10 lg:border-l lg:border-line">
-      <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
-        <div class="col-span-2 sm:col-span-1">
-          <h2 class="mb-3">{footer.pages}</h2>
-          <ul class="columns-2 gap-6 text-[0.9375rem] sm:columns-1 xl:columns-2">
-            {
-              pages.map((key) => (
-                <li class="break-inside-avoid">
-                  <a href={ROUTES[key][locale]} class="inline-block py-1 text-soft hover:text-white hover:underline">
-                    {nav[key]}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div>
-          <h2 class="mb-3">{footer.community}</h2>
-          <ul class="text-[0.9375rem]">
-            {
-              community.map(([name, url]) => (
-                <li>
-                  <a href={url} class="inline-block py-1 text-soft hover:text-white hover:underline">
-                    {name}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div>
-          <h2 class="mb-3">{footer.contact}</h2>
-          <address class="text-[0.9375rem] text-soft not-italic">
-            <a href={`mailto:${site.email}`} class="inline-block py-1 break-all hover:text-white hover:underline">
-              {site.email}
-            </a>
-            <p class="mt-2">
-              {university.shortName}, {university.campus}<br />
-              {address.street}<br />
-              {address.city}, {address.region}
-            </p>
-          </address>
-        </div>
+  <Mosaic seed="footer-upb" columns={24} rows={1} density={0.8} class="h-10 w-full sm:h-14" />
+  <div class="frame pad grid gap-12 py-14 lg:grid-cols-[24rem_1fr] lg:gap-20">
+    <img src={logo} alt={footer.logoAlt} width="684" height="240" loading="lazy" class="h-auto w-full max-w-96" />
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[2fr_1fr_1fr]">
+      <div class="col-span-2 sm:col-span-1">
+        <h2 class="mb-3 text-purple">{footer.pages}</h2>
+        <ul class="columns-2 gap-6 text-[0.9375rem]">
+          {pages.map((key) => <li class="break-inside-avoid"><a href={ROUTES[key][locale]} class={linkClass}>{nav[key]}</a></li>)}
+        </ul>
       </div>
-      <div class="grid max-w-[75ch] gap-2 text-sm text-soft">
-        <p>{footer.disclaimer}</p>
-        <p>{footer.license} {footer.trademark}</p>
+      <div>
+        <h2 class="mb-3 text-purple">{footer.community}</h2>
+        <ul class="text-[0.9375rem]">
+          {
+            COMMUNITY_LINKS.map(({ name, url }) => (
+              <li>
+                <a href={url} class="inline-flex items-center gap-2.5 py-1 text-soft hover:text-green hover:underline">
+                  <SocialIcon name={name} class="size-5" />
+                  {name}
+                </a>
+              </li>
+            ))
+          }
+          {community.map(({ name, url }) => <li><a href={url} class={linkClass}>{name}</a></li>)}
+        </ul>
       </div>
+      <div>
+        <h2 class="mb-3 text-purple">{footer.contact}</h2>
+        <address class="text-[0.9375rem] text-soft not-italic">
+          {site.email && <a href={`mailto:${site.email}`} class:list={[linkClass, 'break-all']}>{site.email}</a>}
+          <p>
+            {university.name}<br />
+            {address.street && <>{address.street}<br /></>}
+            {address.city}, Bolivia
+          </p>
+        </address>
+      </div>
+    </div>
+    <div class="grid max-w-[80ch] gap-2 text-sm text-soft lg:col-span-2">
+      <p>{footer.disclaimer}</p>
+      <p>{footer.license} {footer.trademark}</p>
     </div>
   </div>
 </footer>

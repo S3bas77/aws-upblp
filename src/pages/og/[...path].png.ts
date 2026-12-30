@@ -26,13 +26,16 @@ async function listCards(): Promise<Card[]> {
     const proseTitle = (page: string) =>
       prose.find(({ id }) => id === `${page}/${locale}`)?.data.title ?? page;
     return [
-      { path: ROUTES.home[locale], title: t.home.title },
+      {
+        path: ROUTES.home[locale],
+        title: `${t.home.titleStart} ${t.home.titleAccent} ${t.home.titleEnd}`,
+      },
       { path: ROUTES.events[locale], title: t.events.metaTitle },
       { path: ROUTES.team[locale], title: t.team.title },
       { path: ROUTES.faq[locale], title: t.faq.title },
       { path: ROUTES.links[locale], title: t.links.title },
       { path: ROUTES.startGroup[locale], title: t.startGroup.title, color: 'green' },
-      { path: ROUTES.builderCenter[locale], title: t.builderCenter.title, color: 'blue' },
+      { path: ROUTES.builderCenter[locale], title: t.builderCenter.title, color: 'lilac' },
       ...(['about', 'conduct', 'privacy', 'terms'] as const).map((page) => ({
         path: ROUTES[page][locale],
         title: proseTitle(page),
@@ -48,7 +51,7 @@ async function listCards(): Promise<Card[]> {
 }
 
 export const getStaticPaths = (async () => [
-  { params: { path: '404' }, props: { path: '/404', title: useTexts('pt').notFound.title } },
+  { params: { path: '404' }, props: { path: '/404', title: useTexts('es').notFound.title } },
   ...(await listCards()).map((card) => ({ params: { path: toParam(card.path) }, props: card })),
 ]) satisfies GetStaticPaths;
 

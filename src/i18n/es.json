@@ -1,0 +1,355 @@
+{
+  "nav": {
+    "label": "Navegación principal",
+    "open": "Menú",
+    "skip": "Ir al contenido",
+    "home": "Inicio",
+    "about": "Nosotros",
+    "events": "Eventos",
+    "team": "Equipo",
+    "faq": "Preguntas",
+    "startGroup": "Crea un SBG",
+    "builderCenter": "Beneficios",
+    "links": "Enlaces y QR",
+    "conduct": "Código de Conducta",
+    "privacy": "Privacidad",
+    "terms": "Términos de uso",
+    "switch": "English",
+    "join": "Únete"
+  },
+  "home": {
+    "pause": "Pausar el movimiento",
+    "resume": "Reanudar el movimiento",
+    "metaTitle": "AWS Student Builder Group UPB La Paz, el primer SBG de Bolivia",
+    "metaDescription": "El primer AWS Student Builder Group de Bolivia. Estudiantes de la UPB en La Paz que aprenden, enseñan y construyen en la nube con AWS.",
+    "definition": "AWS Student Builder Group UPB La Paz es la comunidad de estudiantes de la Universidad Privada Boliviana que aprende y enseña computación en la nube con AWS. Es el primer AWS Student Builder Group de Bolivia.",
+    "tag": "primer sbg de bolivia",
+    "titleStart": "Construimos",
+    "titleAccent": "la nube",
+    "titleEnd": "desde La Paz",
+    "lead": "Somos estudiantes de la UPB que aprenden AWS haciendo: charlas, talleres y hackathons a 3.600 metros de altura.",
+    "join": "Únete al grupo",
+    "seeFormats": "Mira lo que hacemos",
+    "tickerLabel": "Formatos del grupo",
+    "claimTag": "quiénes somos",
+    "claim": "A 3.600 metros, la nube nos queda más cerca. Por eso abrimos en la UPB el *primer AWS Student Builder Group de Bolivia*: un lugar para romper cosas, volver a armarlas y *construir en comunidad*.",
+    "factsTitle": "El grupo en datos",
+    "facts": [
+      { "value": "1.º", "label": "AWS Student Builder Group de Bolivia" },
+      { "value": "3.600 m", "label": "sobre el nivel del mar, más cerca de la nube" },
+      { "value": "8", "label": "formatos para aprender y enseñar" },
+      { "value": "0", "label": "experiencia necesaria para empezar" }
+    ],
+    "formatsTag": "qué hacemos",
+    "formatsTitle": "Ocho formas de subir a la nube",
+    "formatsHint": "Desliza para ver todos",
+    "next": "Próximo evento",
+    "agendaTag": "agenda",
+    "agendaTitle": "Lo próximo se está compilando",
+    "agendaText": "Estamos armando el calendario. Únete y te avisamos cuando abramos inscripciones.",
+    "agendaLines": [
+      "buscando sala en el campus",
+      "confirmando speakers",
+      "preparando laboratorios",
+      "falta una sola cosa: tú"
+    ],
+    "eventsTitle": "Lo que ya hicimos",
+    "allEvents": "Ver todos los eventos",
+    "routeTag": "tu ruta",
+    "routeTitle": "¿Qué quieres construir?",
+    "routeText": "Elige un camino y mira qué servicios de AWS se conectan en un primer proyecto.",
+    "routeLegend": "Elige un camino",
+    "routes": [
+      {
+        "name": "Una web",
+        "project": "Publica tu portafolio",
+        "text": "Tu sitio en línea, rápido y con HTTPS, sin administrar ni un servidor.",
+        "nodes": [
+          { "name": "Route 53", "text": "tu dominio" },
+          { "name": "CloudFront", "text": "entrega rápida" },
+          { "name": "S3", "text": "tus archivos" }
+        ]
+      },
+      {
+        "name": "Una app",
+        "project": "Arma una API sin servidores",
+        "text": "Un backend que atiende pedidos, guarda datos y se apaga solo cuando nadie lo usa.",
+        "nodes": [
+          { "name": "API Gateway", "text": "la puerta" },
+          { "name": "Lambda", "text": "tu código" },
+          { "name": "DynamoDB", "text": "los datos" }
+        ]
+      },
+      {
+        "name": "Algo con IA",
+        "project": "Crea un asistente de estudio",
+        "text": "Sube tus apuntes y hazle preguntas a un modelo que responde con ellos.",
+        "nodes": [
+          { "name": "S3", "text": "tus apuntes" },
+          { "name": "Lambda", "text": "el puente" },
+          { "name": "Bedrock", "text": "el modelo" }
+        ]
+      },
+      {
+        "name": "Algo con datos",
+        "project": "Explora datos abiertos",
+        "text": "Haz preguntas en SQL a archivos sueltos y conviértelas en un tablero.",
+        "nodes": [
+          { "name": "S3", "text": "los datos" },
+          { "name": "Athena", "text": "consultas SQL" },
+          { "name": "QuickSight", "text": "el tablero" }
+        ]
+      }
+    ],
+    "galleryTag": "así se vive",
+    "galleryTitle": "La comunidad en fotos",
+    "photoSlot": "[FOTO]",
+    "photoSlotHint": "Agrega una en src/content/gallery",
+    "rewardsTag": "road to certification",
+    "rewardsTitle": "12 meses de Skill Builder premium, gratis",
+    "rewardsText": "Para estudiantes con matrícula verificada en AWS Builder Center.",
+    "rewardsLink": "Ver los beneficios",
+    "startTag": "que no seamos los únicos",
+    "startTitle": "Lleva un SBG a tu universidad",
+    "startDeadline": "Postulaciones hasta el {date}.",
+    "startText": "Te contamos qué pide AWS y cómo postular.",
+    "startLink": "Cómo empezar",
+    "highlightsTitle": "Hasta dónde llegamos",
+    "source": "Fuente: {name}",
+    "projectsTitle": "Proyectos abiertos",
+    "projectsText": "Hechos por gente del grupo. Úsalos, cópialos, mejóralos.",
+    "openProject": "Abrir",
+    "seeCode": "Ver el código",
+    "teamTitle": "Quiénes lo hacen posible",
+    "teamLink": "Conoce al equipo",
+    "faqTag": "preguntas",
+    "faqTitle": "Lo que todos preguntan",
+    "faqLink": "Ver todas las preguntas",
+    "joinTag": "únete",
+    "joinTitle": "Conéctate al grupo",
+    "joinText": "No importa tu carrera ni cuánto sepas de la nube. Trae curiosidad, nosotros ponemos los cables.",
+    "joinSoon": "Muy pronto compartiremos aquí nuestros canales. Mientras tanto, crea tu cuenta gratuita en AWS Builder Center.",
+    "joinBuilder": "Crear cuenta en Builder Center"
+  },
+  "events": {
+    "metaTitle": "Eventos de AWS en La Paz, Bolivia",
+    "metaDescription": "Agenda e historial de charlas, talleres, hackathons y sesiones de certificación del AWS Student Builder Group UPB La Paz.",
+    "title": "Eventos",
+    "intro": "Charlas, talleres, hackathons y todo lo que se nos ocurra conectar.",
+    "upcoming": "Próximos",
+    "past": "Ya pasaron",
+    "none": "Todavía no hay eventos publicados. Únete para enterarte del próximo.",
+    "online": "En línea",
+    "registrations": "{count} inscripciones en Meetup",
+    "date": "Fecha",
+    "time": "Hora",
+    "timeRange": "{start} a {end}",
+    "timeStart": "Desde las {start}",
+    "place": "Lugar",
+    "audience": "Público",
+    "map": "Abrir el mapa",
+    "register": "Ver e inscribirse en Meetup",
+    "seeOnMeetup": "Ver la página en Meetup",
+    "officialSite": "Sitio oficial del evento",
+    "photos": "Fotos",
+    "back": "Todos los eventos",
+    "roles": {
+      "organizer": "Organizado por el grupo",
+      "co-organizer": "Organizado junto a otras comunidades",
+      "supporter": "Evento de la comunidad, con apoyo del grupo"
+    },
+    "types": {
+      "charla": {
+        "tag": "charla",
+        "title": "Charlas",
+        "text": "Alguien que ya lo hizo te cuenta cómo, sin humo y con demos."
+      },
+      "workshop": {
+        "tag": "workshop",
+        "title": "Talleres",
+        "text": "Abres la laptop, entras a la consola y sales con algo funcionando."
+      },
+      "hackathon": {
+        "tag": "hackathon",
+        "title": "Hackathons",
+        "text": "Un reto, un equipo y pocas horas. Aquí las ideas se vuelven prototipos."
+      },
+      "ia": {
+        "tag": "ia",
+        "title": "Sesiones de IA",
+        "text": "Modelos, agentes y servicios de IA en AWS, para usarlos y entenderlos."
+      },
+      "certification": {
+        "tag": "road to certification",
+        "title": "Ruta a la certificación",
+        "text": "Estudiar, practicar y rendir. En grupo cuesta menos."
+      },
+      "reinvent": {
+        "tag": "re:invent",
+        "title": "re:Invent recap",
+        "text": "Los anuncios del año de AWS, resumidos y explicados en La Paz."
+      },
+      "news": {
+        "tag": "aws news",
+        "title": "Noticias de AWS",
+        "text": "Qué salió, por qué importa y qué puedes probar hoy mismo."
+      },
+      "comunidad": {
+        "tag": "comunidad",
+        "title": "Comunidad",
+        "text": "Encuentros para conocerse, compartir y conectar con otros grupos."
+      }
+    },
+    "details": "Ver programa e inscripción"
+  },
+  "team": {
+    "metaTitle": "El equipo del AWS Student Builder Group UPB La Paz",
+    "metaDescription": "Conoce a los estudiantes que organizan el AWS Student Builder Group UPB La Paz, el primer SBG de Bolivia, y qué hace cada uno.",
+    "title": "Quiénes lo hacen posible",
+    "intro": "Estudiantes de la UPB que organizan el primer SBG de Bolivia.",
+    "soon": "Muy pronto te presentamos a todo el equipo.",
+    "certifications": "Certificaciones",
+    "profileOn": "{name} en {network}"
+  },
+  "faq": {
+    "metaTitle": "Preguntas sobre el AWS Student Builder Group UPB La Paz",
+    "metaDescription": "Quién puede participar, si necesitas saber AWS, cómo unirte y cómo colaborar con el AWS Student Builder Group de la UPB en La Paz.",
+    "title": "Preguntas",
+    "intro": "Lo que conviene saber antes de tu primer evento."
+  },
+  "links": {
+    "metaTitle": "Enlaces y QR del AWS Student Builder Group UPB La Paz",
+    "metaDescription": "Códigos QR y enlaces del grupo para abrir durante los eventos: Builder Center, redes, comunidad y encuestas de la sesión.",
+    "title": "Enlaces y QR",
+    "intro": "Apunta con la cámara del celular o toca un nombre.",
+    "qrAlt": "Código QR de {name}",
+    "items": {
+      "builderCenter": {
+        "name": "AWS Builder Center",
+        "text": "Crea tu cuenta gratuita y entra a la comunidad oficial."
+      },
+      "meetup": { "name": "Meetup", "text": "Agenda e inscripción a los eventos." },
+      "whatsapp": { "name": "WhatsApp", "text": "Avisos, dudas y conversación del día a día." },
+      "instagram": { "name": "Instagram", "text": "Fotos, anuncios y noticias." },
+      "eventSurvey": {
+        "name": "Encuesta de AWS",
+        "text": "Encuesta oficial del evento. En el nombre del grupo escribe: {officialName}."
+      },
+      "satisfactionSurvey": {
+        "name": "Encuesta del grupo",
+        "text": "Cuéntanos qué te pareció el evento de hoy."
+      }
+    }
+  },
+  "startGroup": {
+    "metaTitle": "Cómo crear un AWS Student Builder Group en tu universidad",
+    "metaDescription": "Requisitos, plazo, beneficios y pasos para liderar un AWS Student Builder Group en Bolivia, explicados por el primer SBG del país.",
+    "title": "Lleva un SBG a tu universidad",
+    "lede": "Fuimos los primeros en Bolivia y no queremos ser los únicos. Cualquier estudiante de educación superior puede postular, sin experiencia previa en AWS.",
+    "deadlineTitle": "Postulaciones abiertas",
+    "deadlineText": "Para crear un grupo nuevo, envía tu postulación hasta el {date}, 23:59 hora del Pacífico. En Bolivia, eso es a las {time} del día siguiente.",
+    "closedText": "Las postulaciones de la última convocatoria cerraron el {date}. Revisa la página oficial para la siguiente.",
+    "apply": "Postular",
+    "official": "Leer la convocatoria oficial",
+    "requirementsTitle": "Qué pide AWS",
+    "requirements": [
+      { "value": "18+", "label": "años, con matrícula en educación superior" },
+      { "value": "12 meses", "label": "de estudios por delante, como mínimo" },
+      { "value": "6 eventos", "label": "al año, como mínimo" },
+      { "value": "1 equipo", "label": "y el reconocimiento de tu institución" }
+    ],
+    "requirementsNote": "Quienes lideran también escriben artículos en AWS Builder Center y preparan a su sucesor.",
+    "benefitsTitle": "Qué recibes",
+    "benefits": {
+      "credits": "Créditos de AWS y vouchers de certificación",
+      "learning": "Una licencia de estudio de QA.com",
+      "swag": "Insignias y puntos para canjear por swag",
+      "network": "Un contacto en AWS que te apoya y una red de líderes en otros países"
+    },
+    "stepsTitle": "Paso a paso",
+    "steps": [
+      {
+        "title": "Revisa si ya existe un grupo",
+        "text": "Busca tu institución en AWS Builder Center. Si ya hay grupo, habla con sus líderes para sumarte."
+      },
+      {
+        "title": "Crea tu cuenta en Builder Center",
+        "text": "Es gratuita y te identifica en los programas de AWS para estudiantes. Aprovecha para verificar tu matrícula."
+      },
+      {
+        "title": "Envía tu postulación",
+        "text": "Explica por qué quieres liderar el grupo y qué planeas hacer en el campus."
+      },
+      {
+        "title": "Arma tu equipo",
+        "text": "Mientras esperas, habla con compañeros y docentes sobre salas y fechas."
+      }
+    ],
+    "checkedOn": "Información verificada en la página oficial de AWS el {date}."
+  },
+  "builderCenter": {
+    "metaTitle": "AWS Builder Center para estudiantes: qué recibes",
+    "metaDescription": "Cómo funciona AWS Student Rewards: 12 meses de Skill Builder premium, créditos y un voucher de certificación para estudiantes verificados.",
+    "title": "Ser estudiante tiene premio",
+    "lede": "La cuenta de AWS Builder Center es gratuita. Con la matrícula verificada, abre el programa Student Rewards.",
+    "create": "Crear mi cuenta",
+    "verify": "Verificar mi matrícula",
+    "rewardsTitle": "Qué recibes",
+    "rewards": [
+      {
+        "value": "12 meses",
+        "label": "de Skill Builder premium, valorado en US$ 449",
+        "note": "Verifica tu matrícula y completa tu perfil, con foto y descripción."
+      },
+      { "value": "US$ 10", "label": "en créditos de AWS", "note": "Consigue 7 insignias." },
+      { "value": "+ US$ 20", "label": "en créditos de AWS", "note": "Consigue 14 insignias." },
+      {
+        "value": "1 voucher",
+        "label": "para un examen Foundational, valorado en US$ 100",
+        "note": "Consigue 21 insignias."
+      }
+    ],
+    "whoTitle": "Quién puede acceder",
+    "who": "Estudiantes de 18 años o más, matriculados en una institución de educación superior acreditada de cualquier país.",
+    "stepsTitle": "Cómo se hace",
+    "steps": [
+      { "title": "Crea la cuenta", "text": "Regístrate gratis en AWS Builder Center." },
+      {
+        "title": "Verifica tu matrícula",
+        "text": "Ingresa tu nombre, institución y correo. SheerID hace la revisión, que suele tomar minutos pero puede pedir un documento."
+      },
+      {
+        "title": "Completa tu perfil",
+        "text": "Agrega foto y descripción para activar Skill Builder premium."
+      },
+      {
+        "title": "Participa",
+        "text": "Publicar artículos, comentar y mantenerte activo suma insignias."
+      }
+    ],
+    "whyTitle": "Por qué vale la pena",
+    "why": [
+      "Skill Builder premium incluye laboratorios y exámenes de práctica, lo que abarata prepararse para una certificación.",
+      "Los artículos que publicas quedan en tu perfil y funcionan como portafolio."
+    ],
+    "official": "Leer el anuncio oficial",
+    "checkedOn": "Reglas verificadas en la página oficial de AWS el {date}. Pueden cambiar."
+  },
+  "prose": {
+    "updated": "Actualizado el {date}"
+  },
+  "footer": {
+    "pages": "Páginas",
+    "community": "Comunidad",
+    "contact": "Dónde estamos",
+    "drive": "Drive público",
+    "logoAlt": "AWS Student Builder Group UPB · La Paz",
+    "disclaimer": "Grupo organizado por estudiantes dentro del programa AWS Student Builder Groups. Este sitio no representa a Amazon Web Services ni a la Universidad Privada Boliviana.",
+    "license": "Basado en el sitio de código abierto del AWS SBG UEPA (Brasil), con licencia MIT.",
+    "trademark": "AWS es una marca de Amazon.com, Inc. o sus afiliadas."
+  },
+  "notFound": {
+    "title": "Esta pista no lleva a ningún lado",
+    "text": "La página no existe o cambió de dirección. Estas sí funcionan:"
+  }
+}

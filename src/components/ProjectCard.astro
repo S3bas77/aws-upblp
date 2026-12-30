@@ -1,24 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { BookOpen, Captions, Flag, FlaskConical, Gamepad2 } from '@lucide/astro';
 import { useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
-import type { ProjectIcon } from '../lib/catalog.ts';
 import IconCover from './IconCover.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
   locale: Locale;
 }
-
-const ICONS = {
-  book: BookOpen,
-  game: Gamepad2,
-  lab: FlaskConical,
-  subtitles: Captions,
-  flag: Flag,
-} as const satisfies Record<ProjectIcon, unknown>;
 
 const { project, locale } = Astro.props;
 const { name, icon, image, text, repository, website } = project.data;
@@ -37,7 +27,7 @@ const t = useTexts(locale).home;
           class="h-full w-full object-cover object-left-top"
         />
       ) : (
-        <IconCover seed={project.id} color="green" icon={ICONS[icon]} />
+        <IconCover seed={project.id} color="green" icon={icon} />
       )
     }
   </div>

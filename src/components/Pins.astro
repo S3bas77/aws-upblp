@@ -1,0 +1,57 @@
+---
+/** Transición entre secciones: los pines del logo crecen desde la sección que llega. */
+interface Props {
+  color: 'night' | 'purple' | 'lilac' | 'cream' | 'green';
+}
+---
+
+<div class="pins" style={`--pin: var(--color-${Astro.props.color})`} aria-hidden="true"></div>
+
+<style>
+  .pins {
+    --size: clamp(1.25rem, 3vw, 2.75rem);
+
+    position: relative;
+    z-index: 2;
+    height: 0;
+  }
+
+  .pins::before,
+  .pins::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: calc(var(--size) + 1px);
+    transform-origin: bottom;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--pin) 0 var(--size),
+      transparent var(--size) calc(var(--size) * 4)
+    );
+  }
+
+  .pins::after {
+    background-position-x: calc(var(--size) * 2);
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pins::before,
+      .pins::after {
+        animation: grow linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 22%;
+      }
+
+      .pins::after {
+        animation-range: cover 10% cover 38%;
+      }
+    }
+  }
+</style>

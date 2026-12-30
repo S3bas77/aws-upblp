@@ -16,11 +16,10 @@ export interface SiteEvent {
 let calendar: Promise<MeetupEvent[]> | undefined;
 
 const meetupEvents = () => {
-  calendar ??= loadMeetupEvents({
-    fetchCalendar: () => fetchCalendar(site.links.meetup),
-    snapshot,
-    warn: console.warn,
-  });
+  const group = site.links.meetup;
+  calendar ??= group
+    ? loadMeetupEvents({ fetchCalendar: () => fetchCalendar(group), snapshot, warn: console.warn })
+    : Promise.resolve([]);
   return calendar;
 };
 
@@ -63,4 +62,4 @@ export async function getAgenda(now = new Date()) {
 }
 
 export const meetupUrl = (event: SiteEvent) =>
-  event.data.meetupId && `${site.links.meetup}events/${event.data.meetupId}/`;
+  site.links.meetup && event.data.meetupId && `${site.links.meetup}events/${event.data.meetupId}/`;

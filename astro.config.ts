@@ -10,15 +10,9 @@ export default defineConfig({
   site: url,
   trailingSlash: 'never',
   build: { format: 'file' },
-  i18n: { defaultLocale: 'pt', locales: ['pt', 'en'] },
-  // Short addresses for printed material and QR codes.
-  redirects: {
-    '/socials': '/links',
-    '/program': '/sobre',
-    '/manifesto': '/codigo-de-conduta',
-    '/terms': '/termos',
-    '/privacy': '/privacidade',
-  },
+  i18n: { defaultLocale: 'es', locales: ['es', 'en'] },
+  // Direcciones cortas para material impreso y códigos QR.
+  redirects: { '/links': '/enlaces', '/faq': '/preguntas' },
   integrations: [sitemap({ filter: (page) => !page.endsWith('/404') })],
   vite: { plugins: [tailwindcss()] },
 });

@@ -1,7 +1,7 @@
-order: 8
+order: 5
 question:
-  pt: Como posso ajudar ou palestrar?
-  en: How can I help or give a talk?
+  es: "¿Puedo dar una charla o ayudar a organizar?"
+  en: "Can I give a talk or help organize?"
 answer:
-  pt: Fale com a gente pelo WhatsApp ou pelo e-mail awscc.uepa@gmail.com. Precisamos de gente para palestrar, organizar eventos e contribuir com projetos, incluindo este site, que tem código aberto.
-  en: Reach us on WhatsApp or at awscc.uepa@gmail.com. We need people to speak, organize events and contribute to projects, including this site, which is open source.
+  es: "Sí, y nos encantaría. Escríbenos por nuestros canales y cuéntanos tu idea. Enseñar algo que acabas de aprender también cuenta."
+  en: "Yes, and we would love it. Write to us on our channels and tell us your idea. Teaching something you just learned counts too."

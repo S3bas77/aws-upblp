@@ -1,0 +1,91 @@
+---
+import { SHAPES, type Shape } from '../lib/shapes.ts';
+
+/** Las pistas de los artes: dos caminos con nodo de inicio, y un ícono donde termina el largo. */
+interface Props {
+  shape: Shape;
+  /** Colores CSS. Por defecto, los de los artes sobre noche. */
+  line?: string;
+  dot?: string;
+  tile?: string;
+  ink?: string;
+  class?: string;
+}
+
+const {
+  shape,
+  line = 'var(--color-purple)',
+  dot = 'var(--color-green)',
+  tile = 'var(--color-green)',
+  ink = 'var(--color-night)',
+  class: className,
+} = Astro.props;
+---
+
+<svg
+  viewBox="0 0 300 40"
+  class:list={['traces', className]}
+  style={`--line:${line};--dot:${dot};--tile:${tile};--ink:${ink}`}
+  aria-hidden="true"
+>
+  <g class="wire">
+    <path pathLength="1" d="M0 10H72L90 26H164" />
+    <path pathLength="1" d="M0 26H36" />
+    <path pathLength="1" d="M108 10H208L220 20H266" />
+  </g>
+  <circle cx="36" cy="26" r="3.5" />
+  <circle cx="108" cy="10" r="3.5" />
+  <svg class="end" x="266" y="3" width="34" height="34" viewBox="0 0 100 100">
+    <path d="M0 0h100v100H0z" fill="var(--tile)" /><path d={SHAPES[shape]} fill="var(--ink)" />
+  </svg>
+</svg>
+
+<style>
+  .traces {
+    display: block;
+    width: min(100%, 26rem);
+  }
+
+  .wire path {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+  }
+
+  circle {
+    fill: var(--dot);
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes plug {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .traces {
+        view-timeline: --traces;
+      }
+
+      .wire path {
+        animation: draw linear both;
+        animation-timeline: --traces;
+        animation-range: entry 50% cover 35%;
+      }
+
+      .end {
+        animation: plug linear both;
+        animation-timeline: --traces;
+        animation-range: cover 33% cover 37%;
+      }
+    }
+  }
+</style>

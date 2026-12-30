@@ -1,10 +1,11 @@
 ---
 import { renderSVG } from 'uqr';
+import SocialIcon from '../components/SocialIcon.astro';
 import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { ROUTES } from '../i18n/routes.ts';
 import Base from '../layouts/Base.astro';
-import { site } from '../lib/site.ts';
+import { COMMUNITY_LINKS, site } from '../lib/site.ts';
 
 interface Props {
   locale: Locale;
@@ -12,7 +13,11 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTexts(locale).links;
-const keys = Object.keys(t.items) as (keyof typeof t.items)[];
+const items = (Object.keys(t.items) as (keyof typeof t.items)[]).flatMap((key) => {
+  const url = site.links[key];
+  const network = COMMUNITY_LINKS.find((link) => link.url === url)?.name;
+  return url ? [{ key, url, network }] : [];
+});
 ---
 
 <Base
@@ -28,16 +33,19 @@ const keys = Object.keys(t.items) as (keyof typeof t.items)[];
   </div>
   <ul class="frame grid sm:grid-cols-2 xl:grid-cols-3">
     {
-      keys.map((key) => (
+      items.map(({ key, url, network }) => (
         <li class="-mt-px -ml-px border border-line p-6">
-          <a href={site.links[key]} class="group block">
+          <a href={url} class="group block">
             <div
               role="img"
               aria-label={fill(t.qrAlt, { name: t.items[key].name })}
-              class="bg-white p-4 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
-              set:html={renderSVG(site.links[key], { border: 0, ecc: 'M' })}
+              class="bg-cream p-4 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+              set:html={renderSVG(url, { border: 0, ecc: 'M' })}
             />
-            <h2 class="text-heading mt-5 group-hover:underline">{t.items[key].name}</h2>
+            <h2 class="text-heading mt-5 flex items-center gap-3 group-hover:underline">
+              {network && <SocialIcon name={network} class="size-7" />}
+              {t.items[key].name}
+            </h2>
           </a>
           <p class="mt-2 text-soft">{fill(t.items[key].text, { officialName: site.officialName })}</p>
         </li>

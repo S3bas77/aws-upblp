@@ -1,37 +1,35 @@
 @import "tailwindcss";
-@import "@fontsource/ibm-plex-mono/latin-400.css";
-@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/ubuntu-sans-mono/wght.css";
+@import "@fontsource-variable/sora/wght.css";
 
 @theme {
   --color-*: initial;
-  --color-black: #000000;
-  --color-white: #ffffff;
-  --color-line: #3d3d42;
-  --color-soft: #c5c5cc;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  /* Official brand pairs. Text on a vivid colour is black, text on a dark one is white. */
-  --color-orange: #ff6200;
-  --color-orange-dark: #a6360d;
-  --color-green: #6ee750;
-  --color-green-dark: #3b4400;
-  --color-blue: #0578ff;
-  --color-blue-dark: #013357;
-  --color-purple: #b052ff;
-  --color-purple-dark: #580e98;
-  --color-pink: #ff4d8b;
-  --color-pink-dark: #8f0a3e;
+  /* Paleta del SBG UPB. Sobre morado, lila, crema y verde el texto va en noche. */
+  --color-night: #160e30;
+  --color-purple: #c785ff;
+  --color-lilac: #e9b3fb;
+  --color-cream: #fff1f1;
+  --color-green: #a0ff52;
 
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* Derivados de noche: superficie, línea y texto secundario. */
+  --color-dusk: #21174a;
+  --color-line: #45366f;
+  --color-soft: #d6c5e6;
 
-  --text-display: clamp(2.5rem, 1.35rem + 4.6vw, 5rem);
+  --font-sans: "Sora Variable", system-ui, sans-serif;
+  --font-mono: "Ubuntu Sans Mono Variable", ui-monospace, monospace;
+
+  --text-display: clamp(2.5rem, 1.35rem + 4.6vw, 5.25rem);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.045em;
   --text-figure: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
   --text-figure--line-height: 1;
   --text-figure--letter-spacing: -0.05em;
-  --text-title: clamp(1.875rem, 1.35rem + 2.1vw, 3rem);
-  --text-title--line-height: 1.12;
+  --text-title: clamp(2rem, 1.35rem + 2.9vw, 3.75rem);
+  --text-title--line-height: 1.05;
   --text-title--letter-spacing: -0.035em;
   --text-heading: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
   --text-heading--line-height: 1.25;
@@ -46,18 +44,19 @@
   }
 
   body {
-    background: var(--color-black);
-    color: var(--color-white);
+    background: var(--color-night);
+    color: var(--color-cream);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-x: clip;
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-mono);
-    font-weight: 400;
+    font-weight: 700;
     text-wrap: balance;
   }
 
@@ -70,7 +69,7 @@
 
   ::selection {
     background: var(--color-green);
-    color: var(--color-black);
+    color: var(--color-night);
   }
 }
 
@@ -78,7 +77,6 @@
   .frame {
     width: min(100%, 84rem);
     margin-inline: auto;
-    border-inline: 1px solid var(--color-line);
   }
 
   .pad {
@@ -86,49 +84,58 @@
   }
 
   .pad-y {
-    padding-block: clamp(3rem, 7vw, 6rem);
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+
+  /* Secciones claras: los mismos componentes con los tonos invertidos. */
+  .light {
+    --color-line: rgb(22 14 48 / 0.28);
+    --color-soft: #43366a;
+    --focus: var(--color-night);
+    color: var(--color-night);
   }
 
   .button {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 3rem;
-    padding: 0.625rem 1.25rem;
-    border: 1px solid currentColor;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.625rem 1.5rem;
+    border: 2px solid currentColor;
     font-family: var(--font-mono);
+    font-weight: 700;
     line-height: 1.3;
     transition:
-      background-color 120ms,
-      color 120ms;
+      background-color 160ms,
+      color 160ms,
+      box-shadow 160ms,
+      translate 160ms;
+  }
+
+  .button:hover {
+    translate: -4px -4px;
+    box-shadow: 4px 4px 0 var(--shadow, var(--color-purple));
   }
 
   .button-solid {
-    background: var(--color-white);
-    border-color: var(--color-white);
-    color: var(--color-black);
-  }
-
-  .button-solid:hover {
-    background: var(--color-black);
-    color: var(--color-white);
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: var(--color-night);
   }
 
   .button-line:hover {
-    background: var(--color-white);
-    border-color: var(--color-white);
-    color: var(--color-black);
+    background: var(--color-cream);
+    border-color: var(--color-cream);
+    color: var(--color-night);
   }
 
   .button-ink {
-    background: var(--color-black);
-    border-color: var(--color-black);
-    color: var(--color-white);
-  }
-
-  .button-ink:hover {
-    background: transparent;
-    color: var(--color-black);
+    --shadow: var(--color-cream);
+    background: var(--color-night);
+    border-color: var(--color-night);
+    color: var(--color-cream);
   }
 
   .link {
@@ -178,4 +185,53 @@
   .prose a:hover {
     text-decoration-thickness: 3px;
   }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+  }
+}
+
+/* Los contenidos suben al entrar en pantalla. Sin soporte o con menos movimiento, ya están ahí. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+html[data-still] *,
+html[data-still] ::before,
+html[data-still] ::after {
+  animation-play-state: paused !important;
 }

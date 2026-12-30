@@ -2,17 +2,14 @@ import { z } from 'astro/zod';
 import { parse } from 'yaml';
 import raw from '../data/site.yaml?raw';
 
-const dated = z.strictObject({ value: z.int().positive(), asOf: z.coerce.date() });
-
 const siteSchema = z.strictObject({
   url: z.url(),
   name: z.string(),
   shortName: z.string(),
-  formerName: z.string().optional(),
   officialName: z.string(),
-  foundedIn: z.string(),
+  foundedIn: z.string().optional(),
   timeZone: z.string(),
-  email: z.email(),
+  email: z.email().optional(),
   university: z.strictObject({
     name: z.string(),
     shortName: z.string(),
@@ -20,37 +17,25 @@ const siteSchema = z.strictObject({
     url: z.url(),
   }),
   address: z.strictObject({
-    street: z.string(),
+    street: z.string().optional(),
     city: z.string(),
     region: z.string(),
-    regionCode: z.string(),
-    postalCode: z.string(),
     countryCode: z.string().length(2),
   }),
   googleSiteVerification: z.string(),
   indexNowKey: z.string().regex(/^[\da-f]{32}$/),
   links: z.strictObject({
-    meetup: z.url(),
-    builderCenterInvite: z.url(),
-    whatsapp: z.url(),
-    instagram: z.url(),
-    linkedin: z.url(),
-    youtube: z.url(),
-    github: z.url(),
-    drive: z.url(),
-    eventSurvey: z.url(),
-    satisfactionSurvey: z.url(),
+    builderCenter: z.url(),
+    meetup: z.url().optional(),
+    whatsapp: z.url().optional(),
+    instagram: z.url().optional(),
+    linkedin: z.url().optional(),
+    youtube: z.url().optional(),
+    github: z.url().optional(),
+    drive: z.url().optional(),
+    eventSurvey: z.url().optional(),
+    satisfactionSurvey: z.url().optional(),
   }),
-  numbers: z.strictObject({
-    members: dated,
-    certified: dated,
-    rating: z.strictObject({
-      value: z.number().min(1).max(5),
-      reviews: z.int().positive(),
-      asOf: z.coerce.date(),
-    }),
-  }),
-  referral: z.string(),
   startGroup: z.strictObject({
     deadline: z.coerce.date(),
     applicationUrl: z.url(),
@@ -65,3 +50,19 @@ const siteSchema = z.strictObject({
 });
 
 export const site = siteSchema.parse(parse(raw));
+
+/** Redes del grupo que ya tienen dirección en site.yaml. */
+export const COMMUNITY_LINKS = (
+  [
+    ['Meetup', site.links.meetup],
+    ['WhatsApp', site.links.whatsapp],
+    ['Instagram', site.links.instagram],
+    ['LinkedIn', site.links.linkedin],
+    ['YouTube', site.links.youtube],
+    ['GitHub', site.links.github],
+  ] as const
+).flatMap(([name, url]) => (url ? [{ name, url }] : []));
+
+/** Adónde lleva "Únete": el primer canal disponible o, si aún no hay, el final de la portada. */
+export const joinUrl = (home: string): string =>
+  site.links.meetup ?? site.links.whatsapp ?? site.links.instagram ?? `${home}#unete`;

@@ -1,203 +1,107 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { BadgeCheck, CalendarCheck, GraduationCap, Rocket, Star, Users } from '@lucide/astro';
-import logo from '../assets/brand/logo.svg?raw';
-import heroPhoto from '../assets/photos/hero.jpg';
+import chip from '../assets/brand/chip.svg?raw';
+import Board from '../components/Board.astro';
 import EventCard from '../components/EventCard.astro';
-import FactTiles from '../components/FactTiles.astro';
 import Faq from '../components/Faq.astro';
-import HashLinkRedirect from '../components/HashLinkRedirect.astro';
-import Mosaic from '../components/Mosaic.astro';
+import Glyph from '../components/Glyph.astro';
 import NextEvent from '../components/NextEvent.astro';
+import Pins from '../components/Pins.astro';
+import Poster from '../components/Poster.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import RoutePicker from '../components/RoutePicker.astro';
+import Skyline from '../components/Skyline.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import Tag from '../components/Tag.astro';
+import Ticker from '../components/Ticker.astro';
+import Traces from '../components/Traces.astro';
 import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { ROUTES } from '../i18n/routes.ts';
 import Base from '../layouts/Base.astro';
+import { EVENT_TYPES } from '../lib/catalog.ts';
 import { getAgenda } from '../lib/events.ts';
-import { formatDeadline, formatNumber, formatPlainDate } from '../lib/format.ts';
-import { site } from '../lib/site.ts';
+import { formatDeadline } from '../lib/format.ts';
+import { COMMUNITY_LINKS, joinUrl, site } from '../lib/site.ts';
 
 interface Props {
   locale: Locale;
 }
 
 const PAST_EVENTS = 3;
+const PHOTO_SLOTS = 5;
 
 const { locale } = Astro.props;
 const t = useTexts(locale).home;
 const { upcoming, past } = await getAgenda();
 const next = upcoming[0];
-const held = past.filter(({ data }) => data.role !== 'supporter');
+const held = past.filter(({ data }) => data.role !== 'supporter').slice(0, PAST_EVENTS);
 const highlights = (await getCollection('highlights')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
-const { members, certified, rating } = site.numbers;
+const photos = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
+// Los espacios "[FOTO]" solo se ven en desarrollo, como guía. Nunca se publican vacíos.
+const slots = import.meta.env.DEV ? Math.max(0, PHOTO_SLOTS - photos.length) : 0;
 const { deadline } = site.startGroup;
 const isApplicationOpen = deadline > new Date();
-const facts = [
-  { value: formatNumber(members.value, locale), label: t.numbers.members, icon: Users },
-  { value: formatNumber(held.length, locale), label: t.numbers.events, icon: CalendarCheck },
-  { value: formatNumber(certified.value, locale), label: t.numbers.certified, icon: BadgeCheck },
-  {
-    value: formatNumber(rating.value, locale),
-    label: fill(t.numbers.rating, { reviews: rating.reviews }),
-    icon: Star,
-  },
-];
+const join = joinUrl(ROUTES.home[locale]);
+
+// *texto* va resaltado; cada palabra se enciende con el desplazamiento.
+const claim = t.claim.split('*').flatMap((part, index) =>
+  part
+    .split(' ')
+    .filter(Boolean)
+    .map((word) => ({ word, strong: index % 2 === 1 })),
+);
+const FACT_STYLES = ['bg-night text-green', 'bg-purple', 'bg-lilac', 'bg-green'];
+const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
 ---
 
 <Base locale={locale} paths={ROUTES.home} title={t.metaTitle} description={t.metaDescription}>
-  <section class="border-b border-line">
-    <div class="frame">
-      <div class="relative aspect-4/3 overflow-hidden sm:aspect-21/9 lg:aspect-[17/5]">
-        <Image
-          src={heroPhoto}
-          alt={t.photoAlt}
-          loading="eager"
-          fetchpriority="high"
-          widths={[480, 720, 1080, 1344, 1600]}
-          sizes="(min-width: 84rem) 84rem, 100vw"
-          class="h-full w-full object-cover object-[50%_47%]"
-        />
-        <Mosaic seed="hero" columns={6} rows={2} density={0.6} class="absolute bottom-0 left-0 w-1/3 lg:w-1/4" />
-      </div>
-      <div class="grid lg:grid-cols-[1fr_22rem]">
-        <div class="pad flex flex-col justify-center py-10 lg:py-12">
-          <h1 class="text-display max-w-[17ch]">{t.title}</h1>
-          <p class="mt-6 max-w-[48ch] text-lg text-soft">{t.lead}</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href={site.links.meetup} class="button button-solid">{t.join}</a>
-            <a href={ROUTES.events[locale]} class="button button-line">{t.seeEvents}</a>
-          </div>
+  <section class="hero" data-hero>
+    <div class="grid-dots" aria-hidden="true"></div>
+    <div class="skyline"><Skyline /></div>
+    <div class="frame pad hero-grid">
+      <div class="hero-text">
+        <Tag class="bg-green text-night">{t.tag}</Tag>
+        <h1>
+          <span class="line">{t.titleStart}</span>{' '}
+          <span class="line"><mark>{t.titleAccent}</mark></span>{' '}
+          <span class="line">{t.titleEnd}</span>
+        </h1>
+        <p class="mt-7 max-w-[42ch] text-lg">{t.lead}</p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a href={join} class="button button-solid">{t.join}</a>
+          <a href="#formatos" class="button button-line bg-night">{t.seeFormats}</a>
         </div>
-        <div
-          role="img"
-          aria-label={t.logoAlt}
-          class="weave hidden aspect-square self-end lg:block"
-          set:html={logo}
-        />
       </div>
+      <div class="board"><Board /></div>
     </div>
+    <button type="button" class="pause" data-pause data-resume={t.resume} hidden>{t.pause}</button>
   </section>
 
-  {
-    next && (
-      <section>
-        <NextEvent event={next} locale={locale}>
-          <h2 class="mb-3 text-lg">{t.next}</h2>
-        </NextEvent>
-      </section>
-    )
-  }
+  <Ticker locale={locale} />
 
-  <section class="border-b border-line">
-    <div class="frame">
-      <h2 class="sr-only">{t.numbersTitle}</h2>
-      <FactTiles facts={facts} />
-      <p class="pad py-3 text-sm text-soft">
-        {fill(t.numbersSource, { date: formatPlainDate(members.asOf, locale) })}
+  <section class="light bg-cream">
+    <div class="frame pad pad-y">
+      <h2 class="contents"><Tag>{t.claimTag}</Tag></h2>
+      <p class="claim">
+        {claim.map(({ word, strong }, index) => (
+          <><span class:list={['word', strong && 'strong']} style={`--i:${index}`}>{word}</span>{' '}</>
+        ))}
       </p>
-    </div>
-  </section>
-
-  <section class="border-b border-line">
-    <div class="frame overflow-hidden">
-      <div class="pad flex flex-wrap items-end justify-between gap-4 pt-16 pb-8">
-        <h2 class="text-title">{t.eventsTitle}</h2>
-        <a href={ROUTES.events[locale]} class="link font-mono">{t.allEvents}</a>
-      </div>
-      <ul class="grid sm:grid-cols-2 lg:grid-cols-3">
-        {held
-          .filter(({ data }) => data.cover)
-          .slice(0, PAST_EVENTS)
-          .map((event) => <EventCard event={event} locale={locale} />)}
-      </ul>
-    </div>
-  </section>
-
-  <section style="--focus: #000">
-    <div class="frame grid border-0 text-black md:grid-cols-2">
-      <div class="pad flex flex-col items-start bg-blue py-12">
-        <GraduationCap size={72} stroke-width={1.25} aria-hidden="true" />
-        <h2 class="text-title mt-8 max-w-[18ch]">{t.rewardsTitle}</h2>
-        <p class="mt-4 mb-8">{t.rewardsText}</p>
-        <a href={ROUTES.builderCenter[locale]} class="button button-ink mt-auto">{t.rewardsLink}</a>
-      </div>
-      <div class="pad flex flex-col items-start bg-green py-12">
-        <Rocket size={72} stroke-width={1.25} aria-hidden="true" />
-        <h2 class="text-title mt-8 max-w-[18ch]">{t.startTitle}</h2>
-        <p class="mt-4 mb-8">
-          {isApplicationOpen ? fill(t.startDeadline, { date: formatDeadline(deadline, locale) }) : t.startText}
-        </p>
-        <a href={ROUTES.startGroup[locale]} class="button button-ink mt-auto">{t.startLink}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-b border-line">
-    <div class="frame">
-      <h2 class="pad text-title pt-16 pb-8">{t.highlightsTitle}</h2>
-      <ul class="grid md:grid-cols-3">
+      <h2 class="sr-only">{t.factsTitle}</h2>
+      <ul class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
-          highlights.map(({ data }) => (
-            <li class="flex flex-col">
-              <Image
-                src={data.photo.src}
-                alt={data.photo.alt[locale]}
-                widths={[360, 480, 720, 900]}
-                sizes="(min-width: 84rem) 28rem, (min-width: 48rem) 33vw, 100vw"
-                class="aspect-4/5 w-full object-cover"
-              />
-              <div class="flex grow flex-col items-start px-5 pt-5 pb-10">
-                <h3 class="text-heading">{data.title[locale]}</h3>
-                <p class="mt-2 mb-4 text-soft">{data.text[locale]}</p>
-                <a href={data.source.url} class="link mt-auto text-sm">
-                  {fill(t.source, { name: data.source.name })}
-                </a>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="border-b border-line">
-    <div class="frame overflow-hidden">
-      <div class="pad pt-16 pb-8">
-        <h2 class="text-title">{t.projectsTitle}</h2>
-        <p class="mt-3 text-lg text-soft">{t.projectsText}</p>
-      </div>
-      <ul class="grid sm:grid-cols-2 lg:grid-cols-6">
-        {projects.map((project) => <ProjectCard project={project} locale={locale} />)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="border-b border-line">
-    <div class="frame">
-      <div class="pad flex flex-wrap items-end justify-between gap-4 pt-16 pb-8">
-        <h2 class="text-title">{t.teamTitle}</h2>
-        <a href={ROUTES.team[locale]} class="link font-mono">{t.teamLink}</a>
-      </div>
-      <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-        {
-          team.map(({ data }) => (
-            <li>
-              <Image
-                src={data.photo}
-                alt=""
-                widths={[224, 320, 448]}
-                sizes="(min-width: 64rem) 14rem, (min-width: 40rem) 33vw, 50vw"
-                class="aspect-square w-full object-cover"
-              />
-              <p class="px-4 py-4">
-                <span class="block font-mono">{data.name}</span>
-                <span class="text-[0.9375rem] text-soft">{data.role[locale]}</span>
+          t.facts.map(({ value, label }, index) => (
+            <li class:list={['fact reveal', FACT_STYLES[index]]}>
+              <Glyph shape={FACT_SHAPES[index] ?? 'punto'} class="glyph size-16" />
+              <p class="mt-auto">
+                <span class="block font-mono text-5xl font-bold tracking-tighter">{value}</span>{' '}
+                <span class="mt-2 block leading-snug">{label}</span>
               </p>
             </li>
           ))
@@ -206,23 +110,645 @@ const facts = [
     </div>
   </section>
 
+  <Pins color="night" />
+  <section class="formats" id="formatos">
+    <div class="stage">
+      <div class="frame pad flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <Tag>{t.formatsTag}</Tag>
+          <h2 class="text-title mt-5 max-w-[20ch]">{t.formatsTitle}</h2>
+        </div>
+        <p class="hint font-mono text-soft">{t.formatsHint} <span aria-hidden="true">→</span></p>
+      </div>
+      <div class="rail" tabindex="0" role="region" aria-label={t.formatsTitle}>
+        <ul class="track">
+          {EVENT_TYPES.map((type, index) => <Poster type={type} index={index} locale={locale} />)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Pins color="purple" />
+  {
+    next ? (
+      <section>
+        <NextEvent event={next} locale={locale}>
+          <h2 class="mb-3 text-lg">{t.next}</h2>
+        </NextEvent>
+      </section>
+    ) : (
+      <section class="light bg-purple">
+        <div class="frame pad pad-y grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <Tag class="bg-green">{t.agendaTag}</Tag>
+            <h2 class="text-title mt-5 max-w-[16ch]">{t.agendaTitle}</h2>
+            <div class="mt-7">
+              <Traces shape="medio" line="var(--color-night)" dot="var(--color-cream)" />
+            </div>
+            <p class="mt-6 mb-8 max-w-[44ch] text-lg">{t.agendaText}</p>
+            <a href={join} class="button button-ink">{t.join}</a>
+          </div>
+          <div class="terminal">
+            <p class="bar"><span class="bg-purple" /><span class="bg-lilac" /><span class="bg-green" />sbg@upb-lapaz</p>
+            <p class="px-6 pt-6"><span class="text-green">$</span> sbg deploy agenda</p>
+            <ul class="px-6 pt-3 pb-8">
+              {t.agendaLines.map((line, index) => (
+                <li class="log" style={`--i:${index}`}>
+                  <span class={index === t.agendaLines.length - 1 ? 'text-green' : 'text-purple'} aria-hidden="true">
+                    {index === t.agendaLines.length - 1 ? '[ ]' : '[~]'}
+                  </span>{' '}
+                  {line}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <Pins color="night" />
   <section>
-    <div class="frame pad pad-y grid gap-8 lg:grid-cols-[1fr_2fr]">
+    <div class="frame pad pad-y">
+      <Tag>{t.routeTag}</Tag>
+      <h2 class="text-title mt-5">{t.routeTitle}</h2>
+      <p class="mt-4 mb-10 max-w-[52ch] text-lg text-soft">{t.routeText}</p>
+      <RoutePicker locale={locale} />
+    </div>
+  </section>
+
+  {
+    held.length > 0 && (
+      <section>
+        <div class="frame overflow-hidden pb-20">
+          <div class="pad flex flex-wrap items-end justify-between gap-4 pb-8">
+            <h2 class="text-title">{t.eventsTitle}</h2>
+            <a href={ROUTES.events[locale]} class="link font-mono">{t.allEvents}</a>
+          </div>
+          <ul class="grid sm:grid-cols-2 lg:grid-cols-3">
+            {held.map((event) => <EventCard event={event} locale={locale} />)}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    photos.length + slots > 0 && (
+      <>
+        <Pins color="cream" />
+        <section class="light bg-cream">
+          <div class="frame pad pad-y">
+            <Tag>{t.galleryTag}</Tag>
+            <h2 class="text-title mt-5 mb-10">{t.galleryTitle}</h2>
+            <ul class="gallery">
+              {photos.map(({ data }) => (
+                <li class="reveal">
+                  <figure>
+                    <Image src={data.photo} alt={data.alt[locale]} widths={[480, 720, 1100]} sizes="(min-width: 64rem) 42rem, 100vw" />
+                    <figcaption>{data.caption[locale]}</figcaption>
+                  </figure>
+                </li>
+              ))}
+              {Array.from({ length: slots }, () => (
+                <li class="slot">
+                  <span>{t.photoSlot}<br />{t.photoSlotHint}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        <Pins color="night" />
+      </>
+    )
+  }
+
+  {
+    highlights.length > 0 && (
+      <section>
+        <div class="frame pad pad-y">
+          <h2 class="text-title mb-10">{t.highlightsTitle}</h2>
+          <ul class="grid gap-6 md:grid-cols-3">
+            {highlights.map(({ data }) => (
+              <li class="reveal flex flex-col bg-dusk">
+                <Image
+                  src={data.photo.src}
+                  alt={data.photo.alt[locale]}
+                  widths={[360, 480, 720, 900]}
+                  sizes="(min-width: 84rem) 28rem, (min-width: 48rem) 33vw, 100vw"
+                  class="aspect-4/5 w-full object-cover"
+                />
+                <div class="flex grow flex-col items-start p-6">
+                  <h3 class="text-heading">{data.title[locale]}</h3>
+                  <p class="mt-2 mb-4 text-soft">{data.text[locale]}</p>
+                  <a href={data.source.url} class="link mt-auto text-sm">{fill(t.source, { name: data.source.name })}</a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    projects.length > 0 && (
+      <section>
+        <div class="frame overflow-hidden pb-20">
+          <div class="pad pb-8">
+            <h2 class="text-title">{t.projectsTitle}</h2>
+            <p class="mt-3 text-lg text-soft">{t.projectsText}</p>
+          </div>
+          <ul class="grid sm:grid-cols-2 lg:grid-cols-6">
+            {projects.map((project) => <ProjectCard project={project} locale={locale} />)}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="light grid lg:grid-cols-2">
+    <a href={ROUTES.builderCenter[locale]} class="promo bg-lilac">
+      <span class="kicker">&gt; {t.rewardsTag}_</span>
+      <h2 class="text-title max-w-[14ch]">{t.rewardsTitle}</h2>
+      <p class="mt-4 max-w-[40ch]">{t.rewardsText}</p>
+      <span class="go">{t.rewardsLink} <span aria-hidden="true">→</span></span>
+      <Glyph shape="arco" class="ghost" />
+    </a>
+    <a href={ROUTES.startGroup[locale]} class="promo bg-green">
+      <span class="kicker">&gt; {t.startTag}_</span>
+      <h2 class="text-title max-w-[14ch]">{t.startTitle}</h2>
+      <p class="mt-4 max-w-[40ch]">
+        {t.startText}{' '}
+        {isApplicationOpen && fill(t.startDeadline, { date: formatDeadline(deadline, locale) })}
+      </p>
+      <span class="go">{t.startLink} <span aria-hidden="true">→</span></span>
+      <Glyph shape="tres" class="ghost" />
+    </a>
+  </section>
+
+  {
+    team.length > 0 && (
+      <section>
+        <div class="frame pad pad-y">
+          <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <h2 class="text-title">{t.teamTitle}</h2>
+            <a href={ROUTES.team[locale]} class="link font-mono">{t.teamLink}</a>
+          </div>
+          <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {team.map(({ data }) => (
+              <li class="reveal">
+                <Image
+                  src={data.photo}
+                  alt=""
+                  widths={[224, 320, 448]}
+                  sizes="(min-width: 64rem) 14rem, (min-width: 40rem) 33vw, 50vw"
+                  class="aspect-square w-full object-cover"
+                />
+                <p class="py-4">
+                  <span class="block font-mono font-bold">{data.name}</span>
+                  <span class="text-[0.9375rem] text-soft">{data.role[locale]}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <Pins color="cream" />
+  <section class="light bg-cream">
+    <div class="frame pad pad-y grid gap-10 lg:grid-cols-[1fr_1.6fr]">
       <div>
-        <h2 class="text-title">{t.faqTitle}</h2>
-        <a href={ROUTES.faq[locale]} class="link mt-4 inline-block font-mono">{t.faqLink}</a>
+        <Tag>{t.faqTag}</Tag>
+        <h2 class="text-title mt-5">{t.faqTitle}</h2>
+        <a href={ROUTES.faq[locale]} class="link mt-6 inline-block font-mono font-bold">{t.faqLink}</a>
       </div>
       <Faq locale={locale} onlyHome />
     </div>
   </section>
 
-  {locale === 'pt' && <HashLinkRedirect />}
+  <Pins color="purple" />
+  <section id="unete" class="light join bg-purple">
+    <div class="frame pad pad-y grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <Tag class="bg-green">{t.joinTag}</Tag>
+        <h2 class="mt-6 text-[clamp(2.75rem,1.5rem+5vw,6rem)] leading-[0.98] tracking-tighter">{t.joinTitle}</h2>
+        <p class="mt-6 max-w-[44ch] text-lg">{t.joinText}</p>
+        {COMMUNITY_LINKS.length === 0 && <p class="mt-3 max-w-[44ch]">{t.joinSoon}</p>}
+        <div class="mt-9 flex flex-wrap gap-4">
+          {COMMUNITY_LINKS.map(({ name, url }) => <a href={url} class="button button-ink"><SocialIcon name={name} class="size-6" />{name}</a>)}
+          {COMMUNITY_LINKS.length === 0 && <a href={site.links.builderCenter} class="button button-ink">{t.joinBuilder}</a>}
+        </div>
+      </div>
+      <div class="socket" aria-hidden="true"><span set:html={chip} /></div>
+    </div>
+  </section>
 </Base>
 
+<script>
+  const root = document.documentElement;
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const button = document.querySelector<HTMLButtonElement>('[data-pause]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (button && !calm.matches) {
+    const pause = button.textContent;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const still = root.toggleAttribute('data-still');
+      button.textContent = still ? (button.dataset.resume ?? '') : pause;
+    });
+  }
+
+  // La placa se inclina un poco hacia el puntero.
+  if (hero && matchMedia('(hover: hover)').matches && !calm.matches) {
+    hero.addEventListener('pointermove', ({ clientX, clientY }) => {
+      if (root.hasAttribute('data-still')) return;
+      hero.style.setProperty('--px', String(clientX / innerWidth - 0.5));
+      hero.style.setProperty('--py', String(clientY / innerHeight - 0.5));
+    });
+  }
+</script>
+
 <style>
-  .weave :global(svg) {
+  .hero {
+    position: relative;
+    display: grid;
+    min-height: min(calc(100svh - 7.5rem), 60rem);
+    overflow: clip;
+  }
+
+  .grid-dots {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(var(--color-line) 1.5px, transparent 1.5px) 0 0 / 40px 40px;
+    mask: linear-gradient(#000, transparent 80%);
+  }
+
+  .skyline {
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(11rem, 25vw, 22rem);
+  }
+
+  .hero-grid {
+    position: relative;
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 3rem clamp(9rem, 17vw, 15rem);
+  }
+
+  .hero h1 {
+    margin-top: 1.75rem;
+    font-size: clamp(2.75rem, 1rem + 7.4vw, 6.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+
+  .line {
     display: block;
+    width: fit-content;
+    white-space: nowrap;
+  }
+
+  .hero mark {
+    display: inline-block;
+    padding: 0 0.18em 0.06em;
+    background: var(--color-purple);
+    color: var(--color-night);
+    transform-origin: left;
+    animation: sweep 700ms cubic-bezier(0.7, 0, 0.2, 1) 150ms backwards;
+  }
+
+  @keyframes sweep {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  .board {
+    width: min(100%, 30rem);
+    margin-inline: auto;
+    perspective: 60rem;
+  }
+
+  .board > :global(svg) {
+    transform: rotateX(calc(var(--py, 0) * -14deg)) rotateY(calc(var(--px, 0) * 14deg));
+    transition: transform 300ms ease-out;
+  }
+
+  .pause {
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 3.5rem);
+    bottom: 1rem;
+    padding: 0.3rem 0.75rem;
+    background: var(--color-night);
+    border: 1px solid var(--color-purple);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 64rem) {
+    .hero-grid {
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .board {
+      width: 112%;
+      max-width: 42rem;
+    }
+  }
+
+  .claim {
+    margin-top: 2rem;
+    font-family: var(--font-mono);
+    font-size: clamp(1.625rem, 1rem + 2.9vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .word.strong {
+    background: var(--color-green);
+    box-shadow:
+      0.3em 0 0 var(--color-green),
+      -0.12em 0 0 var(--color-green);
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    min-height: 17rem;
+    padding: 1.5rem;
+  }
+
+  .fact :global(.glyph) {
+    transition: rotate 500ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .fact:hover :global(.glyph) {
+    rotate: 90deg;
+  }
+
+  .stage {
+    display: grid;
+    align-content: center;
+    gap: 2.5rem;
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+
+  .rail {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--color-purple) transparent;
+  }
+
+  .rail:focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: -3px;
+  }
+
+  .track {
+    display: flex;
+    gap: 1.25rem;
+    width: max-content;
+    padding: 0.75rem max(clamp(1.25rem, 4vw, 3.5rem), calc((100vw - 84rem) / 2 + 3.5rem)) 1.5rem;
+  }
+
+  .terminal {
+    background: var(--color-night);
+    box-shadow: 12px 12px 0 rgb(22 14 48 / 0.25);
+    color: var(--color-cream);
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 2px solid #45366f;
+    font-size: 1rem;
+  }
+
+  .bar span {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  .bar span:last-of-type {
+    margin-right: 0.75rem;
+  }
+
+  .log {
+    padding-block: 0.3rem;
+  }
+
+  .gallery {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .gallery li {
+    min-height: 16rem;
+  }
+
+  .gallery figure {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .gallery :global(img) {
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    transition: scale 600ms;
+  }
+
+  .gallery li:hover :global(img) {
+    scale: 1.05;
+  }
+
+  .gallery figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 0.4rem 0.9rem;
+    background: var(--color-green);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .slot {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: var(--color-lilac);
+    font-family: var(--font-mono);
+    text-align: center;
+  }
+
+  @media (min-width: 48rem) {
+    .gallery {
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 17rem;
+    }
+
+    .gallery li:nth-child(5n + 1) {
+      grid-area: span 2 / span 2;
+    }
+  }
+
+  .promo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+    padding: clamp(3rem, 6vw, 6rem) clamp(1.25rem, 5vw, 5rem);
+  }
+
+  .promo > * {
+    position: relative;
+  }
+
+  .promo > :global(.ghost) {
+    position: absolute;
+    right: -3rem;
+    bottom: -4rem;
+    width: 22rem;
+    opacity: 0.12;
+    transition: rotate 700ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .promo:hover > :global(.ghost) {
+    rotate: 90deg;
+  }
+
+  .kicker {
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .go {
+    margin-top: 2.5rem;
+    padding: 0.8rem 1.5rem;
+    background: var(--color-night);
+    color: var(--color-cream);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .go span {
+    display: inline-block;
+    transition: translate 200ms;
+  }
+
+  .promo:hover .go span {
+    translate: 6px 0;
+  }
+
+  .promo:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .socket {
+    width: min(70%, 24rem);
+    margin-inline: auto;
+  }
+
+  @keyframes light-up {
+    from {
+      opacity: 0.18;
+    }
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(calc(-100% + 100vw));
+    }
+  }
+
+  @keyframes log {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  @keyframes seat {
+    from {
+      transform: translateY(-40%) rotate(-90deg) scale(0.6);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .claim {
+        view-timeline: --claim;
+      }
+
+      .word {
+        animation: light-up linear both;
+        animation-timeline: --claim;
+        animation-range: cover calc(12% + var(--i) * 0.9%) cover calc(18% + var(--i) * 0.9%);
+      }
+
+      .terminal {
+        view-timeline: --terminal;
+      }
+
+      .log {
+        animation: log steps(24) both;
+        animation-timeline: --terminal;
+        animation-range: cover calc(25% + var(--i) * 6%) cover calc(31% + var(--i) * 6%);
+      }
+
+      .socket {
+        view-timeline: --socket;
+      }
+
+      .socket span {
+        display: block;
+        animation: seat linear both;
+        animation-timeline: --socket;
+        animation-range: entry 0% cover 45%;
+      }
+
+      /* En pantallas grandes, bajar mueve los afiches de lado. */
+      @media (min-width: 64rem) and (min-height: 44rem) {
+        .formats {
+          height: 320vh;
+          view-timeline: --formats;
+        }
+
+        .stage {
+          position: sticky;
+          top: 4rem;
+          height: calc(100vh - 4rem);
+          overflow: clip;
+          padding-block: 2rem;
+        }
+
+        .rail {
+          overflow: visible;
+        }
+
+        .track {
+          animation: slide linear both;
+          animation-timeline: --formats;
+          animation-range: contain 0% contain 100%;
+        }
+
+        .hint {
+          display: none;
+        }
+      }
+    }
   }
 </style>

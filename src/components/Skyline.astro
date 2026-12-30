@@ -1,0 +1,99 @@
+---
+import { BRAND, NIGHT } from '../lib/catalog.ts';
+import { SHAPES, type Shape } from '../lib/shapes.ts';
+
+/** El Illimani trazado como pista de circuito, las luces de la ladera y un teleférico de íconos. */
+const RIDGE =
+  'M0 250H90L150 190H210L250 210L340 120H370L430 60L460 90H490L560 20H590L640 70L670 50L730 110H770L850 190H930L980 160L1050 230H1160L1210 190H1270L1330 240H1440';
+const SNOW = [
+  'M390 100L430 60L460 90H490L560 20H590L640 70L670 50L716 96L690 90L664 116L628 92L590 130L560 78L520 128L486 112L452 128L430 98Z',
+];
+const LIGHTS = Array.from({ length: 64 }, (_, index) => ({
+  x: (index * 263) % 1440,
+  y: 262 + ((index * 47) % 88),
+  green: index % 7 === 0,
+  delay: (index * 1.7) % 6,
+}));
+const CABINS: { shape: Shape; fill: string }[] = [
+  { shape: 'tres', fill: BRAND.purple },
+  { shape: 'arco', fill: BRAND.lilac },
+  { shape: 'estrella', fill: BRAND.green },
+  { shape: 'nodo', fill: BRAND.cream },
+];
+const RIDE = 44;
+---
+
+<svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" class="skyline" style={`--ride:${RIDE}s`} aria-hidden="true">
+  <path d={`${RIDGE}V360H0Z`} fill="var(--color-dusk)" />
+  {SNOW.map((d) => <path d={d} fill={BRAND.lilac} opacity="0.22" />)}
+  <path d={RIDGE} class="ridge" pathLength="1" />
+  <path d={RIDGE} class="glint" pathLength="1" />
+  {
+    LIGHTS.map(({ x, y, green, delay }) => (
+      <path d={`M${x} ${y}h5v5h-5z`} fill={green ? BRAND.green : BRAND.lilac} class="light" style={`--at:-${delay}s`} />
+    ))
+  }
+  <g stroke={BRAND.purple} stroke-width="4" fill="none">
+    <path d="M300 360V262M284 262H316M1120 360V158M1104 158H1136" />
+    <path d="M-60 304L1500 104" stroke-width="2.5" />
+  </g>
+  {
+    CABINS.map(({ shape, fill }, index) => (
+      <g class="cabin" style={`--at:-${(index * RIDE) / CABINS.length}s`}>
+        <path d="M0 0V18" stroke={BRAND.purple} stroke-width="3" />
+        <svg x="-22" y="18" width="44" height="44" viewBox="0 0 100 100">
+          <path d="M0 0h100v100H0z" fill={fill} />
+          <path d={SHAPES[shape]} fill={NIGHT} />
+        </svg>
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  .skyline {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ridge,
+  .glint {
+    fill: none;
+    stroke: var(--color-purple);
+    stroke-width: 3;
+  }
+
+  .glint {
+    stroke: var(--color-green);
+    stroke-width: 5;
+    stroke-dasharray: 0.05 2;
+    stroke-dashoffset: 0.05;
+    animation: glint 9s linear 2s infinite;
+  }
+
+  .light {
+    animation: blink 6s steps(1) var(--at) infinite;
+  }
+
+  .cabin {
+    transform: translate(720px, 204px);
+    animation: ride var(--ride) linear var(--at) infinite;
+  }
+
+  @keyframes glint {
+    to {
+      stroke-dashoffset: -1;
+    }
+  }
+
+  @keyframes ride {
+    from {
+      transform: translate(-60px, 304px);
+    }
+
+    to {
+      transform: translate(1500px, 104px);
+    }
+  }
+</style>

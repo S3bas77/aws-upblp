@@ -1,0 +1,23 @@
+---
+interface Props {
+  class?: string;
+}
+---
+
+<p class:list={['tag', Astro.props.class ?? 'bg-purple text-night']}>
+  <span aria-hidden="true">&gt;&nbsp;</span><slot /><span aria-hidden="true" class="cursor">_</span>
+</p>
+
+<style>
+  .tag {
+    width: fit-content;
+    padding: 0.3rem 2.5rem 0.3rem 0.75rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .cursor {
+    animation: blink 1.1s steps(1) infinite;
+  }
+</style>

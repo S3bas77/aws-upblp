@@ -1,33 +1,31 @@
 ---
-title: About the group
-description: Who AWS Student Builder Group UEPA is, how it started, what it does and how it relates to AWS, UEPA and the other groups in Pará, Brazil.
-updated: 2026-12-11
-photo:
-  src: ../../events/ai-ml-meetup-2026/flag.jpg
-  alt: Student Builder Group flag at the meetup room entrance
+title: The first SBG in Bolivia
+description: Who we are at AWS Student Builder Group UPB La Paz, what we do and how we relate to AWS and Universidad Privada Boliviana.
+updated: 2026-12-29
 ---
 
-AWS Student Builder Group UEPA is a community of students at the State University of Pará, Brazil, who learn and teach cloud computing. The group is based at Campus XXII, in Ananindeua, and runs events in the Belém metropolitan area and online.
+We are the AWS Student Builder Group at Universidad Privada Boliviana in La Paz: a community of students who learn, teach and build in the cloud with AWS. And we are the first SBG in Bolivia.
 
-## How it started
+## Why we exist
 
-The group began in March 2026 as AWS Cloud Club UEPA. In April, AWS renamed the program worldwide to AWS Student Builder Groups, and we adopted the current name.
+The cloud is already behind almost everything we use, but learning it alone is hard. In a group there is someone to ask, a project to get your hands dirty with and a reason to come back next week.
 
 ## What we do
 
-- **Meetups** with talks by students and professionals
-- **Competitions** to learn by doing, such as the CTF and Game Day
-- **AWS certification prep**, with reviews and commented questions
-- **Larger events** run with other groups in the region
+- **Talks and AI sessions** with live demos
+- **Workshops** to build something that works that same day
+- **Hackathons** to turn ideas into prototypes
+- **Road to certification**, studying as a group
+- **AWS news and re:Invent recaps**, explained simply
 
-## Other groups in Pará
+## Why there is a chip in our logo
 
-The UEPA group inspired the creation of the AWS Student Builder Groups at UFPA, UNAMA and IFPA. Today the four of them organize AWS Student Community Day Norte together.
+The chip stands for what we build, and the circuit traces for the connections we make. Every trace ends in an icon because every connection leads to something: an idea, a project or a person.
 
-## Relationship with AWS and UEPA
+## Our relation to AWS and UPB
 
-The AWS Student Builder Groups program belongs to Amazon Web Services, which offers materials, credits and support to group leaders. The group itself is run by students. They maintain this site, and it does not represent AWS or UEPA.
+AWS Student Builder Groups is an Amazon Web Services program. Students run the group. They maintain this site, which does not represent AWS or UPB.
 
 ## What we value
 
-We believe knowledge is meant to be shared and that people learn by doing. Newcomers have a place in the program, and those who already know are invited to teach. All our spaces follow the [Code of Conduct](/en/code-of-conduct).
+Knowledge grows when it is shared. People with no experience have a place here, and people who already know are invited to teach. All our spaces follow the [Code of Conduct](/en/code-of-conduct).

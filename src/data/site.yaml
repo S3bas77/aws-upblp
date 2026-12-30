@@ -1,51 +1,45 @@
-# Facts used across the site. Update the date next to a number whenever you change it.
-url: https://aws-uepa.github.io
-name: AWS Student Builder Group UEPA
-shortName: AWS SBG UEPA
-formerName: AWS Cloud Club UEPA
-officialName: AWS SBG at State University of Para - Ananindeua Campus XXII
-foundedIn: "2026-03"
-timeZone: America/Belem
-email: awscc.uepa@gmail.com
+# Datos usados en todo el sitio. Lo que está comentado (#) falta completar: mientras no
+# exista, el sitio oculta ese enlace o dato en lugar de mostrar algo falso.
+
+# Dirección final. En GitHub Pages debe ser un dominio propio o un repositorio <usuario>.github.io.
+url: https://s3bas77.github.io
+name: AWS Student Builder Group UPB La Paz
+shortName: AWS SBG UPB
+# Nombre exacto con el que AWS registró al grupo (se usa en la encuesta oficial de eventos).
+officialName: AWS Student Builder Group UPB La Paz
+# foundedIn: "2026-01"
+timeZone: America/La_Paz
+# email: correo@ejemplo.com
 
 university:
-  name: Universidade do Estado do Pará
-  shortName: UEPA
-  campus: Campus XXII
-  url: https://www.uepa.br
+  name: Universidad Privada Boliviana
+  shortName: UPB
+  campus: Campus La Paz
+  url: https://www.upb.edu
 
 address:
-  street: Avenida Independência, S/N
-  city: Ananindeua
-  region: Pará
-  regionCode: PA
-  postalCode: 67125-118
-  countryCode: BR
+  # street: Calle y número
+  city: La Paz
+  region: La Paz
+  countryCode: BO
 
-# Token from Google Search Console (Settings > Ownership verification > HTML tag).
-googleSiteVerification: "Xto6QOmTOaadJntVI281iiHp6s0DjuNAGYfQGnDWkv4"
+# Token de Google Search Console (Configuración > Verificación de propiedad > Etiqueta HTML).
+googleSiteVerification: ""
 
-# Public key that proves to IndexNow that we own the address. Any 32 hexadecimal digits will do.
-indexNowKey: 4b6cd127ba0e29938abdc34e0764b13a
+# Clave pública que demuestra a IndexNow que la dirección es nuestra.
+indexNowKey: d5ea6f9647136617eec7a0e904cbd861
 
 links:
-  meetup: https://www.meetup.com/aws-sbg-state-university-of-para-ananindeua-campus-xxii/
-  builderCenterInvite: https://builder.aws.com?inviteId=7d14347b-f463-43e8-808b-6fd90cdd928d
-  whatsapp: https://chat.whatsapp.com/COJWDE4wz5GIOhlsmah7pw
-  instagram: https://www.instagram.com/aws.sbg.uepa
-  linkedin: https://www.linkedin.com/company/aws-sbg-uepa/
-  youtube: https://www.youtube.com/@aws.sbg.uepa
-  github: https://github.com/aws-uepa
-  drive: https://drive.google.com/drive/folders/1iR1a2wHY0TWIx5IFcxRotn2mHyiPsIXs
-  eventSurvey: https://pulse.amazon/survey/UPCU4UQO
-  satisfactionSurvey: https://forms.gle/TEbp7tFPZraB4bLF8
-
-numbers:
-  members: { value: 518, asOf: 2026-12-11 }
-  certified: { value: 8, asOf: 2026-12-11 }
-  rating: { value: 4.9, reviews: 18, asOf: 2026-12-11 }
-
-referral: Jorge João Hermes Neto
+  builderCenter: https://builder.aws.com
+  # meetup: https://www.meetup.com/nombre-del-grupo/
+  # whatsapp: https://chat.whatsapp.com/codigo
+  # instagram: https://www.instagram.com/usuario
+  # linkedin: https://www.linkedin.com/company/usuario/
+  # youtube: https://www.youtube.com/@usuario
+  # github: https://github.com/organizacion
+  # drive: https://drive.google.com/drive/folders/id
+  # eventSurvey: https://pulse.amazon/survey/ID
+  # satisfactionSurvey: https://forms.gle/ID
 
 startGroup:
   deadline: 2027-01-24T23:59:00-08:00

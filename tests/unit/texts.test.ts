@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import en from '../../src/i18n/en.json';
+import es from '../../src/i18n/es.json';
 import { fill } from '../../src/i18n/index.ts';
-import pt from '../../src/i18n/pt.json';
 import { ROUTES } from '../../src/i18n/routes.ts';
 import { formatDate, formatDeadline } from '../../src/lib/format.ts';
 import { mosaic } from '../../src/lib/mosaic.ts';
@@ -14,11 +14,11 @@ const shape = (value: unknown, path = ''): string[] =>
 
 describe('translations', () => {
   it('given both languages, when compared, then keys, list sizes and placeholders match', () => {
-    expect(shape(en)).toEqual(shape(pt));
+    expect(shape(en)).toEqual(shape(es));
   });
 
   it('given the route table, when read, then no address repeats', () => {
-    const paths = Object.values(ROUTES).flatMap(({ pt, en }) => [pt, en]);
+    const paths = Object.values(ROUTES).flatMap(({ es, en }) => [es, en]);
     expect(new Set(paths).size).toBe(paths.length);
   });
 });
@@ -34,13 +34,13 @@ describe('fill', () => {
 });
 
 describe('dates', () => {
-  it('given a late night in Belém, when formatted, then keeps the local day', () => {
-    expect(formatDate(new Date('2027-02-14T02:30:00Z'), 'pt')).toBe('13 de fevereiro de 2027');
+  it('given a late night in La Paz, when formatted, then keeps the local day', () => {
+    expect(formatDate(new Date('2027-02-14T03:30:00Z'), 'es')).toBe('13 de febrero de 2027');
   });
 
   it('given an AWS deadline, when formatted, then shows the Pacific day', () => {
     const deadline = new Date('2027-01-24T23:59:00-08:00');
-    expect(formatDeadline(deadline, 'pt')).toBe('24 de janeiro de 2027');
+    expect(formatDeadline(deadline, 'es')).toBe('24 de enero de 2027');
   });
 });
 
@@ -52,6 +52,6 @@ describe('mosaic', () => {
   });
 
   it('given another seed, when drawn, then the picture changes', () => {
-    expect(mosaic(options)).not.toEqual(mosaic({ ...options, seed: 'ctf' }));
+    expect(mosaic(options)).not.toEqual(mosaic({ ...options, seed: 'charla' }));
   });
 });

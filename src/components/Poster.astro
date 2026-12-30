@@ -1,0 +1,79 @@
+---
+import chip from '../assets/brand/chip.svg?raw';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { VIVID_CLASS } from '../lib/brand-class.ts';
+import { EVENT_COLORS, EVENT_SHAPES, type EventType } from '../lib/catalog.ts';
+import { SHAPE_NAMES } from '../lib/shapes.ts';
+import Glyph from './Glyph.astro';
+import Traces from './Traces.astro';
+
+interface Props {
+  type: EventType;
+  index: number;
+  locale: Locale;
+}
+
+const { type, index, locale } = Astro.props;
+const { tag, title, text } = useTexts(locale).events.types[type];
+const color = EVENT_COLORS[type];
+const shape = EVENT_SHAPES[type];
+const partner = SHAPE_NAMES[(index * 3 + 4) % SHAPE_NAMES.length] ?? 'punto';
+const accent = color === 'green' ? 'bg-purple' : 'bg-green';
+---
+
+<li class:list={['poster', VIVID_CLASS[color]]}>
+  <div class="flex items-start justify-between gap-3">
+    <p class:list={['grow px-3 py-1 font-mono font-bold', accent]}>
+      <span aria-hidden="true">&gt; </span>{tag}<span aria-hidden="true">_</span>
+    </p>
+    <div class="flex gap-1">
+      <span class:list={['spin size-9', accent]}><Glyph shape={shape} /></span>
+      <span class="spin size-9 bg-night text-cream"><Glyph shape={partner} /></span>
+    </div>
+  </div>
+  <h3 class="mt-7 text-[2.125rem] leading-[1.05] tracking-tight">{title}</h3>
+  <div class="mt-6">
+    <Traces
+      shape={shape}
+      line="var(--color-night)"
+      dot="var(--color-night)"
+      tile="var(--color-night)"
+      ink={`var(--color-${color})`}
+    />
+  </div>
+  <p class="mt-6 leading-relaxed">{text}</p>
+  <div class="mt-auto flex items-center gap-3 pt-6 font-mono text-sm leading-tight font-bold">
+    <span class="size-10" aria-hidden="true" set:html={chip} />
+    UPB · La Paz
+    <span class="ml-auto text-3xl" aria-hidden="true">0{index + 1}</span>
+  </div>
+</li>
+
+<style>
+  .poster {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: min(21.5rem, 82vw);
+    min-height: 28rem;
+    padding: 1.5rem;
+    scroll-snap-align: center;
+    transition:
+      translate 220ms,
+      box-shadow 220ms;
+  }
+
+  .spin {
+    transition: rotate 400ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .poster:hover {
+    translate: -6px -6px;
+    box-shadow: 10px 10px 0 var(--color-line);
+  }
+
+  .poster:hover .spin {
+    rotate: 90deg;
+  }
+</style>

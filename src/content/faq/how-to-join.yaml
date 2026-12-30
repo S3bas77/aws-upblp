@@ -1,8 +1,8 @@
-order: 5
+order: 4
 onHome: true
 question:
-  pt: Como eu entro?
-  en: How do I join?
+  es: "¿Cómo me uno?"
+  en: "How do I join?"
 answer:
-  pt: Entre no nosso grupo do Meetup. É por lá que divulgamos os eventos e abrimos as inscrições. Depois, entre no grupo do WhatsApp para conversar com o pessoal no dia a dia.
-  en: Join our Meetup group. That is where we announce events and open registration. Then join the WhatsApp group to talk to everyone day to day.
+  es: "Con el botón Únete de esta página. Ahí están los canales donde anunciamos los eventos y abrimos inscripciones."
+  en: "Use the Join button on this page. It leads to the channels where we announce events and open registration."

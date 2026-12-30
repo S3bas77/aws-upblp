@@ -1,0 +1,44 @@
+---
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { EVENT_SHAPES, EVENT_TYPES } from '../lib/catalog.ts';
+import Glyph from './Glyph.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { types } = useTexts(Astro.props.locale).events;
+---
+
+<!-- Repite los formatos que aparecen más abajo, así que los lectores de pantalla la saltan. -->
+<div class="overflow-hidden bg-green py-3 text-night" aria-hidden="true">
+  <div class="belt">
+    {
+      [0, 1].map(() => (
+        <div class="flex">
+          {EVENT_TYPES.map((type) => (
+            <span class="flex items-center gap-6 pr-6 font-mono text-xl font-bold whitespace-nowrap sm:text-2xl">
+              &gt; {types[type].tag}_
+              <Glyph shape={EVENT_SHAPES[type]} class="size-7" />
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .belt {
+    display: flex;
+    width: max-content;
+    animation: belt 32s linear infinite;
+  }
+
+  @keyframes belt {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

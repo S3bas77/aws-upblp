@@ -1,10 +1,10 @@
 ---
-import AwsLogo from '../assets/brand/aws.svg';
-import weave from '../assets/brand/weave.svg?url';
+import { getCollection } from 'astro:content';
+import chip from '../assets/brand/chip.svg?raw';
 import { useTexts } from '../i18n/index.ts';
 import { HTML_LANG, type Locale } from '../i18n/locales.ts';
 import { type LocalizedPath, ROUTES, type RouteKey } from '../i18n/routes.ts';
-import { site } from '../lib/site.ts';
+import { joinUrl } from '../lib/site.ts';
 
 interface Props {
   locale: Locale;
@@ -13,71 +13,68 @@ interface Props {
 
 const { locale, paths } = Astro.props;
 const t = useTexts(locale).nav;
-const otherLocale: Locale = locale === 'pt' ? 'en' : 'pt';
-const items = [
+const otherLocale: Locale = locale === 'es' ? 'en' : 'es';
+const hasTeam = (await getCollection('team')).length > 0;
+const items: RouteKey[] = [
   'about',
   'events',
-  'team',
+  ...(hasTeam ? (['team'] as const) : []),
   'builderCenter',
   'startGroup',
   'faq',
-] as const satisfies RouteKey[];
+];
 const isCurrent = (key: RouteKey) => ROUTES[key][locale] === paths[locale];
+const join = joinUrl(ROUTES.home[locale]);
 ---
 
-<header class="sticky top-0 z-20 border-b border-line bg-black">
-  <div class="frame flex h-14 items-stretch justify-between">
-    <a href={ROUTES.home[locale]} class="flex items-stretch">
-      <span class="flex w-16 items-center justify-center"><AwsLogo width={40} height={24} aria-hidden="true" /><span class="sr-only">AWS</span></span>{' '}
-      <img src={weave} alt="" width="56" height="56" class="h-full w-auto" />
-      <span class="flex w-30 items-center bg-white px-3 font-mono text-[0.8125rem] leading-tight text-black sm:w-auto sm:text-[0.9375rem]">
-        Student Builder Group
-      </span>{' '}
-      <span class="flex items-center bg-purple px-3 font-mono text-[0.8125rem] text-black sm:text-[0.9375rem]">
-        {site.university.shortName}<span class="sr-only">, {t.home}</span>
+<header class="sticky top-0 z-20 border-b border-line bg-night">
+  <div class="frame pad flex h-16 items-stretch justify-between gap-4">
+    <a href={ROUTES.home[locale]} class="brand flex items-center gap-3">
+      <span class="chip block size-10" aria-hidden="true" set:html={chip} />
+      <span class="font-mono text-[0.9375rem] leading-[1.15] font-bold">
+        <span class="sr-only">AWS Student Builder Group </span><span aria-hidden="true">AWS SBG<br /></span>UPB · La Paz<span class="sr-only">, {t.home}</span>
       </span>
     </a>
 
-    <nav aria-label={t.label} class="hidden items-stretch xl:flex">
-      <ul class="flex items-stretch">
-        {
-          items.map((key) => (
-            <li class="flex">
-              <a
-                href={ROUTES[key][locale]}
-                aria-current={isCurrent(key) ? 'page' : undefined}
-                class="flex items-center px-3.5 text-[0.9375rem] decoration-1 underline-offset-8 hover:underline aria-[current=page]:underline"
-              >
-                {t[key]}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <a
-        href={paths[otherLocale]}
-        hreflang={HTML_LANG[otherLocale]}
-        lang={HTML_LANG[otherLocale]}
-        class="flex items-center border-l border-line px-4 text-[0.9375rem] underline-offset-8 hover:underline"
-      >
-        {t.switch}
+    <div class="flex items-center gap-5">
+      <nav aria-label={t.label} class="hidden h-full items-stretch xl:flex">
+        <ul class="flex items-stretch">
+          {
+            items.map((key) => (
+              <li class="flex">
+                <a
+                  href={ROUTES[key][locale]}
+                  aria-current={isCurrent(key) ? 'page' : undefined}
+                  class="nav-link flex items-center px-3.5 font-mono"
+                >
+                  {t[key]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={paths[otherLocale]}
+          hreflang={HTML_LANG[otherLocale]}
+          lang={HTML_LANG[otherLocale]}
+          class="nav-link flex items-center px-3.5 font-mono text-purple"
+        >
+          {t.switch}
+        </a>
+      </nav>
+      <a href={join} class="bg-green px-4 py-2 font-mono font-bold text-night transition-colors hover:bg-cream">
+        {t.join}
       </a>
-    </nav>
-
-    <button
-      type="button"
-      popovertarget="menu"
-      class="border-l border-line px-5 font-mono text-[0.9375rem] xl:hidden"
-    >
-      {t.open}
-    </button>
+      <button type="button" popovertarget="menu" class="h-full font-mono font-bold xl:hidden">{t.open}</button>
+    </div>
   </div>
+  <div class="progress" aria-hidden="true"></div>
 
   <nav
     id="menu"
     popover
     aria-label={t.label}
-    class="inset-auto top-14 right-0 left-0 m-0 w-full border-b border-line bg-black text-white"
+    class="inset-auto top-16 right-0 left-0 m-0 w-full border-b border-line bg-night text-cream"
   >
     <ul>
       {
@@ -86,7 +83,7 @@ const isCurrent = (key: RouteKey) => ROUTES[key][locale] === paths[locale];
             <a
               href={ROUTES[key][locale]}
               aria-current={isCurrent(key) ? 'page' : undefined}
-              class="block px-5 py-4 font-mono text-lg aria-[current=page]:underline"
+              class="block px-5 py-4 font-mono text-xl font-bold aria-[current=page]:text-green"
             >
               {t[key]}
             </a>
@@ -98,7 +95,7 @@ const isCurrent = (key: RouteKey) => ROUTES[key][locale] === paths[locale];
           href={paths[otherLocale]}
           hreflang={HTML_LANG[otherLocale]}
           lang={HTML_LANG[otherLocale]}
-          class="block px-5 py-4 font-mono text-lg"
+          class="block px-5 py-4 font-mono text-xl font-bold text-purple"
         >
           {t.switch}
         </a>
@@ -106,3 +103,57 @@ const isCurrent = (key: RouteKey) => ROUTES[key][locale] === paths[locale];
     </ul>
   </nav>
 </header>
+
+<style>
+  header {
+    view-transition-name: header;
+  }
+
+  .chip {
+    transition: rotate 500ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .brand:hover .chip {
+    rotate: 90deg;
+  }
+
+  .nav-link {
+    border-bottom: 3px solid transparent;
+    border-top: 3px solid transparent;
+    transition: border-color 160ms;
+  }
+
+  .nav-link:hover {
+    border-bottom-color: var(--color-purple);
+  }
+
+  .nav-link[aria-current] {
+    border-bottom-color: var(--color-green);
+  }
+
+  .progress {
+    display: none;
+  }
+
+  /* El avance de lectura es una pista que se llena. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .progress {
+        position: absolute;
+        inset: auto 0 -2px;
+        display: block;
+        height: 3px;
+        background: var(--color-green);
+        transform-origin: left;
+        animation: fill linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+import { SHAPES, type Shape } from '../lib/shapes.ts';
+
+interface Props {
+  shape: Shape;
+  class?: string;
+}
+
+const { shape, class: className } = Astro.props;
+---
+
+<svg viewBox="0 0 100 100" class={className} aria-hidden="true"><path d={SHAPES[shape]} fill="currentColor" /></svg>

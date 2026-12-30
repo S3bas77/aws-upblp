@@ -23,7 +23,9 @@ const toSlug = ({ title, start }: MeetupEvent) =>
 async function knownMeetupIds(): Promise<Set<string>> {
   const folders = await readdir(EVENTS_DIR);
   const events = await Promise.all(
-    folders.map((folder) => readYaml(join(EVENTS_DIR, folder, 'event.yaml'))),
+    folders
+      .filter((folder) => !folder.startsWith('.'))
+      .map((folder) => readYaml(join(EVENTS_DIR, folder, 'event.yaml'))),
   );
   return new Set(events.map(({ meetupId }) => meetupId));
 }
@@ -39,7 +41,7 @@ async function createDraft(event: MeetupEvent): Promise<string> {
   await mkdir(folder);
   const data = {
     draft: true,
-    type: 'meetup',
+    type: 'charla',
     role: 'organizer',
     start: event.start,
     end: event.end,
@@ -49,8 +51,8 @@ async function createDraft(event: MeetupEvent): Promise<string> {
   const text = (summary: string) => `---\n${stringify({ title: event.title, summary })}---\n`;
   await writeFile(join(folder, 'event.yaml'), stringify(data));
   await writeFile(
-    join(folder, 'pt.md'),
-    text('Escreva um resumo do evento em uma frase, com 50 a 200 caracteres.'),
+    join(folder, 'es.md'),
+    text('Escribe un resumen del evento en una frase, de 50 a 200 caracteres.'),
   );
   await writeFile(
     join(folder, 'en.md'),
@@ -60,6 +62,7 @@ async function createDraft(event: MeetupEvent): Promise<string> {
 }
 
 const { links } = await readYaml('src/data/site.yaml');
+if (!links.meetup) throw new Error('Agrega links.meetup en src/data/site.yaml');
 const events = parseCalendar(await fetchCalendar(links.meetup));
 await writeFile(SNAPSHOT, `${JSON.stringify(events, null, 2)}\n`);
 

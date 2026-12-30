@@ -1,9 +1,10 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { CERTIFICATIONS, EVENT_TYPES, PROJECT_ICONS } from './lib/catalog.ts';
+import { CERTIFICATIONS, EVENT_TYPES } from './lib/catalog.ts';
+import { SHAPE_NAMES } from './lib/shapes.ts';
 
-const localized = z.strictObject({ pt: z.string().min(1), en: z.string().min(1) });
+const localized = z.strictObject({ es: z.string().min(1), en: z.string().min(1) });
 
 const events = defineCollection({
   loader: glob({
@@ -30,7 +31,7 @@ const events = defineCollection({
 });
 
 const eventTexts = defineCollection({
-  loader: glob({ base: './src/content/events', pattern: '*/{pt,en}.md' }),
+  loader: glob({ base: './src/content/events', pattern: '*/{es,en}.md' }),
   schema: z.strictObject({ title: z.string(), summary: z.string().min(50).max(200) }),
 });
 
@@ -69,13 +70,20 @@ const projects = defineCollection({
     z.strictObject({
       name: z.string(),
       order: z.int(),
-      /** Drawn over a mosaic when the project has no image. */
-      icon: z.enum(PROJECT_ICONS),
+      /** Se dibuja sobre un mosaico cuando el proyecto no tiene imagen. */
+      icon: z.enum(SHAPE_NAMES),
       image: image().optional(),
       text: localized,
       repository: z.url(),
       website: z.url().optional(),
     }),
+});
+
+/** Fotos sueltas del grupo para la portada. */
+const gallery = defineCollection({
+  loader: glob({ base: './src/content/gallery', pattern: '*.yaml' }),
+  schema: ({ image }) =>
+    z.strictObject({ order: z.int(), photo: image(), alt: localized, caption: localized }),
 });
 
 const faq = defineCollection({
@@ -89,7 +97,7 @@ const faq = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ base: './src/content/pages', pattern: '*/{pt,en}.md' }),
+  loader: glob({ base: './src/content/pages', pattern: '*/{es,en}.md' }),
   schema: ({ image }) =>
     z.strictObject({
       title: z.string(),
@@ -99,4 +107,4 @@ const pages = defineCollection({
     }),
 });
 
-export const collections = { events, eventTexts, team, highlights, projects, faq, pages };
+export const collections = { events, eventTexts, team, highlights, projects, gallery, faq, pages };

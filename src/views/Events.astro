@@ -8,7 +8,7 @@ import { ROUTES } from '../i18n/routes.ts';
 import Base from '../layouts/Base.astro';
 import { getAgenda } from '../lib/events.ts';
 import { formatDate } from '../lib/format.ts';
-import { site } from '../lib/site.ts';
+import { joinUrl } from '../lib/site.ts';
 
 interface Props {
   locale: Locale;
@@ -51,18 +51,18 @@ const hasUpcoming = upcoming.length + onlyOnMeetup.length > 0;
           </ul>
         ) : (
           <p class="pad pb-10 text-soft">
-            <a href={site.links.meetup} class="link">{t.none}</a>
+            <a href={joinUrl(ROUTES.home[locale])} class="link">{t.none}</a>
           </p>
         )
       }
     </div>
   </section>
-  <section>
+  {past.length > 0 && <section>
     <div class="frame overflow-hidden">
       <h2 class="pad text-title pt-14 pb-8">{t.past}</h2>
       <ul class="grid sm:grid-cols-2 lg:grid-cols-3">
         {past.map((event) => <EventCard event={event} locale={locale} />)}
       </ul>
     </div>
-  </section>
+  </section>}
 </Base>

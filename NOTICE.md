@@ -14,6 +14,7 @@ If you adapt this project, replace these files with your own.
 ## Third-party work
 
 - Icons: [Lucide](https://lucide.dev), ISC license. Some of them derive from [Feather](https://feathericons.com), MIT license.
+- Social network icons: [Simple Icons](https://simpleicons.org), CC0 1.0. The logos are trademarks of their owners.
 - Fonts: [IBM Plex Mono](https://github.com/IBM/plex) and [Inter](https://rsms.me/inter/), SIL Open Font License 1.1.
 
 The full text of these licenses comes with the packages installed by `npm ci`.

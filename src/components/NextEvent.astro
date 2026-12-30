@@ -17,11 +17,11 @@ const t = useTexts(locale).events;
 const { type, venue } = event.data;
 ---
 
-<div class:list={['border-b border-black', vividClass(type)]} style="--focus: #000">
-  <div class="frame grid border-black/25 lg:grid-cols-2">
+<div class:list={['border-b border-night', vividClass(type)]} style="--focus: var(--color-night)">
+  <div class="frame grid lg:grid-cols-2">
     <div class="pad flex flex-col items-start justify-center py-12">
       <slot />
-      <p class="text-title font-mono">{event.texts[locale].data.title}</p>
+      <p class="text-title font-mono font-bold">{event.texts[locale].data.title}</p>
       <p class="mt-5 text-lg">
         <span class="inline-block first-letter:uppercase">{formatWeekday(event.start, locale)}</span>{', '}
         <time datetime={event.start.toISOString()}>{formatDate(event.start, locale)}</time>

@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 const photos = globSync('src/{assets/photos,content}/**/*.{jpg,jpeg,png,webp}');
 
 describe('photos', () => {
+  it.runIf(photos.length === 0)('there are none yet', () => {});
+
   it.each(photos)('%s went through "npm run photo"', async (path) => {
     const { exif, xmp, width, height } = await sharp(path).metadata();
     expect({ hasMetadata: Boolean(exif ?? xmp) }).toEqual({ hasMetadata: false });

@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import aif from '../assets/certs/ai-practitioner.svg?url';
 import clf from '../assets/certs/cloud-practitioner.svg?url';
-import ejpt from '../assets/certs/ejpt.svg?url';
 import saa from '../assets/certs/solutions-architect-associate.svg?url';
 import PageHeader from '../components/PageHeader.astro';
 import { fill, useTexts } from '../i18n/index.ts';
@@ -19,7 +18,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTexts(locale).team;
 const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
-const badges = { CLF: clf, AIF: aif, SAA: saa, eJPT: ejpt };
+const badges = { CLF: clf, AIF: aif, SAA: saa };
 const networks = {
   linkedin: 'LinkedIn',
   github: 'GitHub',
@@ -36,6 +35,7 @@ const networkKeys = Object.keys(networks) as (keyof typeof networks)[];
   crumbs={[{ name: t.title, path: ROUTES.team[locale] }]}
 >
   <PageHeader title={t.title} intro={t.intro} seed="team" />
+  {team.length === 0 && <p class="frame pad pad-y text-heading">{t.soon}</p>}
   <ul class="frame grid md:grid-cols-2">
     {
       team.map(({ data }) => (

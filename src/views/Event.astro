@@ -2,11 +2,13 @@
 import { getImage, Image } from 'astro:assets';
 import { render } from 'astro:content';
 import EventCover from '../components/EventCover.astro';
+import Glyph from '../components/Glyph.astro';
 import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { eventPath, ROUTES } from '../i18n/routes.ts';
 import Base from '../layouts/Base.astro';
-import { darkClass, EVENT_ICONS, vividClass } from '../lib/event-style.ts';
+import { EVENT_SHAPES } from '../lib/catalog.ts';
+import { vividClass } from '../lib/event-style.ts';
 import { meetupUrl, type SiteEvent } from '../lib/events.ts';
 import { formatDate, formatMonth, formatTime, formatWeekday } from '../lib/format.ts';
 import { ogImagePath } from '../lib/og.ts';
@@ -27,7 +29,6 @@ const paths = eventPath(event.slug);
 const origin = Astro.site as URL;
 const isUpcoming = end > new Date();
 const onMeetup = meetupUrl(event);
-const Icon = EVENT_ICONS[data.type];
 const cover = data.cover && (await getImage({ src: data.cover.src, width: 1200, format: 'jpeg' }));
 const imageUrl = new URL(cover?.src ?? ogImagePath(paths[locale]), origin).href;
 const hours = data.end
@@ -51,8 +52,8 @@ const title = text.data.title;
   graph={[eventSchema(origin, event, locale, imageUrl)]}
 >
   <article>
-    <header class:list={['border-b border-line', darkClass(data.type)]}>
-      <div class="frame grid border-black/30 lg:grid-cols-2">
+    <header class:list={['border-b border-line', 'bg-dusk']}>
+      <div class="frame grid lg:grid-cols-2">
         <div class="pad flex flex-col justify-center py-12 lg:py-16">
           <h1 class="text-title max-w-[22ch]">{title}</h1>
           <p class="mt-5 max-w-[56ch] text-lg">{text.data.summary}</p>
@@ -79,8 +80,8 @@ const title = text.data.title;
     <div class="frame grid lg:grid-cols-[22rem_1fr]">
       <div class="border-line max-lg:border-b lg:border-r">
         <p class:list={['flex items-center gap-3 px-5 py-4 font-mono', vividClass(data.type)]}>
-          <Icon size={24} stroke-width={1.5} aria-hidden="true" />
-          {t.types[data.type]}
+          <Glyph shape={EVENT_SHAPES[data.type]} class="size-7" />
+          {t.types[data.type].tag}
         </p>
         <dl class="facts">
           <div>

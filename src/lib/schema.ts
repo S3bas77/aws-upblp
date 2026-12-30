@@ -1,7 +1,7 @@
 import { HTML_LANG, type Locale } from '../i18n/locales.ts';
 import { eventPath } from '../i18n/routes.ts';
 import { meetupUrl, type SiteEvent } from './events.ts';
-import { site } from './site.ts';
+import { COMMUNITY_LINKS, site } from './site.ts';
 
 type JsonLd = Record<string, unknown>;
 
@@ -12,19 +12,18 @@ export function organization(origin: URL, description: string): JsonLd {
     '@type': 'Organization',
     '@id': organizationId(origin),
     name: site.name,
-    alternateName: [site.shortName, site.officialName, site.formerName].filter(Boolean),
+    alternateName: [site.shortName, 'AWS SBG UPB La Paz'],
     url: origin.href,
     logo: new URL('/logo.png', origin).href,
     description,
-    email: site.email,
-    foundingDate: site.foundedIn,
+    ...(site.email && { email: site.email }),
+    ...(site.foundedIn && { foundingDate: site.foundedIn }),
     areaServed: site.address.region,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: site.address.street,
+      ...(site.address.street && { streetAddress: site.address.street }),
       addressLocality: site.address.city,
-      addressRegion: site.address.regionCode,
-      postalCode: site.address.postalCode,
+      addressRegion: site.address.region,
       addressCountry: site.address.countryCode,
     },
     parentOrganization: {
@@ -33,13 +32,7 @@ export function organization(origin: URL, description: string): JsonLd {
       alternateName: site.university.shortName,
       url: site.university.url,
     },
-    sameAs: [
-      site.links.meetup,
-      site.links.instagram,
-      site.links.linkedin,
-      site.links.youtube,
-      site.links.github,
-    ],
+    sameAs: COMMUNITY_LINKS.map(({ url }) => url),
   };
 }
 
@@ -88,7 +81,7 @@ export function eventSchema(
             '@type': 'PostalAddress',
             streetAddress: data.venue.address,
             addressLocality: data.venue.city,
-            addressRegion: site.address.regionCode,
+            addressRegion: site.address.region,
             addressCountry: site.address.countryCode,
           },
         }

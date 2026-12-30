@@ -1,8 +1,8 @@
-order: 3
+order: 2
 onHome: true
 question:
-  pt: Preciso saber AWS para entrar?
-  en: Do I need to know AWS to join?
+  es: "¿Necesito saber AWS para participar?"
+  en: "Do I need to know AWS to take part?"
 answer:
-  pt: Não. Os encontros misturam quem está começando com quem já trabalha com nuvem, e boa parte da programação é introdutória.
-  en: No. Our events mix beginners with people who already work with cloud, and much of the program is introductory.
+  es: "No. Puedes llegar sin haber abierto nunca la consola. Lo que necesitas es curiosidad y ganas de probar cosas."
+  en: "No. You can come without ever having opened the console. What you need is curiosity and the will to try things."

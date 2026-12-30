@@ -1,11 +1,11 @@
 import en from './en.json';
+import es from './es.json';
 import type { Locale } from './locales.ts';
-import pt from './pt.json';
 
-export type Dictionary = typeof pt;
+export type Dictionary = typeof es;
 
 // The annotation makes the type check fail when a key exists in only one language.
-const dictionaries: Record<Locale, Dictionary> = { pt, en };
+const dictionaries: Record<Locale, Dictionary> = { es, en };
 
 export const useTexts = (locale: Locale): Dictionary => dictionaries[locale];
 

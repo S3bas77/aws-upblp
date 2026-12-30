@@ -1,10 +1,9 @@
 import { readFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import satori from 'satori';
 import sharp from 'sharp';
-import weave from '../assets/brand/weave.svg?raw';
-import { BRAND_PAIRS, type BrandColor } from './catalog.ts';
-import { mosaic } from './mosaic.ts';
+import chip from '../assets/brand/chip.svg?raw';
+import { BRAND, type BrandColor, CREAM, NIGHT } from './catalog.ts';
+import { mosaicSvg } from './mosaic.ts';
 import { site } from './site.ts';
 
 interface OgImage {
@@ -28,27 +27,25 @@ interface Node {
 
 const WIDTH = 1200;
 const HEIGHT = 630;
-const CELL = 70;
-const COLUMNS = 5;
-const BAR = CELL;
+const CELL = 135;
+const COLUMNS = 3;
+const BAR = 90;
 
-const require = createRequire(import.meta.url);
-const font = readFile(
-  require.resolve('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff'),
-);
+// Satori no lee woff2, así que la fuente de las imágenes sociales va aparte.
+const font = readFile('src/assets/fonts/ubuntu-sans-mono-700.ttf');
 
 const box = (style: Style, children?: string | Node[]): Node => ({
   type: 'div',
   props: { style: { display: 'flex', ...style }, ...(children !== undefined && { children }) },
 });
 
-const weaveImage = (size: number): Node => ({
+const image = (svg: string, width: number, height: number): Node => ({
   type: 'img',
   props: {
     style: {},
-    width: size,
-    height: size,
-    src: `data:image/svg+xml;base64,${Buffer.from(weave).toString('base64')}`,
+    width,
+    height,
+    src: `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
   },
 });
 
@@ -58,57 +55,42 @@ export async function renderOgImage({
   detail,
   color,
 }: OgImage): Promise<Uint8Array<ArrayBuffer>> {
-  const tiles = mosaic({ seed, columns: COLUMNS, rows: 8, density: 0.6, color }).map(
-    ({ x, y, fill }) =>
-      box({
-        position: 'absolute',
-        left: x * CELL,
-        top: y * CELL,
-        width: CELL,
-        height: CELL,
-        background: fill,
-      }),
-  );
-  const accent = color ? BRAND_PAIRS[color].vivid : BRAND_PAIRS.purple.vivid;
+  const accent = BRAND[color ?? 'purple'];
+  const tiles = mosaicSvg({ seed, columns: COLUMNS, rows: 4, density: 0.7, color });
 
   const svg = await satori(
     box(
-      { width: '100%', height: '100%', flexDirection: 'column', background: '#000', color: '#fff' },
+      {
+        width: '100%',
+        height: '100%',
+        flexDirection: 'column',
+        background: NIGHT,
+        color: CREAM,
+      },
       [
         box({ flexGrow: 1 }, [
           box({ flexGrow: 1, flexDirection: 'column', justifyContent: 'center', padding: 64 }, [
             box(
-              { fontSize: title.length > 45 ? 56 : 72, lineHeight: 1.1, letterSpacing: '-0.04em' },
+              { fontSize: title.length > 45 ? 54 : 70, lineHeight: 1.1, letterSpacing: '-0.03em' },
               title,
             ),
-            ...(detail ? [box({ marginTop: 32, fontSize: 32, color: '#C5C5CC' }, detail)] : []),
+            ...(detail ? [box({ marginTop: 28, fontSize: 32, color: BRAND.lilac }, detail)] : []),
           ]),
-          box(
-            { position: 'relative', width: CELL * COLUMNS, height: HEIGHT - BAR, flexShrink: 0 },
-            tiles,
-          ),
+          box({ width: CELL * COLUMNS, height: HEIGHT - BAR, flexShrink: 0 }, [
+            image(tiles, CELL * COLUMNS, CELL * 4),
+          ]),
         ]),
-        box({ height: BAR, borderTop: '1px solid #3D3D42', fontSize: 28 }, [
-          weaveImage(BAR),
-          box(
-            { alignItems: 'center', background: '#fff', color: '#000', padding: '0 24px' },
-            'Student Builder Group',
-          ),
-          box(
-            { alignItems: 'center', background: accent, color: '#000', padding: '0 24px' },
-            site.university.shortName,
-          ),
-          box(
-            { alignItems: 'center', padding: '0 24px', color: '#C5C5CC' },
-            new URL(site.url).host,
-          ),
+        box({ height: BAR, fontSize: 28, background: accent, color: NIGHT, alignItems: 'center' }, [
+          box({ padding: '0 20px 0 32px' }, [image(chip.replace('currentColor', NIGHT), 46, 46)]),
+          box({ flexGrow: 1 }, 'AWS Student Builder Group UPB · La Paz'),
+          box({ padding: '0 32px' }, new URL(site.url).host),
         ]),
       ],
     ) as Parameters<typeof satori>[0],
     {
       width: WIDTH,
       height: HEIGHT,
-      fonts: [{ name: 'IBM Plex Mono', data: await font, weight: 400, style: 'normal' }],
+      fonts: [{ name: 'Ubuntu Sans Mono', data: await font, weight: 700, style: 'normal' }],
     },
   );
   return new Uint8Array(await sharp(Buffer.from(svg)).png({ palette: true }).toBuffer());

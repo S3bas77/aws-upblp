@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { HASH_LINKS } from '../../src/lib/hash-links.ts';
 import { DIST, isServed, ORIGIN, pages, redirects } from './pages.ts';
 
 const each = pages.map((page) => [page.path, page.root] as const);
@@ -20,7 +19,7 @@ describe.each(each)('%s', (path, root) => {
   it('links both languages to pages that exist', () => {
     const alternates = root.querySelectorAll('link[rel=alternate][hreflang]');
     expect(alternates.map((link) => link.getAttribute('hreflang'))).toEqual([
-      'pt-BR',
+      'es-BO',
       'en',
       'x-default',
     ]);
@@ -55,13 +54,15 @@ describe.each(each)('%s', (path, root) => {
     );
     expect(organization).toMatchObject({
       url: `${ORIGIN}/`,
-      name: 'AWS Student Builder Group UEPA',
+      name: 'AWS Student Builder Group UPB La Paz',
     });
   });
 });
 
 describe('event pages', () => {
   const events = each.filter(([path]) => /\/(eventos|events)\//.test(path));
+
+  it.runIf(events.length === 0)('there are none yet', () => {});
 
   it.each(events)('%s has the fields Google requires for events', (_, root) => {
     const event = jsonLd(root).find((item: { '@type': string }) => item['@type'] === 'Event');
@@ -87,14 +88,7 @@ describe('whole site', () => {
   });
 
   it('sends every redirect to a page that exists', () => {
-    expect(redirects.map(({ path }) => path).sort()).toEqual([
-      '/manifesto',
-      '/privacy',
-      '/program',
-      '/socials',
-      '/terms',
-    ]);
-    expect(Object.values(HASH_LINKS).filter((target) => !isServed(target))).toEqual([]);
+    expect(redirects.map(({ path }) => path).sort()).toEqual(['/faq', '/links']);
   });
 
   it('lets every crawler in and points to the sitemap', () => {

@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/locales.ts';
-import { EVENT_COLORS } from '../lib/catalog.ts';
-import { EVENT_ICONS } from '../lib/event-style.ts';
+import { EVENT_COLORS, EVENT_SHAPES } from '../lib/catalog.ts';
 import type { SiteEvent } from '../lib/events.ts';
 import IconCover from './IconCover.astro';
 
@@ -30,6 +29,6 @@ const { cover, type } = event.data;
       class="h-full w-full object-cover"
     />
   ) : (
-    <IconCover seed={event.slug} color={EVENT_COLORS[type]} icon={EVENT_ICONS[type]} />
+    <IconCover seed={event.slug} color={EVENT_COLORS[type]} icon={EVENT_SHAPES[type]} />
   )
 }

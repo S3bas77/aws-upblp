@@ -1,0 +1,12 @@
+---
+import { SOCIAL_ICONS, type SocialNetwork } from '../lib/social-icons.ts';
+
+interface Props {
+  name: SocialNetwork;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" class:list={['shrink-0', className]} aria-hidden="true"><path d={SOCIAL_ICONS[name]} fill="currentColor" /></svg>
