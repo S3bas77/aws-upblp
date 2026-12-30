@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # Every six hours: refreshes the agenda and moves past events to the history.
+    # Amplify builds every push by itself. Every six hours this refreshes the agenda and moves past events to the history.
     - cron: "17 */6 * * *"
   workflow_dispatch:
 
@@ -12,35 +12,33 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: deploy-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
   checks:
+    if: github.event_name == 'push'
     uses: ./.github/workflows/checks.yml
 
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: checks
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-
-  notify:
-    if: github.event_name == 'push'
-    needs: deploy
+  refresh:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # The site is already online, so a search engine out of service must not fail the deploy.
-    continue-on-error: true
+    steps:
+      - name: Ask Amplify for a new build
+        env:
+          WEBHOOK: ${{ secrets.AMPLIFY_WEBHOOK_URL }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "::warning::Falta el secreto AMPLIFY_WEBHOOK_URL. Mira docs/deploy.md."
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 3 -X POST -H 'Content-Type: application/json' -d '{}' "$WEBHOOK"
+
+  notify:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,4 +48,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The site is already online, so a search engine out of service must not fail the run.
       - run: npm run notify
+        continue-on-error: true

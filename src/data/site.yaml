@@ -1,7 +1,7 @@
 # Datos usados en todo el sitio. Lo que está comentado (#) falta completar: mientras no
 # exista, el sitio oculta ese enlace o dato en lugar de mostrar algo falso.
 
-# Dirección final. En GitHub Pages debe ser un dominio propio o un repositorio <usuario>.github.io.
+# Dirección final: la que da Amplify o un dominio propio.
 url: https://s3bas77.github.io
 name: AWS Student Builder Group UPB La Paz
 shortName: AWS SBG UPB

@@ -4,7 +4,7 @@ Otros AWS Student Builder Groups pueden usar este sitio como base. Necesitas una
 
 ## 1. Copia el código
 
-Crea un repositorio con **Fork** y nómbralo `<usuario>.github.io`. En **Settings > Pages**, elige **GitHub Actions** como origen.
+Crea un repositorio con **Fork** y publícalo con los pasos de [Publicación](deploy.md).
 
 ## 2. Cambia los datos
 

@@ -12,7 +12,7 @@ Si cierras la ventana emergente de la portada, tu navegador guarda la fecha para
 
 ## Alojamiento
 
-Las páginas están en GitHub Pages. Como cualquier servidor, GitHub registra la dirección IP de quien entra, por seguridad. Esos registros siguen la [política de privacidad de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) y el grupo no tiene acceso a ellos.
+Las páginas están en AWS Amplify. Como cualquier servidor, registra la dirección IP de quien entra, por seguridad. Quienes administran el sitio pueden consultar esos registros. AWS los trata según su [aviso de privacidad](https://aws.amazon.com/privacy/).
 
 ## Enlaces externos
 

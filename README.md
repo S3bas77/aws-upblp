@@ -5,7 +5,7 @@
 <h1 align="center">AWS Student Builder Group UPB La Paz</h1>
 
 <p align="center">
-  <a href="https://github.com/S3bas77/upb.lp.sbg/actions/workflows/deploy.yml"><img src="https://github.com/S3bas77/upb.lp.sbg/actions/workflows/deploy.yml/badge.svg" alt="Estado de la publicación"></a>
+  <a href="https://github.com/S3bas77/aws-upblp/actions/workflows/deploy.yml"><img src="https://github.com/S3bas77/aws-upblp/actions/workflows/deploy.yml/badge.svg" alt="Estado de la publicación"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/c%C3%B3digo-MIT-C785FF" alt="Código con licencia MIT"></a>
   <a href="LICENSE-CONTENT"><img src="https://img.shields.io/badge/textos-CC%20BY%204.0-A0FF52" alt="Textos con licencia CC BY 4.0"></a>
 </p>
@@ -46,7 +46,7 @@ Empieza por la [guía rápida](docs/guia-rapida.md): explica cómo agregar event
 
 ## Cómo colaborar
 
-Puedes ayudar sin saber programar. [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo enviar un cambio. ¿Encontraste un dato equivocado? [Avísanos](https://github.com/S3bas77/upb.lp.sbg/issues/new/choose).
+Puedes ayudar sin saber programar. [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo enviar un cambio. ¿Encontraste un dato equivocado? [Avísanos](https://github.com/S3bas77/aws-upblp/issues/new/choose).
 
 ## Licencias
 

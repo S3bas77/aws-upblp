@@ -1,0 +1,15 @@
+# Cómo construye el sitio AWS Amplify Hosting.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - "**/*"

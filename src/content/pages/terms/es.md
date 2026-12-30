@@ -6,7 +6,7 @@ updated: 2026-12-29
 
 ## Contenido y código
 
-El código usa la licencia MIT y los textos, la licencia [Creative Commons Atribución 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). El sitio se basa en un proyecto de código abierto, traducido y adaptado. Los créditos están en el [archivo de licencia](https://github.com/S3bas77/upb.lp.sbg/blob/main/LICENSE).
+El código usa la licencia MIT y los textos, la licencia [Creative Commons Atribución 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). El sitio se basa en un proyecto de código abierto, traducido y adaptado. Los créditos están en el [archivo de licencia](https://github.com/S3bas77/aws-upblp/blob/main/LICENSE).
 
 Las licencias no incluyen las fotos de personas, el logo del grupo, la marca de la UPB ni las marcas de Amazon Web Services.
 

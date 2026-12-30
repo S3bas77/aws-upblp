@@ -19,7 +19,7 @@ const isRedirect = ({ root }: (typeof documents)[number]) =>
 export const redirects = documents.filter(isRedirect);
 export const pages = documents.filter((page) => !isRedirect(page) && page.path !== '/404');
 
-/** GitHub Pages serves /about from about.html. */
+/** The host serves /about from about.html. */
 export function isServed(url: string): boolean {
   const path = decodeURI(new URL(url, ORIGIN).pathname);
   if (path === '/') return true;

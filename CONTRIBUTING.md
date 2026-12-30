@@ -4,7 +4,7 @@ Toda persona es bienvenida. Al participar aceptas el [Código de Conducta](CODE_
 
 ## Corregir un texto
 
-Abre el archivo en GitHub, haz clic en el lápiz y propón el cambio. La [documentación](docs/README.md) indica qué archivo editar. Si prefieres no tocar archivos, [abre un issue](https://github.com/S3bas77/upb.lp.sbg/issues/new/choose).
+Abre el archivo en GitHub, haz clic en el lápiz y propón el cambio. La [documentación](docs/README.md) indica qué archivo editar. Si prefieres no tocar archivos, [abre un issue](https://github.com/S3bas77/aws-upblp/issues/new/choose).
 
 ## Cambiar el código
 

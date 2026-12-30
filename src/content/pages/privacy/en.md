@@ -12,7 +12,7 @@ When you close the pop-up on the home page, your browser saves the date so it do
 
 ## Hosting
 
-The pages are on GitHub Pages. Like any server, GitHub logs the IP address of visitors for security. Those logs follow the [GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement), and the group has no access to them.
+The pages are on AWS Amplify. Like any server, it logs the IP address of visitors for security. The people who run the site can consult those logs. AWS handles them under its [privacy notice](https://aws.amazon.com/privacy/).
 
 ## External links
 

@@ -1,18 +1,19 @@
 # Publicación
 
-El sitio está en GitHub Pages y lo publica el flujo `deploy.yml`:
+El sitio está en AWS Amplify Hosting, que lo construye con `amplify.yml`:
 
 - con cada cambio en `main`;
-- cada seis horas, para actualizar la agenda y pasar los eventos terminados al historial;
-- cuando alguien hace clic en **Run workflow**, en la pestaña **Actions**.
+- cada seis horas, cuando el flujo `deploy.yml` se lo pide, para actualizar la agenda;
+- cuando alguien hace clic en **Run workflow**, en **Actions > Deploy**.
 
-Antes de publicar se ejecutan las mismas revisiones que en un pull request. Si una falla, queda en línea la versión anterior.
+GitHub ejecuta las revisiones con cada cambio, a la vez que Amplify publica. Si **Deploy** sale en rojo, corrige el problema o deshaz el cambio. Si el build de Amplify falla, queda en línea la versión anterior.
 
 ## La primera vez
 
-1. El sitio funciona en la raíz de una dirección. Nombra el repositorio `<usuario>.github.io` o usa un dominio propio.
-2. Escribe esa dirección en `url`, en `src/data/site.yaml`.
-3. En **Settings > Pages**, elige **GitHub Actions** como origen.
+1. En Amplify, conecta el repositorio y la rama `main`.
+2. Escribe la dirección que te da Amplify en `url`, en `src/data/site.yaml`.
+3. En Amplify, abre **Hosting > Build settings > Incoming webhooks** y crea uno para `main`.
+4. En GitHub, abre **Settings > Secrets and variables > Actions** y guarda esa dirección como `AMPLIFY_WEBHOOK_URL`. Es secreta: quien la tenga puede lanzar builds.
 
 ## La agenda dejó de actualizarse
 
