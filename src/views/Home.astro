@@ -49,7 +49,9 @@ const highlights = (await getCollection('highlights')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const team = (await getCollection('team', ({ data }) => data.core)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 const { deadline } = site.startGroup;
 const isApplicationOpen = deadline > new Date();
 const join = joinUrl(ROUTES.home[locale]);

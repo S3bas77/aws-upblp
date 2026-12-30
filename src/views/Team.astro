@@ -18,6 +18,10 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTexts(locale).team;
 const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { title: t.core, people: team.filter(({ data }) => data.core) },
+  { title: t.members, people: team.filter(({ data }) => !data.core) },
+].filter(({ people }) => people.length > 0);
 const badges = { CLF: clf, AIF: aif, SAA: saa };
 const networks = {
   linkedin: 'LinkedIn',
@@ -36,9 +40,11 @@ const networkKeys = Object.keys(networks) as (keyof typeof networks)[];
 >
   <PageHeader title={t.title} intro={t.intro} seed="team" />
   {team.length === 0 && <p class="frame pad pad-y text-heading">{t.soon}</p>}
-  <ul class="frame grid md:grid-cols-2">
+  {groups.map(({ title, people }) => <section class="frame">
+  <h2 class="pad text-title border-b border-line pt-14 pb-8">{title}</h2>
+  <ul class="grid md:grid-cols-2">
     {
-      team.map(({ data }) => (
+      people.map(({ data }) => (
         <li class="grid grid-cols-[8rem_1fr] border-b border-line sm:grid-cols-[14rem_1fr] md:odd:border-r">
           <Image
             src={data.photo}
@@ -48,7 +54,7 @@ const networkKeys = Object.keys(networks) as (keyof typeof networks)[];
             class="h-full w-full object-cover"
           />
           <div class="flex flex-col p-5 sm:p-6">
-            <h2 class="text-heading">{data.name}</h2>
+            <h3 class="text-heading">{data.name}</h3>
             <p class="mt-1 text-soft">{data.role[locale]}</p>
             {data.certifications.length > 0 && (
               <ul class="mt-4 flex flex-wrap gap-2" aria-label={t.certifications}>
@@ -73,4 +79,5 @@ const networkKeys = Object.keys(networks) as (keyof typeof networks)[];
       ))
     }
   </ul>
+  </section>)}
 </Base>

@@ -1,5 +1,6 @@
 name: Sebastian Chacon
 order: 1
+core: true
 role: { es: SBG Lead, en: SBG Lead }
 photo: ./sebastian-chacon.jpg
 links: {}

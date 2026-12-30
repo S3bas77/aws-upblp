@@ -44,6 +44,8 @@ const team = defineCollection({
     z.strictObject({
       name: z.string(),
       order: z.int(),
+      /** Core team oficial. Los demás salen como miembros de su área, solo en "Equipo". */
+      core: z.boolean().default(false),
       role: localized,
       photo: image(),
       certifications: z.array(z.enum(CERTIFICATIONS)).default([]),

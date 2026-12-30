@@ -14,5 +14,6 @@ export default defineConfig({
   // Direcciones cortas para material impreso y códigos QR.
   redirects: { '/links': '/enlaces', '/faq': '/preguntas' },
   integrations: [sitemap({ filter: (page) => !page.endsWith('/404') })],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss()], server: {
+    allowedHosts: ['.ngrok-free.dev']} },
 });

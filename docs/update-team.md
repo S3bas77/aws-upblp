@@ -13,6 +13,7 @@ Cada persona tiene un archivo `.yaml` y una foto en `src/content/team`. La pági
    ```yaml
    name: Nombre Apellido
    order: 1                      # posición en la página
+   core: true                    # core team; con false sale en "Miembros por área"
    role: { es: Comunicación, en: Communications }
    photo: ./nombre-apellido.jpg
    certifications: [CLF]         # bórralo si no tiene
