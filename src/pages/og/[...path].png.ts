@@ -37,6 +37,7 @@ async function listCards(): Promise<Card[]> {
       { path: ROUTES.links[locale], title: t.links.title },
       { path: ROUTES.startGroup[locale], title: t.startGroup.title, color: 'green' },
       { path: ROUTES.builderCenter[locale], title: t.builderCenter.title, color: 'lilac' },
+      { path: ROUTES.guide[locale], title: t.guide.title, color: 'green' },
       ...(['about', 'conduct', 'privacy', 'terms'] as const).map((page) => ({
         path: ROUTES[page][locale],
         title: proseTitle(page),

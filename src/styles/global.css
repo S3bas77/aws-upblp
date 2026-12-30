@@ -210,6 +210,13 @@
   animation-name: swap-in;
 }
 
+/* Las secciones que aún no se ven se calculan al acercarse. La primera carga es mucho más ligera. */
+main > section:nth-of-type(n + 3),
+main + footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 48rem;
+}
+
 /* Fuera de la pantalla no hay nada que animar. Base.astro marca lo que se ve. */
 [data-stage]:not([data-visible]) :is(.swap, .swap-next, .stop),
 [data-stage]:not([data-visible]) .stop::before,

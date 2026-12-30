@@ -51,6 +51,10 @@ Bórralo de `eventos-pasados.json` y agrega el código final de su enlace a `hid
 
 Con dos o más fotos, la carpeta se muestra como carrusel, en orden alfabético. Publica solo fotos de personas que dieron su permiso.
 
+## Capturas de la guía de Builder Center
+
+Guárdalas en `src/assets/photos/guia-builder-center` con el nombre de su paso: `cuenta-1.png` a `cuenta-5.png`, `verificacion-1.png` a `verificacion-5.png` y `premio-1.png` a `premio-3.png`. Aparecen solas debajo de cada paso. Tapa antes tu correo, tus códigos y tus documentos.
+
 ## Formulario del Road to Certification
 
 1. En Google Forms, abre el formulario publicado y copia la dirección larga: `https://docs.google.com/forms/d/e/.../viewform`. La corta (`forms.gle`) no sirve.

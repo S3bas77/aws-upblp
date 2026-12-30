@@ -6,6 +6,8 @@ for (const { path } of pages) {
   test(`${path} has no accessibility violations`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(path);
+    // Sections below the fold are laid out on scroll. Axe needs the whole page, already in place.
+    await page.addStyleTag({ content: '* { content-visibility: visible !important }' });
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
       .analyze();

@@ -1,0 +1,93 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import Steps from '../components/Steps.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { formatPlainDate } from '../lib/format.ts';
+import { photosByName } from '../lib/photos.ts';
+import { site } from '../lib/site.ts';
+
+/** Las capturas son opcionales: src/assets/photos/guia-builder-center/<sección>-<paso>.png */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const texts = useTexts(locale);
+const t = texts.guide;
+const { verifyUrl, guide } = site.studentRewards;
+const images = photosByName('guia-builder-center');
+const sections = [
+  { id: 'cuenta', ...t.account, link: { name: t.openBuilder, url: site.links.builderCenter } },
+  { id: 'verificacion', ...t.verify, link: { name: t.openRewards, url: verifyUrl } },
+  { id: 'premio', ...t.reward, link: { name: t.openDashboard, url: guide.dashboardUrl } },
+];
+const support = [
+  { name: t.supportSheerId, url: guide.sheerIdUrl },
+  { name: t.supportAws, url: guide.supportUrl },
+  { name: t.faq, url: guide.faqUrl },
+];
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.guide}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[
+    { name: texts.nav.builderCenter, path: ROUTES.builderCenter[locale] },
+    { name: texts.nav.guide, path: ROUTES.guide[locale] },
+  ]}
+  type="article"
+>
+  <PageHeader title={t.title} intro={t.lede} seed="guide" color="green">
+    <nav aria-label={t.index} class="mt-9 flex flex-wrap gap-3">
+      {sections.map(({ id, title }, index) => <a href={`#${id}`} class:list={['button', index === 0 ? 'button-solid' : 'button-line']}>{index + 1}. {title}</a>)}
+      <a href="#problemas" class="button button-line">{t.problemsTitle}</a>
+    </nav>
+  </PageHeader>
+
+  <section class="light bg-cream">
+    <div class="frame pad pad-y">
+      <h2 class="text-title mb-8">{t.beforeTitle}</h2>
+      <ul class="grid gap-4 md:grid-cols-2">
+        {t.before.map(({ title, text }) => (
+          <li class="border-2 border-night p-5">
+            <h3 class="text-heading">{title}</h3>
+            <p class="mt-2">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {sections.map(({ id, title, steps, link }, number) => (
+    <section id={id} class="scroll-mt-16 border-b border-line">
+      <div class="frame pad pad-y">
+        <h2 class="text-title">{number + 1}. {title}</h2>
+        <a href={link.url} class="button button-solid mt-6 mb-8">{link.name}</a>
+        <Steps steps={steps.map((step, index) => ({ ...step, image: images.get(`${id}-${index + 1}`) }))} />
+      </div>
+    </section>
+  ))}
+
+  <section id="problemas" class="light scroll-mt-16 bg-lilac">
+    <div class="frame pad pad-y">
+      <h2 class="text-title mb-8">{t.problemsTitle}</h2>
+      <dl class="grid gap-x-10 md:grid-cols-2">
+        {t.problems.map(({ title, text }) => (
+          <div class="border-t-2 border-night py-5">
+            <dt class="text-heading">{title}</dt>
+            <dd class="mt-2">{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+        {support.map(({ name, url }) => <li><a href={url} class="link">{name}</a></li>)}
+      </ul>
+      <p class="mt-8 text-sm">{fill(t.checkedOn, { date: formatPlainDate(guide.checkedOn, locale) })}</p>
+    </div>
+  </section>
+</Base>

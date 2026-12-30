@@ -69,4 +69,11 @@ startGroup:
 studentRewards:
   officialUrl: https://builder.aws.com/content/3I1qkUtKhwU6K1VaGkfYRwtbz3o/introducing-student-rewards-on-aws-builder-center
   verifyUrl: https://builder.aws.com/student-rewards
+  # Enlaces de la guía paso a paso y fecha en que se revisaron sus pasos.
+  guide:
+    dashboardUrl: https://builder.aws.com/profile/rewards
+    faqUrl: https://builder.aws.com/faq
+    supportUrl: https://builder.aws.com/support
+    sheerIdUrl: https://support.sheerid.com/en-US/help-center/student
+    checkedOn: 2026-12-30
   checkedOn: 2026-12-11

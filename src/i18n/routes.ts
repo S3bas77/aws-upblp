@@ -9,6 +9,7 @@ export const ROUTES = {
   faq: { es: '/preguntas', en: '/en/faq' },
   startGroup: { es: '/crear-un-sbg', en: '/en/start-a-group' },
   builderCenter: { es: '/builder-center', en: '/en/builder-center' },
+  guide: { es: '/guia-builder-center', en: '/en/builder-center-guide' },
   links: { es: '/enlaces', en: '/en/links' },
   conduct: { es: '/codigo-de-conducta', en: '/en/code-of-conduct' },
   privacy: { es: '/privacidad', en: '/en/privacy' },

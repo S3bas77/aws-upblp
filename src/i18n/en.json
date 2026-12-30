@@ -16,7 +16,8 @@
     "privacy": "Privacy",
     "terms": "Terms of use",
     "switch": "Español",
-    "join": "Join"
+    "join": "Join",
+    "guide": "Builder Center guide"
   },
   "home": {
     "certTag": "road to certification 2027",
@@ -112,9 +113,18 @@
         "project": "Publish your portfolio",
         "text": "Your site online, fast and with HTTPS, without managing a single server.",
         "nodes": [
-          { "name": "Route 53", "text": "your domain" },
-          { "name": "CloudFront", "text": "fast delivery" },
-          { "name": "S3", "text": "your files" }
+          {
+            "name": "Route 53",
+            "text": "your domain"
+          },
+          {
+            "name": "CloudFront",
+            "text": "fast delivery"
+          },
+          {
+            "name": "S3",
+            "text": "your files"
+          }
         ]
       },
       {
@@ -122,9 +132,18 @@
         "project": "Build a serverless API",
         "text": "A backend that answers requests, stores data and switches itself off when nobody uses it.",
         "nodes": [
-          { "name": "API Gateway", "text": "the door" },
-          { "name": "Lambda", "text": "your code" },
-          { "name": "DynamoDB", "text": "the data" }
+          {
+            "name": "API Gateway",
+            "text": "the door"
+          },
+          {
+            "name": "Lambda",
+            "text": "your code"
+          },
+          {
+            "name": "DynamoDB",
+            "text": "the data"
+          }
         ]
       },
       {
@@ -132,9 +151,18 @@
         "project": "Create a study assistant",
         "text": "Upload your notes and ask questions to a model that answers from them.",
         "nodes": [
-          { "name": "S3", "text": "your notes" },
-          { "name": "Lambda", "text": "the bridge" },
-          { "name": "Bedrock", "text": "the model" }
+          {
+            "name": "S3",
+            "text": "your notes"
+          },
+          {
+            "name": "Lambda",
+            "text": "the bridge"
+          },
+          {
+            "name": "Bedrock",
+            "text": "the model"
+          }
         ]
       },
       {
@@ -142,9 +170,18 @@
         "project": "Explore open data",
         "text": "Ask SQL questions to loose files and turn the answers into a dashboard.",
         "nodes": [
-          { "name": "S3", "text": "the data" },
-          { "name": "Athena", "text": "SQL queries" },
-          { "name": "QuickSight", "text": "the dashboard" }
+          {
+            "name": "S3",
+            "text": "the data"
+          },
+          {
+            "name": "Athena",
+            "text": "SQL queries"
+          },
+          {
+            "name": "QuickSight",
+            "text": "the dashboard"
+          }
         ]
       }
     ],
@@ -284,10 +321,22 @@
         "name": "AWS Builder Center",
         "text": "Create your free account and join the official community."
       },
-      "meetup": { "name": "Meetup", "text": "Schedule and event registration." },
-      "whatsapp": { "name": "WhatsApp", "text": "Announcements, questions and daily chat." },
-      "instagram": { "name": "Instagram", "text": "Photos, announcements and news." },
-      "linkedin": { "name": "LinkedIn", "text": "Group achievements and professional contacts." },
+      "meetup": {
+        "name": "Meetup",
+        "text": "Schedule and event registration."
+      },
+      "whatsapp": {
+        "name": "WhatsApp",
+        "text": "Announcements, questions and daily chat."
+      },
+      "instagram": {
+        "name": "Instagram",
+        "text": "Photos, announcements and news."
+      },
+      "linkedin": {
+        "name": "LinkedIn",
+        "text": "Group achievements and professional contacts."
+      },
       "eventSurvey": {
         "name": "AWS survey",
         "text": "Official survey about the event. For the group name, write: {officialName}."
@@ -452,7 +501,7 @@
       },
       {
         "title": "Take part in the group",
-        "text": "Be an active member of our AWS Student Builder Group."
+        "text": "To take part you must follow us on Instagram and join our WhatsApp and our Meetup. Then, join the activities."
       },
       {
         "title": "Create your AWS Builder Center account",
@@ -482,7 +531,8 @@
     "studentRewards": "AWS Student Rewards",
     "builderCenter": "Explore AWS Builder Center",
     "endTitle": "Learn. Build. Get certified.",
-    "join": "Join our community"
+    "join": "Join our community",
+    "guideLink": "See the step-by-step guide"
   },
   "startGroup": {
     "metaTitle": "How to start an AWS Student Builder Group at your university",
@@ -496,10 +546,22 @@
     "official": "Read the official call",
     "requirementsTitle": "What AWS asks for",
     "requirements": [
-      { "value": "18+", "label": "years old, enrolled in higher education" },
-      { "value": "12 months", "label": "left at your institution, at least" },
-      { "value": "6 events", "label": "a year, at least" },
-      { "value": "1 team", "label": "and recognition from your institution" }
+      {
+        "value": "18+",
+        "label": "years old, enrolled in higher education"
+      },
+      {
+        "value": "12 months",
+        "label": "left at your institution, at least"
+      },
+      {
+        "value": "6 events",
+        "label": "a year, at least"
+      },
+      {
+        "value": "1 team",
+        "label": "and recognition from your institution"
+      }
     ],
     "requirementsNote": "Leaders also write articles on AWS Builder Center and mentor their successor.",
     "benefitsTitle": "What you get",
@@ -544,8 +606,16 @@
         "label": "of Skill Builder premium, worth US$ 449",
         "note": "Verify your enrollment and complete your profile, with a photo and description."
       },
-      { "value": "US$ 10", "label": "in AWS credits", "note": "Earn 7 badges." },
-      { "value": "+ US$ 20", "label": "in AWS credits", "note": "Earn 14 badges." },
+      {
+        "value": "US$ 10",
+        "label": "in AWS credits",
+        "note": "Earn 7 badges."
+      },
+      {
+        "value": "+ US$ 20",
+        "label": "in AWS credits",
+        "note": "Earn 14 badges."
+      },
       {
         "value": "1 voucher",
         "label": "for a Foundational exam, worth US$ 100",
@@ -556,7 +626,10 @@
     "who": "Students aged 18 or older enrolled in an accredited higher education institution, in any country.",
     "stepsTitle": "How to do it",
     "steps": [
-      { "title": "Create the account", "text": "Sign up for free on AWS Builder Center." },
+      {
+        "title": "Create the account",
+        "text": "Sign up for free on AWS Builder Center."
+      },
       {
         "title": "Verify your enrollment",
         "text": "Enter your name, institution and email. SheerID does the check, which usually takes minutes but may ask for a document."
@@ -576,7 +649,8 @@
       "The articles you publish stay on your profile and work as a portfolio."
     ],
     "official": "Read the official announcement",
-    "checkedOn": "Rules checked on the official AWS page on {date}. They may change."
+    "checkedOn": "Rules checked on the official AWS page on {date}. They may change.",
+    "guideLink": "See the step-by-step guide"
   },
   "prose": {
     "updated": "Updated on {date}"
@@ -594,5 +668,132 @@
   "notFound": {
     "title": "This trace leads nowhere",
     "text": "The page does not exist or has moved. These work:"
+  },
+  "guide": {
+    "metaTitle": "How to get verified on AWS Builder Center, step by step",
+    "metaDescription": "Guide for UPB students: create your AWS Builder Center account, verify your enrollment with SheerID and activate 12 months of Skill Builder.",
+    "title": "Get verified on Builder Center",
+    "lede": "Create your AWS Builder Center account, verify that you study at UPB and activate your benefits. You need this to request a voucher.",
+    "index": "Parts of the guide",
+    "openBuilder": "Open AWS Builder Center",
+    "openRewards": "Open the verification",
+    "openDashboard": "Open my rewards",
+    "beforeTitle": "Before you start",
+    "before": [
+      {
+        "title": "Be 18 and currently enrolled",
+        "text": "AWS only accepts students aged 18 or older, enrolled at an accredited higher education institution."
+      },
+      {
+        "title": "A personal email",
+        "text": "Use it for your account. AWS recommends it, and you keep the account after you graduate."
+      },
+      {
+        "title": "Your UPB email, if you have one",
+        "text": "Use it for the verification. AWS recommends it, but it is not required."
+      },
+      {
+        "title": "A document from this semester",
+        "text": "Only if they ask. It must show your full name, the name of the university and a date proving you study there now."
+      }
+    ],
+    "account": {
+      "title": "Create your account",
+      "steps": [
+        {
+          "title": "Go to AWS Builder Center",
+          "text": "Open the page and choose to sign in or sign up. The account is called AWS Builder ID, it is free and asks for no card. It is not the same as an AWS account."
+        },
+        {
+          "title": "Choose how to sign up",
+          "text": "Continue with Google, Apple, GitHub or Amazon and skip to step 5. Or enter your personal email and choose “Next”."
+        },
+        {
+          "title": "Enter your name and confirm your email",
+          "text": "Use your real name. AWS sends you a code: copy it and choose “Verify”. If it has not arrived in five minutes, check your spam and choose “Resend code”."
+        },
+        {
+          "title": "Create your password",
+          "text": "8 to 64 characters, with uppercase, lowercase, a number and a symbol. Finish with “Create AWS Builder ID”."
+        },
+        {
+          "title": "Pick your alias",
+          "text": "It is your public username. 3 to 19 characters, only lowercase letters and numbers, starting with a letter. Think it over: it cannot be changed."
+        }
+      ]
+    },
+    "verify": {
+      "title": "Verify your enrollment",
+      "steps": [
+        {
+          "title": "Start the verification",
+          "text": "While signed in, go to Student Rewards and choose “Verify now” or “Start verification”. It is also in your profile: “Edit profile”, “Student details”."
+        },
+        {
+          "title": "Fill in your details",
+          "text": "SheerID opens, the company that verifies for AWS. Write your first and last name exactly as in your UPB documents, no nicknames."
+        },
+        {
+          "title": "Find the university",
+          "text": "Type the full name, “Universidad Privada Boliviana”, and pick it from the list. Do not type just “UPB”, because other universities share those initials."
+        },
+        {
+          "title": "Enter your email and submit",
+          "text": "Use your UPB one if you have it. Check for typos before you submit. Most verifications finish in minutes."
+        },
+        {
+          "title": "Upload a document, only if asked",
+          "text": "A class schedule or a current enrollment certificate works. An admission letter does not. The review usually takes 24 to 48 hours and the answer arrives by email."
+        }
+      ]
+    },
+    "reward": {
+      "title": "Activate your benefits",
+      "steps": [
+        {
+          "title": "Complete your profile",
+          "text": "Add a photo and write something about yourself in “About”. Without both, the reward does not activate."
+        },
+        {
+          "title": "Find Skill Builder in your rewards",
+          "text": "The 12-month subscription shows up in the dashboard, usually within minutes. Copy the code."
+        },
+        {
+          "title": "Redeem the code",
+          "text": "Use it on AWS Skill Builder and choose the individual subscription. The total must be zero: if it tries to charge you, do not pay and contact AWS support."
+        }
+      ]
+    },
+    "problemsTitle": "Common problems",
+    "problems": [
+      {
+        "title": "My university is not listed",
+        "text": "Try the full name and also in English, “Bolivian Private University”. If it is still missing, tell us on WhatsApp: SheerID cannot verify you until it adds it."
+      },
+      {
+        "title": "My document was rejected",
+        "text": "You can try again with another one. It usually happens because the picture is hard to read or the date does not prove you study there now."
+      },
+      {
+        "title": "I get an error",
+        "text": "Check your name and email. Use your own device: a shared one, where others were already verified, can fail. If it continues, contact SheerID."
+      },
+      {
+        "title": "I am verified but see no reward",
+        "text": "Make sure your profile has a photo and a description. If a few hours go by, contact AWS support with your alias and the message you see."
+      },
+      {
+        "title": "I have no last name",
+        "text": "Write “No Last Name” in that field. In that case they ask for an official identity document."
+      },
+      {
+        "title": "How long does it last?",
+        "text": "The verification is valid for 11 months. AWS asks you to renew it 30 days before it expires."
+      }
+    ],
+    "supportSheerId": "SheerID help (verification)",
+    "supportAws": "AWS Builder Center support (rewards)",
+    "faq": "AWS frequently asked questions",
+    "checkedOn": "Steps checked on the AWS and SheerID pages on {date}. Buttons may change. Nobody from the group will ask for your password or your codes."
   }
 }

@@ -11,7 +11,7 @@ import { ROUTES } from '../i18n/routes.ts';
 import Base from '../layouts/Base.astro';
 import { getAgenda } from '../lib/events.ts';
 import { photosOf } from '../lib/photos.ts';
-import { certificationForm, joinUrl, site } from '../lib/site.ts';
+import { COMMUNITY_LINKS, certificationForm, joinUrl, site } from '../lib/site.ts';
 
 interface Props {
   locale: Locale;
@@ -27,6 +27,17 @@ const form = certificationForm();
 const sessions = (await getAgenda()).onlyOnMeetup.filter(({ title }) =>
   /road to certification/i.test(title),
 );
+// El paso 2 lleva a las redes del grupo; el 3, a la guía de verificación.
+const required = ['Instagram', 'WhatsApp', 'Meetup'];
+const voucherSteps = t.voucherSteps.map((step, index) => ({
+  ...step,
+  links:
+    index === 1
+      ? COMMUNITY_LINKS.filter(({ name }) => required.includes(name))
+      : index === 2
+        ? [{ name: t.guideLink, url: ROUTES.guide[locale] }]
+        : undefined,
+}));
 const resources = [
   { name: 'AWS Certified AI Practitioner', url: examUrl },
   { name: t.skillBuilder, url: skillBuilderUrl },
@@ -150,7 +161,7 @@ const resources = [
     <div class="frame pad pad-y">
       <h2 class="text-title">{t.voucherTitle}</h2>
       <p class="mt-4 mb-8 max-w-[60ch] text-lg text-soft">{t.voucherText}</p>
-      <Steps steps={t.voucherSteps} />
+      <Steps steps={voucherSteps} />
       <p class="mt-5 text-sm text-soft">{t.voucherNote}</p>
       <h2 class="text-heading mt-14 mb-4">{t.linksTitle}</h2>
       <ul class="flex flex-wrap gap-x-8 gap-y-3">

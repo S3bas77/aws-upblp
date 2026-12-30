@@ -65,6 +65,13 @@ const siteSchema = z.strictObject({
   studentRewards: z.strictObject({
     officialUrl: z.url(),
     verifyUrl: z.url(),
+    guide: z.strictObject({
+      dashboardUrl: z.url(),
+      faqUrl: z.url(),
+      supportUrl: z.url(),
+      sheerIdUrl: z.url(),
+      checkedOn: z.coerce.date(),
+    }),
     checkedOn: z.coerce.date(),
   }),
 });

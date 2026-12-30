@@ -24,5 +24,13 @@ export const photosOf = (folder: string): ImageMetadata[] =>
     ),
   );
 
+/** Las mismas fotos, buscadas por su nombre sin extensión. */
+export const photosByName = (folder: string): Map<string, ImageMetadata> =>
+  new Map(
+    Object.entries(trips)
+      .filter(([path]) => path.includes(`/photos/${folder}/`))
+      .map(([path, file]) => [path.replace(/^.*\/|\.\w+$/g, ''), file.default]),
+  );
+
 /** Fotos de src/content/gallery, para el carrusel de la portada. */
 export const galleryPhotos = sorted(gallery);
