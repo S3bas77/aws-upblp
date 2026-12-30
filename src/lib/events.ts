@@ -42,16 +42,22 @@ const toItem = (event: PastMeetupEvent): MeetupItem => ({
   end: new Date(event.end),
 });
 
+/** Junta en un grupo las fechas de un evento que se repite. */
+export const groupSeries = (items: MeetupItem[]): MeetupItem[][] => [
+  ...Map.groupBy(items, ({ title }) => title).values(),
+];
+
 let history: Promise<PastMeetupEvent[]> | undefined;
 
 /** Lo escrito a mano gana; Meetup agrega lo que terminó desde la última vez. */
 const meetupHistory = () => {
   history ??= (async () => {
     const saved = parseHistory(savedHistory);
+    const isShown = ({ id }: PastMeetupEvent) => !site.hiddenMeetupIds.includes(id);
     const group = site.links.meetup;
     if (!group) return saved;
     try {
-      return mergeHistory(saved, parsePastPage(await fetchPastPage(group)));
+      return mergeHistory(saved, parsePastPage(await fetchPastPage(group)).filter(isShown));
     } catch (error) {
       console.warn(`Meetup history unavailable, using eventos-pasados.json. ${error}`);
       return saved;

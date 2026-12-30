@@ -1,10 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
 import type { BrandColor } from '../lib/catalog.ts';
 import { photosOf } from '../lib/photos.ts';
 import type { Shape } from '../lib/shapes.ts';
+import Carousel from './Carousel.astro';
 import IconCover from './IconCover.astro';
 
 /** Eventos fuera del campus. Las fotos salen de src/assets/photos/<carpeta>. */
@@ -29,16 +29,7 @@ const t = useTexts(Astro.props.locale).home;
       return trip && (
         <li class="reveal bg-dusk">
           {photos.length > 0 ? (
-            <div class="strip" tabindex={photos.length > 1 ? 0 : undefined} role="group" aria-label={trip.title}>
-              {photos.map((photo, number) => (
-                <Image
-                  src={photo}
-                  alt={fill(t.tripsPhoto, { number: number + 1, title: trip.title })}
-                  widths={[360, 480, 720, 900]}
-                  sizes="(min-width: 84rem) 26rem, (min-width: 48rem) 33vw, 100vw"
-                />
-              ))}
-            </div>
+            <Carousel photos={photos} alt={fill(t.tripsPhoto, { title: trip.title })} label={trip.title} locale={Astro.props.locale} />
           ) : (
             <div class="aspect-4/3"><IconCover seed={folder} color={color} icon={icon} /></div>
           )}
@@ -52,25 +43,3 @@ const t = useTexts(Astro.props.locale).home;
     })
   }
 </ul>
-
-<style>
-  .strip {
-    display: flex;
-    overflow-x: auto;
-    aspect-ratio: 4 / 3;
-    scroll-snap-type: x mandatory;
-    scrollbar-color: var(--color-purple) transparent;
-  }
-
-  .strip:focus-visible {
-    outline: 3px solid var(--color-green);
-  }
-
-  .strip :global(img) {
-    flex: none;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    scroll-snap-align: start;
-  }
-</style>

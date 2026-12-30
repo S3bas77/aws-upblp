@@ -21,7 +21,10 @@ const events = defineCollection({
       end: z.coerce.date().optional(),
       online: z.boolean(),
       venue: z.strictObject({ name: z.string(), address: z.string(), city: z.string() }).optional(),
-      meetupId: z.string().regex(/^\d+$/).optional(),
+      meetupId: z
+        .string()
+        .regex(/^[a-z\d]+$/)
+        .optional(),
       registrations: z.int().positive().optional(),
       officialUrl: z.url().optional(),
       cover: z.strictObject({ src: image(), alt: localized }).optional(),
@@ -79,13 +82,6 @@ const projects = defineCollection({
     }),
 });
 
-/** Fotos sueltas del grupo para la portada. */
-const gallery = defineCollection({
-  loader: glob({ base: './src/content/gallery', pattern: '*.yaml' }),
-  schema: ({ image }) =>
-    z.strictObject({ order: z.int(), photo: image(), alt: localized, caption: localized }),
-});
-
 const faq = defineCollection({
   loader: glob({ base: './src/content/faq', pattern: '*.yaml' }),
   schema: z.strictObject({
@@ -107,4 +103,4 @@ const pages = defineCollection({
     }),
 });
 
-export const collections = { events, eventTexts, team, highlights, projects, gallery, faq, pages };
+export const collections = { events, eventTexts, team, highlights, projects, faq, pages };

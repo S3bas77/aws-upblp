@@ -36,6 +36,7 @@ const siteSchema = z.strictObject({
     eventSurvey: z.url().optional(),
     satisfactionSurvey: z.url().optional(),
   }),
+  hiddenMeetupIds: z.array(z.string()),
   popup: z
     .strictObject({
       id: z.string(),
@@ -44,7 +45,17 @@ const siteSchema = z.strictObject({
       infoUrl: z.url(),
     })
     .optional(),
-  certification: z.strictObject({ examUrl: z.url(), skillBuilderUrl: z.url() }),
+  certification: z.strictObject({
+    examUrl: z.url(),
+    skillBuilderUrl: z.url(),
+    formUrl: z
+      .url()
+      .regex(
+        /^https:\/\/(docs\.google\.com\/forms\/d\/e\/|forms\.(office|cloud\.microsoft)\b)/,
+        'formUrl: usa el enlace largo del formulario (docs.google.com/forms/d/e/...), no el corto forms.gle',
+      )
+      .optional(),
+  }),
   startGroup: z.strictObject({
     deadline: z.coerce.date(),
     applicationUrl: z.url(),
@@ -59,6 +70,14 @@ const siteSchema = z.strictObject({
 });
 
 export const site = siteSchema.parse(parse(raw));
+
+/** Dirección del formulario preparada para mostrarse dentro de la página. */
+export const certificationForm = () => {
+  if (!site.certification.formUrl) return;
+  const url = new URL(site.certification.formUrl);
+  url.searchParams.set(url.hostname === 'docs.google.com' ? 'embedded' : 'embed', 'true');
+  return url.href;
+};
 
 /** Redes del grupo que ya tienen dirección en site.yaml. */
 export const COMMUNITY_LINKS = (

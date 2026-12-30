@@ -16,6 +16,9 @@ interface LoadOptions {
 
 const FETCH_TIMEOUT_MS = 10_000;
 
+/** Meetup numbers single events; repeated ones get a code such as "bthncvykccbrb". */
+export const meetupId = (url: string) => /\/events\/([a-z\d]+)/.exec(url)?.[1];
+
 /** Reads the public calendar feed of a Meetup group. It only lists upcoming events. */
 export function parseCalendar(ics: string): MeetupEvent[] {
   const calendar = new ICAL.Component(ICAL.parse(ics));
@@ -29,7 +32,7 @@ export function parseCalendar(ics: string): MeetupEvent[] {
 function toMeetupEvent(component: ICAL.Component): MeetupEvent {
   const event = new ICAL.Event(component);
   const url = String(component.getFirstPropertyValue('url') ?? '');
-  const id = /\/events\/(\d+)/.exec(url)?.[1];
+  const id = meetupId(url);
   if (!id || !event.summary) throw new Error(`Unexpected Meetup event: ${event.uid}`);
   return {
     id,

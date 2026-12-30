@@ -2,6 +2,7 @@
 import FactTiles from '../components/FactTiles.astro';
 import MeetupCard from '../components/MeetupCard.astro';
 import PageHeader from '../components/PageHeader.astro';
+import SeriesCard from '../components/SeriesCard.astro';
 import Steps from '../components/Steps.astro';
 import Weeks from '../components/Weeks.astro';
 import { fill, useTexts } from '../i18n/index.ts';
@@ -10,7 +11,7 @@ import { ROUTES } from '../i18n/routes.ts';
 import Base from '../layouts/Base.astro';
 import { getAgenda } from '../lib/events.ts';
 import { photosOf } from '../lib/photos.ts';
-import { joinUrl, site } from '../lib/site.ts';
+import { certificationForm, joinUrl, site } from '../lib/site.ts';
 
 interface Props {
   locale: Locale;
@@ -22,6 +23,7 @@ const t = texts.certification;
 const { examUrl, skillBuilderUrl } = site.certification;
 const [photo] = photosOf('road-to-certification');
 const join = joinUrl(ROUTES.home[locale]);
+const form = certificationForm();
 const sessions = (await getAgenda()).onlyOnMeetup.filter(({ title }) =>
   /road to certification/i.test(title),
 );
@@ -49,7 +51,7 @@ const resources = [
     photo={photo && { src: photo, alt: t.photoAlt }}
   >
     <div class="mt-9 flex flex-wrap gap-3">
-      <a href={join} class="button button-solid">{t.register}</a>
+      <a href={form ? '#inscripcion' : join} class="button button-solid">{t.register}</a>
       <a href={examUrl} class="button button-line">{t.about}</a>
       <a href="#voucher" class="button button-line">{t.voucherLink}</a>
     </div>
@@ -62,7 +64,9 @@ const resources = [
       <section class="frame pad pt-16">
         <h2 class="text-title mb-8">{t.introTitle}</h2>
         <ul class="grid gap-6 md:grid-cols-2">
-          {sessions.map((event, index) => <MeetupCard event={event} locale={locale} index={index} />)}
+          {sessions.length > 1
+            ? <SeriesCard sessions={sessions} locale={locale} />
+            : sessions.map((event) => <MeetupCard event={event} locale={locale} />)}
         </ul>
       </section>
     )
@@ -129,6 +133,18 @@ const resources = [
       <p class="mt-6 text-lg text-soft">{t.who}</p>
     </section>
   </div>
+
+  {
+    form && (
+      <section id="inscripcion" class="light bg-lilac">
+        <div class="frame pad pad-y">
+          <h2 class="text-title mb-8">{t.register}</h2>
+          <iframe src={form} title={t.register} loading="lazy" class="h-[80rem] w-full bg-cream" />
+          <p class="mt-4"><a href={site.certification.formUrl} class="link">{t.openForm}</a></p>
+        </div>
+      </section>
+    )
+  }
 
   <section id="voucher" class="border-t border-line">
     <div class="frame pad pad-y">

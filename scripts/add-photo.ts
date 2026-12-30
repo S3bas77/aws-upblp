@@ -1,14 +1,39 @@
-/** Shrinks a photo, removes its metadata (phones store the GPS position) and saves it as JPEG. */
+/**
+ * Deja las fotos listas para publicar: máximo 1600 px y sin la ubicación que guarda el celular.
+ *   npm run photo                         revisa todas las fotos del sitio, en su mismo formato
+ *   npm run photo -- <original> <destino> copia una foto; el destino define el formato
+ */
+import { globSync } from 'node:fs';
+import { readFile, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
+const MAX = 1600;
 const [source, target] = process.argv.slice(2);
-if (!source || !target?.endsWith('.jpg')) {
-  throw new Error('Usage: npm run photo -- <original> <src/content/.../name.jpg>');
+
+async function clean(from: string, to: string) {
+  const photo = sharp(await readFile(from))
+    .rotate()
+    .resize({ width: MAX, height: MAX, fit: 'inside', withoutEnlargement: true });
+  if (/\.png$/i.test(to)) photo.png();
+  else if (/\.webp$/i.test(to)) photo.webp({ quality: 85 });
+  else photo.jpeg({ quality: 82, mozjpeg: true });
+  const { data, info } = await photo.toBuffer({ resolveWithObject: true });
+  await writeFile(to, data);
+  console.log(`${to}: ${info.width}x${info.height}, ${Math.round(info.size / 1024)} KB`);
 }
 
-const { width, height, size } = await sharp(source)
-  .rotate()
-  .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
-  .jpeg({ quality: 80, mozjpeg: true })
-  .toFile(target);
-console.log(`${target}: ${width}x${height}, ${Math.round(size / 1024)} KB`);
+if (source) {
+  if (!target || !/\.(jpe?g|png|webp)$/i.test(target)) {
+    throw new Error('Uso: npm run photo -- <original> <src/.../nombre.jpg|jpeg|png|webp>');
+  }
+  await clean(source, target);
+} else {
+  const photos = globSync('src/{assets/photos,content}/**/*.*').filter((path) =>
+    /\.(jpe?g|png|webp)$/i.test(path),
+  );
+  for (const path of photos) {
+    const { exif, xmp, width, height } = await sharp(await readFile(path)).metadata();
+    if (exif || xmp || Math.max(width, height) > MAX) await clean(path, path);
+  }
+  console.log(`${photos.length} foto(s) revisadas.`);
+}

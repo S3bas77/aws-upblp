@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+
+/** Carrusel de fotos. Avanza solo mientras se ve; se detiene al usarlo o al pausar el sitio. */
+interface Props {
+  photos: ImageMetadata[];
+  /** Texto alternativo con {number}. */
+  alt: string;
+  label: string;
+  locale: Locale;
+  /** Fotos completas una junto a otra, en lugar de una por vez. */
+  film?: boolean;
+}
+
+const { photos, alt, label, locale, film = false } = Astro.props;
+const t = useTexts(locale).home;
+const many = photos.length > 1;
+---
+
+<div class:list={['carousel', film && 'film']} data-carousel role="group" aria-label={label}>
+  <div class="strip" tabindex={many ? 0 : undefined} role={many ? 'group' : undefined} aria-label={many ? label : undefined}>
+    {
+      photos.map((photo, index) => (
+        <Image
+          src={photo}
+          alt={fill(alt, { number: index + 1 })}
+          widths={[360, 480, 720, 1000, 1400].filter((width) => width <= photo.width)}
+          sizes={film ? '(min-width: 48rem) 44rem, 90vw' : '(min-width: 84rem) 26rem, (min-width: 48rem) 33vw, 100vw'}
+        />
+      ))
+    }
+  </div>
+  {
+    many && (
+      <div class="controls">
+        <button type="button" data-step="-1" aria-label={fill(t.photoPrevious, { label })}><span aria-hidden="true">←</span></button>
+        <span class="count" aria-hidden="true"><span data-current>1</span>/{photos.length}</span>
+        <button type="button" data-step="1" aria-label={fill(t.photoNext, { label })}><span aria-hidden="true">→</span></button>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .carousel {
+    position: relative;
+  }
+
+  .strip {
+    display: flex;
+    overflow-x: auto;
+    aspect-ratio: 4 / 3;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .strip:focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: -3px;
+  }
+
+  .strip :global(img) {
+    flex: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scroll-snap-align: start;
+  }
+
+  .film .strip {
+    gap: 1rem;
+    height: clamp(18rem, 42vw, 32rem);
+    aspect-ratio: auto;
+  }
+
+  .film .strip :global(img) {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .controls {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    background: var(--color-night);
+    color: var(--color-cream);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .film .controls {
+    position: static;
+    width: fit-content;
+    margin-top: 1rem;
+    margin-left: auto;
+  }
+
+  .count {
+    min-width: 3.5rem;
+    text-align: center;
+  }
+
+  button {
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--color-green);
+    color: var(--color-night);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background 200ms;
+  }
+
+  button:hover {
+    background: var(--color-lilac);
+  }
+</style>
+
+<script>
+  const PAUSE_MS = 4500;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const isStill = () => calm.matches || document.documentElement.hasAttribute('data-still');
+
+  for (const carousel of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const strip = carousel.querySelector<HTMLElement>('.strip');
+    const current = carousel.querySelector('[data-current]');
+    if (!strip || !current) continue;
+    const photos = [...strip.querySelectorAll('img')];
+    const left = (index: number) => (photos[index]?.offsetLeft ?? 0) - (photos[0]?.offsetLeft ?? 0);
+    const end = () => strip.scrollWidth - strip.clientWidth;
+    const atEnd = () => strip.scrollLeft >= end() - 2;
+    const nearest = () =>
+      photos.reduce(
+        (best, _, index) =>
+          Math.abs(left(index) - strip.scrollLeft) < Math.abs(left(best) - strip.scrollLeft)
+            ? index
+            : best,
+        0,
+      );
+    const shown = () => (atEnd() ? photos.length - 1 : nearest());
+
+    const move = (step: number) => {
+      const goal =
+        step > 0
+          ? atEnd() ? 0 : left(nearest() + 1)
+          : strip.scrollLeft < 2 ? end() : left(Math.max(0, nearest() - 1));
+      strip.scrollTo({ left: goal, behavior: isStill() ? 'auto' : 'smooth' });
+    };
+
+    let visible = false;
+    let touched = false;
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry?.isIntersecting ?? false;
+      },
+      { threshold: 0.5 },
+    ).observe(carousel);
+    // Quien ya eligió una foto no quiere que se la cambien.
+    for (const type of ['pointerdown', 'keydown', 'wheel']) {
+      carousel.addEventListener(type, () => { touched = true; }, { passive: true });
+    }
+    for (const button of carousel.querySelectorAll('button')) {
+      button.addEventListener('click', () => {
+        touched = true;
+        move(Number(button.dataset.step));
+      });
+    }
+    strip.addEventListener('scroll', () => { current.textContent = String(shown() + 1); }, { passive: true });
+    setInterval(() => {
+      if (visible && !touched && !document.hidden && !isStill() && !carousel.matches(':hover, :focus-within')) move(1);
+    }, PAUSE_MS);
+  }
+</script>

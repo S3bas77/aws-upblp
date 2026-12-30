@@ -41,6 +41,11 @@ links:
   # drive: https://drive.google.com/drive/folders/id
   # eventSurvey: https://pulse.amazon/survey/ID
   # satisfactionSurvey: https://forms.gle/ID
+# Eventos de Meetup que no deben salir entre los pasados (por ejemplo, uno reprogramado).
+# Es el código que va al final de su enlace.
+hiddenMeetupIds:
+  - "317819314" # 17 de diciembre: se pasó a enero
+
 # Ventana emergente de la portada. Desaparece sola en la fecha de "until".
 # Para quitarla antes, borra este bloque. Sus textos están en "popup", en src/i18n.
 popup:
@@ -52,6 +57,8 @@ popup:
 certification:
   examUrl: https://aws.amazon.com/certification/certified-ai-practitioner/
   skillBuilderUrl: https://skillbuilder.aws
+  # Formulario de inscripción. Al quitar el # aparece dentro de la página Certificación.
+  # formUrl: https://docs.google.com/forms/d/e/CODIGO/viewform
 
 startGroup:
   deadline: 2027-01-24T23:59:00-08:00

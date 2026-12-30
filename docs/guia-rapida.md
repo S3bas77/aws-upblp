@@ -6,6 +6,8 @@ Antes de cualquier comando, abre la carpeta del proyecto y ejecuta `nvm use 26`.
 
 **Próximos.** Publícalos en Meetup. El sitio lee el calendario cada seis horas y los muestra solo.
 
+**Cambios.** Edita el evento en Meetup. Para verlo antes de seis horas, en GitHub ve a Actions → Deploy → Run workflow. Las fechas repetidas salen juntas en una tarjeta; Meetup solo publica las diez próximas.
+
 **Pasados.** Al terminar, pasan solos a "Pasados". Meetup solo publica los diez últimos, así que guarda el historial una vez al mes:
 
 ```sh
@@ -30,22 +32,31 @@ El comando agrega los eventos nuevos a `src/data/eventos-pasados.json` y no camb
 - Para un evento virtual escribe `"lugar": "En línea"`.
 - `inscritos` es opcional. Si dura varios días, agrega `"fechaFin": "2026-06-17"`.
 
+## Ocultar un evento pasado
+
+Bórralo de `eventos-pasados.json` y agrega el código final de su enlace a `hiddenMeetupIds`, en `src/data/site.yaml`.
+
 ## Fotos
 
-Usa este comando. Reduce la foto y borra la ubicación que guarda el celular:
+1. Copia las fotos a su carpeta. Sirven JPG, JPEG, PNG y WebP, con cualquier nombre. Las HEIC de iPhone conviértelas antes a JPG.
+2. Ejecuta `npm run photo`. Reduce las grandes y borra la ubicación que guarda el celular.
 
-```sh
-npm run photo -- ~/Descargas/foto.jpg src/assets/photos/community-day-bolivia-2026/1.jpg
-```
-
-| Carpeta en `src/assets/photos` | Dónde aparece |
+| Carpeta | Dónde aparece |
 |---|---|
-| `community-day-bolivia-2026` | Santa Cruz, 29 de agosto |
-| `student-community-day-bolivia-2026` | Cochabamba, 10 de octubre |
-| `community-leadership-summit-2026` | Bogotá, 12 y 13 de noviembre |
-| `road-to-certification` | Encabezado del Road to Certification (usa la primera) |
+| `src/assets/photos/community-day-bolivia-2026` | Santa Cruz, 29 de agosto |
+| `src/assets/photos/student-community-day-bolivia-2026` | Cochabamba, 10 de octubre |
+| `src/assets/photos/community-leadership-summit-2026` | Bogotá, 12 y 13 de noviembre |
+| `src/assets/photos/road-to-certification` | Encabezado de "Certificación" (usa la primera) |
+| `src/content/gallery` | "La comunidad en fotos", en la portada |
 
-Numera las fotos: `1.jpg`, `2.jpg`, `3.jpg`. Con varias, la tarjeta se desliza. Publica solo fotos de personas que dieron su permiso.
+Con dos o más fotos, la carpeta se muestra como carrusel, en orden alfabético. Publica solo fotos de personas que dieron su permiso.
+
+## Formulario del Road to Certification
+
+1. En Google Forms, abre el formulario publicado y copia la dirección larga: `https://docs.google.com/forms/d/e/.../viewform`. La corta (`forms.gle`) no sirve.
+2. En `src/data/site.yaml`, quita el `#` de `formUrl` y pega la dirección.
+
+El formulario aparece dentro de la página "Certificación" y el botón "Inscríbete" lleva a él.
 
 ## Enlaces, números y textos
 

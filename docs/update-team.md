@@ -5,7 +5,7 @@ Cada persona tiene un archivo `.yaml` y una foto en `src/content/team`. La pági
 1. Prepara una foto cuadrada, con la cara en el centro:
 
    ```sh
-   npm run photo -- ~/Descargas/foto.jpg src/content/team/nombre-apellido.jpg
+   npm run photo -- ~/Downloads/foto.jpg src/content/team/nombre-apellido.jpg
    ```
 
 2. Crea `nombre-apellido.yaml`:

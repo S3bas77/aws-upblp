@@ -4,7 +4,9 @@ description: Este sitio no recoge datos personales, no usa cookies y no tiene he
 updated: 2026-12-29
 ---
 
-Este sitio no recoge datos personales. No tiene formularios, registro, cookies ni herramientas de análisis de visitas.
+Este sitio no recoge datos personales. No tiene formularios propios, registro, cookies ni herramientas de análisis de visitas.
+
+El formulario de inscripción al Road to Certification, cuando está abierto, pertenece a Google Forms o Microsoft Forms. Lo que escribas ahí lo recibe el equipo del grupo, y ese servicio aplica su propia política de privacidad.
 
 Si cierras la ventana emergente de la portada, tu navegador guarda la fecha para no mostrarla de nuevo enseguida. Ese dato queda en tu equipo y no nos llega.
 

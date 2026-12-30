@@ -51,7 +51,7 @@ Hasta que el evento ocurra, la fecha y la hora de Meetup reemplazan a las del ar
 3. Elige de una a cuatro fotos. Este comando reduce la foto y borra la ubicación que guarda el celular:
 
    ```sh
-   npm run photo -- ~/Descargas/foto.jpg src/content/events/taller-bedrock-2027/cover.jpg
+   npm run photo -- ~/Downloads/foto.jpg src/content/events/taller-bedrock-2027/cover.jpg
    ```
 
 4. Agrega las fotos a `event.yaml`, con una descripción para quienes usan lector de pantalla:

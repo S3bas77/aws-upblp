@@ -150,8 +150,9 @@
     ],
     "galleryTag": "how it feels",
     "galleryTitle": "The community in photos",
-    "photoSlot": "[PHOTO]",
-    "photoSlotHint": "Add one in src/content/gallery",
+    "galleryPhoto": "Photo {number} of the AWS SBG UPB La Paz community",
+    "photoPrevious": "Previous photo: {label}",
+    "photoNext": "Next photo: {label}",
     "rewardsTag": "benefits",
     "rewardsTitle": "12 free months of Skill Builder premium",
     "rewardsText": "For students with a verified enrollment on AWS Builder Center.",
@@ -179,6 +180,8 @@
     "joinBuilder": "Create a Builder Center account"
   },
   "events": {
+    "sessions": "{count} sessions, registration open",
+    "pickSession": "Pick a date to see it and register on Meetup.",
     "sections": "Event sections",
     "seeGroup": "Our Meetup group",
     "ended": "ended",
@@ -360,10 +363,11 @@
       },
       {
         "term": "Proposed frequency",
-        "text": "3 to 4 sessions a week, 90 minutes each"
+        "text": "4 sessions a week, 2 hours each"
       }
     ],
-    "detailsNote": "Session times, rooms and the final format will be announced before the start.",
+    "detailsNote": "Rooms and the final format will be announced before the start. The current times are the ones on Meetup.",
+    "openForm": "Can't see the form? Open it on its own page",
     "scheduleTitle": "Proposed schedule",
     "schedule": [
       {

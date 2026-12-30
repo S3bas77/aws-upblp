@@ -1,5 +1,5 @@
 import { z } from 'astro/zod';
-import type { MeetupEvent } from './meetup.ts';
+import { type MeetupEvent, meetupId } from './meetup.ts';
 
 /** Bolivia no cambia la hora en el año, así que el historial se escribe en hora local. */
 const OFFSET = '-04:00';
@@ -30,7 +30,6 @@ export interface PastMeetupEvent extends MeetupEvent {
 }
 
 const ONLINE = 'En línea';
-export const meetupId = (url: string) => /\/events\/(\d+)/.exec(url)?.[1];
 
 /** Lee src/data/eventos-pasados.json. */
 export function parseHistory(json: unknown): PastMeetupEvent[] {
@@ -93,7 +92,7 @@ export function parsePastPage(html: string): PastMeetupEvent[] {
     .map((event) => {
       const venue = event.venue && state[event.venue.__ref];
       return {
-        id: event.id,
+        id: meetupId(event.eventUrl) ?? event.id,
         title: event.title,
         start: new Date(event.dateTime).toISOString(),
         end: new Date(event.endTime).toISOString(),

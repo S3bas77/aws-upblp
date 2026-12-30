@@ -12,7 +12,7 @@ src/
     team/                un .yaml y una foto por persona
     highlights/          premios y logros, con fotos
     projects/            proyectos abiertos
-    gallery/             fotos sueltas de la portada
+    gallery/             fotos del carrusel de la portada
     faq/                 una pregunta por archivo
     pages/               nosotros, conducta, privacidad y términos
   data/

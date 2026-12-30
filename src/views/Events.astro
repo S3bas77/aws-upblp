@@ -3,12 +3,13 @@ import EventCard from '../components/EventCard.astro';
 import MeetupCard from '../components/MeetupCard.astro';
 import NextEvent from '../components/NextEvent.astro';
 import PageHeader from '../components/PageHeader.astro';
+import SeriesCard from '../components/SeriesCard.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { ROUTES } from '../i18n/routes.ts';
 import Base from '../layouts/Base.astro';
-import { getAgenda } from '../lib/events.ts';
+import { getAgenda, groupSeries } from '../lib/events.ts';
 import { joinUrl, site } from '../lib/site.ts';
 
 interface Props {
@@ -45,7 +46,9 @@ const hasUpcoming = upcoming.length + onlyOnMeetup.length > 0;
       {
         hasUpcoming ? (
           <ul class="pad grid gap-6 md:grid-cols-2">
-            {onlyOnMeetup.map((event, index) => <MeetupCard event={event} locale={locale} index={index} />)}
+            {groupSeries(onlyOnMeetup).map((sessions, index) => sessions.length > 1
+              ? <SeriesCard sessions={sessions} locale={locale} />
+              : sessions.map((event) => <MeetupCard event={event} locale={locale} index={index} />))}
           </ul>
         ) : (
           <p class="pad pb-10 text-soft">

@@ -1,0 +1,52 @@
+---
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import type { MeetupItem } from '../lib/events.ts';
+import { formatDate, formatTime, formatWeekday } from '../lib/format.ts';
+
+/** Un evento de Meetup que se repite: una sola tarjeta con todas sus fechas. */
+interface Props {
+  sessions: MeetupItem[];
+  locale: Locale;
+}
+
+const { sessions, locale } = Astro.props;
+const t = useTexts(locale).events;
+---
+
+<li class="light bg-green p-6 text-night md:col-span-full md:p-8">
+  <p class="font-mono font-bold">&gt; {fill(t.sessions, { count: sessions.length })}</p>
+  <h3 class="text-title mt-4" lang="es">{sessions[0]?.title}</h3>
+  <p class="mt-3 mb-6">{t.pickSession}</p>
+  <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    {
+      sessions.map(({ start, end, url }) => (
+        <li>
+          <a href={url} class="session">
+            <span class="inline-block first-letter:uppercase">{formatWeekday(start, locale)}</span>
+            <time datetime={start.toISOString()} class="block font-bold">{formatDate(start, locale)}</time>
+            <span class="block">{fill(t.timeRange, { start: formatTime(start, locale), end: formatTime(end, locale) })}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</li>
+
+<style>
+  .session {
+    display: block;
+    height: 100%;
+    padding: 0.875rem 1rem;
+    background: var(--color-night);
+    color: var(--color-cream);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    transition: translate 200ms, box-shadow 200ms;
+  }
+
+  .session:hover {
+    translate: -4px -4px;
+    box-shadow: 6px 6px 0 var(--color-purple);
+  }
+</style>

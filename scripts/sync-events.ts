@@ -69,13 +69,18 @@ async function createDraft(event: MeetupEvent): Promise<string> {
   return folder;
 }
 
-const { links } = await readYaml('src/data/site.yaml');
+const { links, hiddenMeetupIds } = await readYaml('src/data/site.yaml');
 if (!links.meetup) throw new Error('Agrega links.meetup en src/data/site.yaml');
 const events = parseCalendar(await fetchCalendar(links.meetup));
 await writeFile(SNAPSHOT, `${JSON.stringify(events, null, 2)}\n`);
 
 const saved = parseHistory(JSON.parse(await readFile(HISTORY, 'utf8')));
-const history = mergeHistory(saved, parsePastPage(await fetchPastPage(links.meetup)));
+const history = mergeHistory(
+  saved,
+  parsePastPage(await fetchPastPage(links.meetup)).filter(
+    ({ id }) => !hiddenMeetupIds.includes(id),
+  ),
+);
 await writeFile(HISTORY, `${JSON.stringify(history.map(toHistoryEntry), null, 2)}\n`);
 console.log(`${history.length - saved.length} new past event(s) added to ${HISTORY}.`);
 

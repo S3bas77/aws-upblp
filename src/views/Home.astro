@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import chip from '../assets/brand/chip.svg?raw';
 import Board from '../components/Board.astro';
+import Carousel from '../components/Carousel.astro';
 import EventCard from '../components/EventCard.astro';
 import Faq from '../components/Faq.astro';
 import Glyph from '../components/Glyph.astro';
@@ -27,6 +28,7 @@ import Base from '../layouts/Base.astro';
 import { EVENT_TYPES } from '../lib/catalog.ts';
 import { getAgenda } from '../lib/events.ts';
 import { formatDate, formatDeadline, formatTime } from '../lib/format.ts';
+import { galleryPhotos } from '../lib/photos.ts';
 import { COMMUNITY_LINKS, joinUrl, site } from '../lib/site.ts';
 
 interface Props {
@@ -34,7 +36,6 @@ interface Props {
 }
 
 const PAST_EVENTS = 3;
-const PHOTO_SLOTS = 5;
 
 const { locale } = Astro.props;
 const t = useTexts(locale).home;
@@ -49,9 +50,6 @@ const highlights = (await getCollection('highlights')).sort(
 );
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
-const photos = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
-// Los espacios "[FOTO]" solo se ven en desarrollo, como guía. Nunca se publican vacíos.
-const slots = import.meta.env.DEV ? Math.max(0, PHOTO_SLOTS - photos.length) : 0;
 const { deadline } = site.startGroup;
 const isApplicationOpen = deadline > new Date();
 const join = joinUrl(ROUTES.home[locale]);
@@ -266,28 +264,14 @@ const FACT_SHAPES = ['cinco', 'mitades', 'nodo', 'estrella', 'tres', 'arco'] as 
   </section>
 
   {
-    photos.length + slots > 0 && (
+    galleryPhotos.length > 0 && (
       <>
         <Pins color="cream" />
         <section class="light bg-cream">
           <div class="frame pad pad-y">
             <Tag>{t.galleryTag}</Tag>
             <h2 class="text-title mt-5 mb-10">{t.galleryTitle}</h2>
-            <ul class="gallery">
-              {photos.map(({ data }) => (
-                <li class="reveal">
-                  <figure>
-                    <Image src={data.photo} alt={data.alt[locale]} widths={[480, 720, 1100]} sizes="(min-width: 64rem) 42rem, 100vw" />
-                    <figcaption>{data.caption[locale]}</figcaption>
-                  </figure>
-                </li>
-              ))}
-              {Array.from({ length: slots }, () => (
-                <li class="slot">
-                  <span>{t.photoSlot}<br />{t.photoSlotHint}</span>
-                </li>
-              ))}
-            </ul>
+            <Carousel photos={galleryPhotos} alt={t.galleryPhoto} label={t.galleryTitle} locale={locale} film />
           </div>
         </section>
         <Pins color="night" />
@@ -642,62 +626,6 @@ const FACT_SHAPES = ['cinco', 'mitades', 'nodo', 'estrella', 'tres', 'arco'] as 
 
   .log {
     padding-block: 0.3rem;
-  }
-
-  .gallery {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .gallery li {
-    min-height: 16rem;
-  }
-
-  .gallery figure {
-    position: relative;
-    height: 100%;
-    overflow: hidden;
-  }
-
-  .gallery :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: scale 600ms;
-  }
-
-  .gallery li:hover :global(img) {
-    scale: 1.05;
-  }
-
-  .gallery figcaption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    padding: 0.4rem 0.9rem;
-    background: var(--color-green);
-    font-family: var(--font-mono);
-    font-weight: 700;
-  }
-
-  .slot {
-    display: grid;
-    place-items: center;
-    padding: 1rem;
-    background: var(--color-lilac);
-    font-family: var(--font-mono);
-    text-align: center;
-  }
-
-  @media (min-width: 48rem) {
-    .gallery {
-      grid-template-columns: repeat(4, 1fr);
-      grid-auto-rows: 17rem;
-    }
-
-    .gallery li:nth-child(5n + 1) {
-      grid-area: span 2 / span 2;
-    }
   }
 
   .promo {

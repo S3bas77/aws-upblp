@@ -32,6 +32,11 @@ describe('parseCalendar', () => {
     expect(february?.start).toBe('2027-02-13T11:00:00.000Z');
   });
 
+  it('given a repeated event, whose address has letters, when parsed, then keeps its code', () => {
+    const repeated = ics.replace('/events/100/', '/events/bthncvykccbrb/');
+    expect(parseCalendar(repeated)[0]?.id).toBe('bthncvykccbrb');
+  });
+
   it('given an event without a Meetup address, when parsed, then fails', () => {
     const withoutUrl = ics.replace(/^URL.*\r?\n/gm, '');
     expect(() => parseCalendar(withoutUrl)).toThrow('Unexpected Meetup event');

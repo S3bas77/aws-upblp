@@ -150,8 +150,9 @@
     ],
     "galleryTag": "así se vive",
     "galleryTitle": "La comunidad en fotos",
-    "photoSlot": "[FOTO]",
-    "photoSlotHint": "Agrega una en src/content/gallery",
+    "galleryPhoto": "Foto {number} de la comunidad del AWS SBG UPB La Paz",
+    "photoPrevious": "Foto anterior: {label}",
+    "photoNext": "Foto siguiente: {label}",
     "rewardsTag": "beneficios",
     "rewardsTitle": "12 meses de Skill Builder premium, gratis",
     "rewardsText": "Para estudiantes con matrícula verificada en AWS Builder Center.",
@@ -179,6 +180,8 @@
     "joinBuilder": "Crear cuenta en Builder Center"
   },
   "events": {
+    "sessions": "{count} sesiones, inscripción abierta",
+    "pickSession": "Elige una fecha para verla e inscribirte en Meetup.",
     "sections": "Secciones de eventos",
     "seeGroup": "Nuestro grupo en Meetup",
     "ended": "ya pasó",
@@ -359,11 +362,12 @@
         "text": "Presencial, con apoyo virtual y grabaciones"
       },
       {
-        "term": "Frecuencia propuesta",
-        "text": "3 a 4 sesiones por semana, de 90 minutos"
+        "term": "Frecuencia",
+        "text": "4 sesiones por semana, de 2 horas"
       }
     ],
-    "detailsNote": "Los horarios, los ambientes y la modalidad definitiva se comunicarán antes del inicio.",
+    "detailsNote": "Los ambientes y la modalidad definitiva se comunicarán antes del inicio. Los horarios vigentes son los de Meetup.",
+    "openForm": "¿No ves el formulario? Ábrelo en otra página",
     "scheduleTitle": "Cronograma propuesto",
     "schedule": [
       {

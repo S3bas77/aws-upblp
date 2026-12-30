@@ -4,7 +4,9 @@ description: This site does not collect personal data, use cookies or run analyt
 updated: 2026-12-29
 ---
 
-This site does not collect personal data. It has no forms, sign-up, cookies or visitor analytics tools.
+This site does not collect personal data. It has no forms of its own, sign-up, cookies or visitor analytics tools.
+
+The Road to Certification registration form, when open, belongs to Google Forms or Microsoft Forms. The group's team receives what you write there, and that service applies its own privacy policy.
 
 When you close the pop-up on the home page, your browser saves the date so it does not appear again right away. That stays on your device and never reaches us.
 
