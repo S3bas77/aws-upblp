@@ -1,20 +1,17 @@
-# Notices
+# Avisos
 
-## Not covered by the licenses
+## Lo que no cubren las licencias
 
-The [MIT](LICENSE) and [CC BY 4.0](LICENSE-CONTENT) licenses do not apply to:
+Las licencias [MIT](LICENSE) y [CC BY 4.0](LICENSE-CONTENT) no se aplican a:
 
-- **AWS trademarks.** "AWS", the AWS logo, the AWS Student Builder Groups identity and the certification badges (`src/assets/brand/aws.svg`, `weave.svg`, `logo.svg` and `src/assets/certs/`) belong to Amazon.com, Inc. or its affiliates.
-- **The eJPT badge.** The trademark belongs to INE.
-- **The UEPA mark.** The symbol in `src/assets/brand/logo.svg` belongs to the State University of Pará.
-- **Photos and event artwork.** The images in `src/content/` and `src/assets/photos/` are published with permission. Reusing them requires a new permission.
+- **Las marcas de AWS.** "AWS", la identidad de AWS Student Builder Groups y las insignias de certificación (`src/assets/certs/`) son de Amazon.com, Inc. o sus afiliadas.
+- **El logo y los iconos del grupo.** Los archivos de `src/assets/brand/`, `SBG_Iconos/` y `SBG_Logos_texto_en_curvas/`.
+- **La marca de la UPB.** Pertenece a la Universidad Privada Boliviana.
+- **Las fotos.** Las imágenes de `src/content/` y `src/assets/photos/` se publican con permiso. Para reutilizarlas se necesita un permiso nuevo.
 
-If you adapt this project, replace these files with your own.
+## Trabajo de terceros
 
-## Third-party work
-
-- Icons: [Lucide](https://lucide.dev), ISC license. Some of them derive from [Feather](https://feathericons.com), MIT license.
-- Social network icons: [Simple Icons](https://simpleicons.org), CC0 1.0. The logos are trademarks of their owners.
-- Fonts: [IBM Plex Mono](https://github.com/IBM/plex) and [Inter](https://rsms.me/inter/), SIL Open Font License 1.1.
-
-The full text of these licenses comes with the packages installed by `npm ci`.
+- Código y textos de base: los créditos están en [LICENSE](LICENSE).
+- Iconos: [Lucide](https://lucide.dev), licencia ISC. Algunos derivan de [Feather](https://feathericons.com), licencia MIT.
+- Iconos de redes sociales: [Simple Icons](https://simpleicons.org), CC0 1.0. Los logos son marcas de sus dueños.
+- Tipografías: [Ubuntu Sans Mono](https://github.com/canonical/Ubuntu-Sans-Mono-fonts) y [Sora](https://github.com/sora-xor/sora-font). Sus licencias vienen con los paquetes que instala `npm ci`.

@@ -1,18 +1,19 @@
-# Edit texts, numbers and links
+# Editar textos, números y enlaces
 
-| What | Where |
+| Qué | Dónde |
 |---|---|
-| Links, e-mail, address, number of members and deadlines | `src/data/site.yaml` |
-| Frequently asked questions | `src/content/faq/` |
-| Awards and milestones | `src/content/highlights/` |
-| Open source projects | `src/content/projects/` |
-| About, Code of Conduct, Privacy and Terms | `src/content/pages/` |
-| Titles, buttons, and the guides about starting a group and Builder Center | `src/i18n/pt.json` and `src/i18n/en.json` |
+| Redes, correo, dirección, plazos y ventana emergente | `src/data/site.yaml` |
+| Eventos pasados | `src/data/eventos-pasados.json` |
+| Números de la comunidad (`facts`), títulos, botones y Road to Certification | `src/i18n/es.json` y `src/i18n/en.json` |
+| Preguntas frecuentes | `src/content/faq/` |
+| Premios y logros | `src/content/highlights/` |
+| Proyectos abiertos | `src/content/projects/` |
+| Nosotros, Código de Conducta, Privacidad y Términos | `src/content/pages/` |
 
-- Always change both languages. `npm test` fails when a text is missing in one of them.
-- Parts between braces, such as `{date}`, are filled by the site. Keep them.
-- When you change a number in `site.yaml`, change the date in `asOf` too.
-- When you change a file in `src/content/pages`, update its `updated` date.
-- A question with `onHome: true` also appears on the home page.
-- A highlight needs a photo and a `source`, with the name and the link of who published it.
-- A project without an `image` gets a mosaic with its `icon`: `book`, `game`, `lab`, `subtitles` or `flag`.
+- Cambia siempre los dos idiomas. `npm test` falla si falta un texto en uno de ellos.
+- El sitio completa lo que está entre llaves, como `{date}`. No lo borres.
+- Los números de la comunidad también están en `src/content/pages/about`.
+- Cuando cambies un archivo de `src/content/pages`, actualiza su fecha en `updated`.
+- Una pregunta con `onHome: true` también aparece en la portada.
+- Un logro necesita una foto y un `source`, con el nombre y el enlace de quien lo publicó.
+- Un proyecto sin `image` recibe un mosaico con su `icon`. Los nombres están en `src/lib/shapes.ts`.

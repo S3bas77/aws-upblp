@@ -1,77 +1,77 @@
-# Add an event
+# Página de un evento
 
-Most events need no work: publish them on Meetup and the site lists them, first as upcoming and then as past. See [the quick guide in Spanish](guia-rapida.md). The steps below are for events that deserve their own page.
+La mayoría de los eventos no necesita nada: publícalos en Meetup y el sitio los muestra, primero en "Próximos" y después en "Pasados". Mira la [guía rápida](guia-rapida.md). Estos pasos son para un evento que merece su propia página.
 
-Each event is a folder in `src/content/events`. The name of the folder becomes the address: `game-day-2026` opens at `/eventos/game-day-2026` and `/en/events/game-day-2026`.
+Cada evento es una carpeta en `src/content/events`. Su nombre es la dirección: `taller-bedrock-2027` abre en `/eventos/taller-bedrock-2027` y en `/en/events/taller-bedrock-2027`.
 
-## Before the event
+## Antes del evento
 
-Publish it on Meetup first. It appears in the agenda of the site within a day, with a link to Meetup. Then create its page:
+Publícalo primero en Meetup. Después crea su página:
 
 ```sh
 npm run events:sync -- --pages
 ```
 
-The command creates a folder for each Meetup event that has no page yet, with the date and the number of the event. Open the folder and complete it. The draft says the event is online, so change `online` and `venue` when it is in person.
+El comando crea una carpeta por cada evento próximo de Meetup que no tenga página, con su fecha y su número. Abre la carpeta y complétala. El borrador dice que el evento es en línea: si es presencial, cambia `online` y agrega `venue`.
 
 **`event.yaml`**
 
 ```yaml
-type: charla            # see EVENT_TYPES in src/lib/catalog.ts
-role: organizer         # organizer, co-organizer or supporter
-start: 2026-11-11T08:00:00-03:00
-end: 2026-11-11T12:00:00-03:00
+type: workshop          # charla, workshop, hackathon, ia, certification, reinvent, news o comunidad
+role: organizer         # organizer, co-organizer o supporter
+start: 2027-03-11T19:00:00-04:00
+end: 2027-03-11T21:00:00-04:00
 online: false
-venue:                  # remove when online
-  name: UEPA, Campus XXII
-  address: Avenida Independência, S/N
-  city: Ananindeua
-meetupId: "317168552"
+venue:                  # bórralo si es en línea
+  name: UPB
+  address: Campus La Paz
+  city: La Paz
+meetupId: "123456789"   # el número en la dirección de Meetup
 ```
 
-**`es.md`** and **`en.md`**
+**`es.md`** y **`en.md`**
 
 ```markdown
 ---
-title: AWS Game Day UEPA
-summary: One sentence of 50 to 200 characters that explains the event to someone who never heard of it.
+title: Taller de Amazon Bedrock
+summary: Una frase de 50 a 200 caracteres que explica el evento a alguien que nunca oyó hablar de él.
 ---
 
-The text of the page goes here.
+Aquí va el texto de la página.
 ```
 
-While `event.yaml` has `draft: true`, only `npm run dev` shows the page. Remove that line to publish it.
+Mientras `event.yaml` tenga `draft: true`, la página solo se ve con `npm run dev`. Borra esa línea para publicarla.
 
-Until the event happens, the date and time on Meetup replace the ones in the file. When you reschedule, change both.
+Hasta que el evento ocurra, la fecha y la hora de Meetup reemplazan a las del archivo. Si lo reprogramas, cambia las dos.
 
-## After the event
+## Después del evento
 
-1. Tell what happened in `es.md` and `en.md`: topics, speakers and materials.
-2. Write the number of Meetup sign-ups in `registrations`.
-3. Choose one to four photos. This command shrinks a photo and removes the location saved by the phone:
+1. Cuenta qué pasó en `es.md` y `en.md`: temas, ponentes y materiales.
+2. Escribe el número de inscritos de Meetup en `registrations`.
+3. Elige de una a cuatro fotos. Este comando reduce la foto y borra la ubicación que guarda el celular:
 
    ```sh
-   npm run photo -- ~/Downloads/photo.jpg src/content/events/game-day-2026/cover.jpg
+   npm run photo -- ~/Descargas/foto.jpg src/content/events/taller-bedrock-2027/cover.jpg
    ```
 
-4. Add the photos to `event.yaml`, with a description for people who use a screen reader:
+4. Agrega las fotos a `event.yaml`, con una descripción para quienes usan lector de pantalla:
 
    ```yaml
    cover:
      src: ./cover.jpg
      alt:
-       es: Participantes del Game Day con la bandera del grupo
-       en: Game Day participants holding the group's flag
+       es: Participantes del taller en el laboratorio de la UPB
+       en: Workshop participants in a UPB lab
    gallery:
-     - src: ./match.jpg
+     - src: ./equipo.jpg
        alt:
-         es: Un equipo juega AWS Builder Cards
-         en: A team playing AWS Builder Cards
+         es: Un equipo presenta su proyecto
+         en: A team presents its project
    ```
 
-Without a cover, the site draws a mosaic with the color and the icon of the event type. The home page shows the latest events that have a cover. Only publish photos of people who agreed.
+Sin portada, el sitio dibuja un mosaico con el color y el icono del tipo de evento. Publica solo fotos de personas que dieron su permiso.
 
-## Check
+## Revisar
 
 ```sh
 npm run dev

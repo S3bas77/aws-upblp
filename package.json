@@ -1,8 +1,8 @@
 {
-  "name": "aws-uepa.github.io",
+  "name": "upb-lp-sbg",
   "version": "1.0.0",
   "private": true,
-  "description": "Site of the AWS Student Builder Group UEPA",
+  "description": "Sitio del AWS Student Builder Group UPB La Paz",
   "license": "MIT",
   "type": "module",
   "engines": {

@@ -210,6 +210,13 @@
   animation-name: swap-in;
 }
 
+/* Fuera de la pantalla no hay nada que animar. Base.astro marca lo que se ve. */
+[data-stage]:not([data-visible]) :is(.swap, .swap-next, .stop),
+[data-stage]:not([data-visible]) .stop::before,
+[data-stage]:not([data-visible])::after {
+  animation: none;
+}
+
 @keyframes swap-out {
   0%,
   10% {

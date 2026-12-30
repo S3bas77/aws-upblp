@@ -10,7 +10,7 @@ interface Props {
 const SHAPES: Shape[] = ['punto', 'nodo', 'cinco', 'arco', 'estrella'];
 ---
 
-<ol class="weeks">
+<ol class="weeks" data-stage>
   {
     Astro.props.labels.map((label, index) => (
       <li style={`--i:${index}`}>
@@ -62,7 +62,17 @@ const SHAPES: Shape[] = ['punto', 'nodo', 'cinco', 'arco', 'estrella'];
     animation: arrive 10s linear calc(var(--i) * 1.5s) infinite;
   }
 
+  .stop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: var(--color-green);
+    animation: light 10s linear calc(var(--i) * 1.5s) infinite;
+  }
+
   .stop :global(svg) {
+    position: relative;
     display: block;
   }
 
@@ -84,26 +94,27 @@ const SHAPES: Shape[] = ['punto', 'nodo', 'cinco', 'arco', 'estrella'];
   }
 
   @keyframes arrive {
-    0% {
+    0%,
+    7%,
+    100% {
       scale: 1;
-      background: var(--color-purple);
     }
 
     3% {
       scale: 1.2;
-      background: var(--color-green);
     }
+  }
 
-    7%,
-    30% {
-      scale: 1;
-      background: var(--color-green);
-    }
-
+  @keyframes light {
+    0%,
     36%,
     100% {
-      scale: 1;
-      background: var(--color-purple);
+      opacity: 0;
+    }
+
+    3%,
+    30% {
+      opacity: 1;
     }
   }
 </style>

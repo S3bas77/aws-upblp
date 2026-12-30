@@ -1,53 +1,40 @@
-# Make it yours
+# Adaptar el proyecto
 
-This project was designed to be reused by other AWS Student Builder Groups. You need a GitHub account and about an afternoon.
+Otros AWS Student Builder Groups pueden usar este sitio como base. Necesitas una cuenta de GitHub.
 
-## 1. Get the code
+## 1. Copia el código
 
-Create a repository from this one with **Fork** or **Use this template**. On GitHub Pages, a repository named `<owner>.github.io` is served at `https://<owner>.github.io`, which is what the site expects.
+Crea un repositorio con **Fork** y nómbralo `<usuario>.github.io`. En **Settings > Pages**, elige **GitHub Actions** como origen.
 
-In **Settings > Pages**, choose **GitHub Actions** as the source.
+## 2. Cambia los datos
 
-## 2. Change the facts
-
-| What | Where |
+| Qué | Dónde |
 |---|---|
-| Address of the site, time zone, names, university, contacts, numbers and deadlines | `src/data/site.yaml` |
-| Team, events, highlights, projects and questions | the folders in `src/content/` |
-| Photo at the top of the home page | `src/assets/photos/hero.jpg` |
+| Dirección del sitio, zona horaria, nombres, universidad, redes y plazos | `src/data/site.yaml` |
+| Equipo, eventos, logros, proyectos y preguntas | las carpetas de `src/content/` |
+| Fotos | `src/assets/photos/` |
 
-Delete the folders in `src/content/events` and the items of the other folders, then add yours. With the address of your Meetup group in `site.yaml`, this command saves your calendar and creates a draft for each upcoming event:
+Vacía `src/data/eventos-pasados.json` (deja solo `[]`). Con la dirección de tu grupo de Meetup en `site.yaml`, este comando trae tus eventos:
 
 ```sh
 npm run events:sync
 ```
 
-A wrong or missing field stops the build, and the message names the file.
+El historial usa la hora de Bolivia. Para otra zona horaria, cambia `OFFSET` y `OFFSET_MS` en `src/lib/history.ts`.
 
-## 3. Change the texts
+Si falta un dato o está mal escrito, el sitio no se construye y el mensaje indica el archivo.
 
-Interface texts are in `src/i18n/pt.json` and `src/i18n/en.json`, and longer ones in `src/content/pages/`. Search both for the name of the university and the city.
+## 3. Cambia los textos
 
-The site has two languages. To replace Portuguese with yours:
+Los textos cortos están en `src/i18n/es.json` y `src/i18n/en.json`, y los largos en `src/content/pages/`. Busca en ambos el nombre de la universidad y de la ciudad.
 
-1. Rename `pt.json` and each `pt.md` with the code of your language, such as `es`.
-2. Change the code in `src/i18n/locales.ts`, `src/i18n/index.ts`, `src/i18n/routes.ts`, `src/content.config.ts` and `astro.config.ts`. `npm run check` points to the places that are left.
-3. Translate the addresses in `src/i18n/routes.ts` and rename the files in `src/pages/` to match.
+## 4. Cambia el logo
 
-`npm test` fails when a text exists in only one language.
+Reemplaza los archivos de `src/assets/brand/`, `public/logo.png` y `public/apple-touch-icon.png`. La [guía visual](visual.md) explica dónde se usa cada uno. Quita también lo que menciona [NOTICE.md](../NOTICE.md): las licencias no cubren los logos ni las fotos.
 
-## 4. Change the logo
+## 5. Antes de publicar
 
-`src/assets/brand/logo.svg` is the grid of squares with the mark of the university, and `weave.svg` is the grid alone. Keep the grid and replace the mark with your own, then update `public/logo.png` and `public/apple-touch-icon.png`. The [visual guide](visual.md) explains where each one is used.
-
-Remove the files listed in [NOTICE.md](../NOTICE.md): logos and photos are not covered by the licenses.
-
-## 5. Before publishing
-
-- Create your own `indexNowKey` in `src/data/site.yaml`, with `openssl rand -hex 16`.
-- Update `README.md`, `LICENSE`, `CODE_OF_CONDUCT.md`, `SECURITY.md` and `.github/CODEOWNERS` with your names and contacts.
-- Change the redirects in `astro.config.ts` and `src/lib/hash-links.ts`, or remove them.
-- Run the checks listed in [CONTRIBUTING.md](../CONTRIBUTING.md).
-- Keep the MIT notice of the original code. A link back is welcome.
-
-Did you publish a site with this project? [Tell us](https://github.com/aws-uepa/aws-uepa.github.io/issues/new), we would love to see it.
+- Crea tu propia `indexNowKey` en `src/data/site.yaml`, con `openssl rand -hex 16`.
+- Pon tus nombres y contactos en `README.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` y `.github/CODEOWNERS`.
+- Conserva los avisos de derechos de autor de `LICENSE` y agrega el tuyo.
+- Ejecuta las revisiones de [CONTRIBUTING.md](../CONTRIBUTING.md).

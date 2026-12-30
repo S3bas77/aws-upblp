@@ -1,21 +1,21 @@
-name: Informação errada (wrong information)
-description: A date, name, link or number that is wrong on the site
+name: Información equivocada
+description: Una fecha, un nombre, un enlace o un número equivocado en el sitio
 labels: [bug]
 body:
   - type: input
     id: page
     attributes:
-      label: Em qual página? (page)
-      placeholder: https://aws-uepa.github.io/eventos
+      label: ¿En qué página?
+      placeholder: https://s3bas77.github.io/eventos
     validations:
       required: true
   - type: textarea
     id: fix
     attributes:
-      label: O que está errado e qual é o dado certo? (what is wrong and what is right)
+      label: ¿Qué está mal y cuál es el dato correcto?
     validations:
       required: true
   - type: input
     id: source
     attributes:
-      label: Onde podemos conferir? (source)
+      label: ¿Dónde podemos comprobarlo?

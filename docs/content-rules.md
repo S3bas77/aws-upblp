@@ -1,26 +1,25 @@
-# Content rules
+# Reglas de contenido
 
-## Who the site is for
+## Para quién es el sitio
 
-1. **Students near Belém** who want to learn cloud computing. They need to find out what the group is, when the next event happens and how to join.
-2. **Students at other universities** who want to start a group or use the AWS benefits for students.
-3. **Partners, press and AWS**, who check the history, the team and the contacts.
+1. **Estudiantes de la UPB y de La Paz** que quieren aprender sobre la nube. Necesitan saber qué es el grupo, cuándo es el próximo evento y cómo unirse.
+2. **Estudiantes de otras instituciones** que quieren crear un grupo o usar los beneficios de AWS.
+3. **Aliados, prensa y AWS**, que revisan la historia, el equipo y los contactos.
 
-The main action is to join the group on Meetup.
+La acción principal es unirse al grupo en Meetup.
 
-## How to write
+## Cómo escribir
 
-- A short title, then a photo, a number or an icon, then text. Visitors should get the point at a glance.
-- Each page answers one question, and the answer comes in the first sentence.
-- Short sentences, in the tone of a conversation. No promise the group cannot keep.
-- The official name, the university and the city appear in page titles and descriptions, so people find them in a search.
-- All the text is in the HTML. Search engines and assistants do not have to run JavaScript.
+- Un título corto, luego una foto, un número o un icono, y después el texto. La idea se debe entender de un vistazo.
+- Cada página responde una pregunta, y la respuesta va en la primera frase.
+- Frases cortas, en tono de conversación. Ninguna promesa que el grupo no pueda cumplir.
+- El nombre oficial, la universidad y la ciudad aparecen en los títulos y descripciones, para que la gente encuentre el sitio en los buscadores.
 
-## Facts
+## Datos
 
-- A number shows the date when it was checked.
-- An award links to whoever published it.
-- The number of sign-ups on Meetup is not the number of people who attended. Say which one it is.
-- A deadline has a date, a time and a time zone. AWS usually writes them in Pacific Time.
-- AWS programs change. When you review a page about them, update `checkedOn` in `src/data/site.yaml`.
-- The group is run by students. Do not write as if speaking for AWS or the university.
+- Somos el primer AWS Student Builder Group de la Universidad Privada Boliviana La Paz, y empezamos el 27 de mayo de 2026. No escribas que somos el primero de Bolivia ni de La Paz.
+- Un premio enlaza a quien lo publicó.
+- Los inscritos en Meetup no son lo mismo que los asistentes. Aclara cuál de los dos es.
+- Un plazo tiene fecha, hora y zona horaria. AWS suele usar la hora del Pacífico.
+- Los programas de AWS cambian. Cuando revises una página sobre ellos, actualiza `checkedOn` en `src/data/site.yaml`.
+- Al grupo lo organizan estudiantes. No escribas en nombre de AWS ni de la UPB.

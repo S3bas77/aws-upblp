@@ -83,5 +83,13 @@ const jsonLd = [
     <Header locale={locale} paths={paths} />
     <main id="content" class="flex-1"><slot /></main>
     <Footer locale={locale} />
+    <script>
+      const stages = new IntersectionObserver((entries) => {
+        for (const { isIntersecting, target } of entries) {
+          target.toggleAttribute('data-visible', isIntersecting);
+        }
+      });
+      for (const stage of document.querySelectorAll('[data-stage]')) stages.observe(stage);
+    </script>
   </body>
 </html>

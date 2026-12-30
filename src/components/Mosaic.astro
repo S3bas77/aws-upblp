@@ -21,6 +21,7 @@ const tiles = mosaic({ seed, columns, rows, density, color });
   class={className}
   preserveAspectRatio="xMaxYMid slice"
   aria-hidden="true"
+  data-stage
 >
   {
     tiles.map(({ x, y, fill, ink, shape, next }, index) => (

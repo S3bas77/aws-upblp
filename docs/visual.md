@@ -1,39 +1,42 @@
-# Visual guide
+# Guía visual
 
-The look follows the AWS Builder Community identity: a square grid, vivid colors over black and monospaced headings. Show first, explain later. Every page opens with a short title and something to look at.
+El sitio usa la identidad del AWS SBG UPB La Paz: el chip, las pistas de circuito y los iconos, sobre un fondo noche. Primero se muestra y después se explica.
 
-## Colors
+## Colores
 
-| Pair | Vivid | Dark |
+| Nombre | Color | Uso |
 |---|---|---|
-| Orange | `#FF6200` | `#A6360D` |
-| Green | `#6EE750` | `#3B4400` |
-| Blue | `#0578FF` | `#013357` |
-| Purple | `#B052FF` | `#580E98` |
-| Pink | `#FF4D8B` | `#8F0A3E` |
+| Noche | `#160E30` | Fondo, y texto sobre colores vivos |
+| Morado | `#C785FF` | Color principal |
+| Lila | `#E9B3FB` | Acento suave |
+| Verde | `#A0FF52` | Botones y datos importantes |
+| Crema | `#FFF1F1` | Texto sobre noche y secciones claras |
 
-The background is black. Text over a vivid color is black, and text over a dark color is white. White text over a vivid color does not reach the minimum contrast of 4.5 set by WCAG.
+Los colores están en `src/styles/global.css` y `src/lib/catalog.ts`, donde también se elige el color y el icono de cada tipo de evento.
 
-Each event type has a color, defined in `src/lib/catalog.ts`: meetup is purple, CTF is green, Game Day is orange, certification is blue and community day is pink.
+## Tipografía
 
-## Type
+- Títulos y números: Ubuntu Sans Mono, en negrita.
+- Texto: Sora.
 
-- Headings and numbers: IBM Plex Mono, regular.
-- Body text: Inter.
+## Iconos
 
-The Amazon Ember fonts are not licensed for use in a public repository or site.
+- Los diez dibujos están en `src/lib/shapes.ts` y salen de `SBG_Iconos`.
+- Un icono va siempre dentro de un cuadro de color sólido, nunca suelto ni transparente.
+- Dos iconos iguales no van juntos. `npm test` lo revisa en los mosaicos.
 
-## Shapes
+## Formas y movimiento
 
-- Square corners and thin lines. No shadows and no gradients.
-- **Mosaic** (`Mosaic.astro`) is the only ornament. The drawing depends on the text in `seed`, so a page always has the same one.
-- **Fact tiles** (`FactTiles.astro`) show up to four numbers or short facts, one per color.
-- **Icon covers** (`IconCover.astro`) replace the photo of an event or project that has none.
+- Esquinas rectas y líneas finas. Sin degradados.
+- **Mosaico** (`Mosaic.astro`): el dibujo depende del texto en `seed`, así que cada página tiene siempre el mismo.
+- **Portada con icono** (`IconCover.astro`): reemplaza la foto que falta.
+- **Cambio de icono** (`.swap` y `.swap-next`, en `global.css`): el icono gira, se encoge y deja su lugar a otro.
+- Todo movimiento se detiene si la persona pide menos movimiento en su equipo.
 
 ## Logo
 
-- `logo.svg`, the grid with the mark of the university, at 160 px or more.
-- `weave.svg`, the grid alone, at small sizes such as the menu and the tab icon.
-- `aws.svg` must not be redrawn, recolored or combined with another symbol.
+- `logo-cream.svg` y `logo-night.svg`: el logo completo, sobre fondo oscuro o claro.
+- `chip.svg`: solo el chip, para tamaños pequeños.
+- `favicon.svg`: el icono de la pestaña.
 
-Icons come from [Lucide](https://lucide.dev/icons).
+Los iconos de interfaz vienen de [Lucide](https://lucide.dev/icons).

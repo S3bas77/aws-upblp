@@ -1,7 +1,7 @@
-# Security
+# Seguridad
 
-Found a security problem in the site or in this repository? Please do not open a public issue. Write to [awscc.uepa@gmail.com](mailto:awscc.uepa@gmail.com), in Portuguese or English, with the address or file affected and the steps to reproduce it.
+¿Encontraste un problema de seguridad en el sitio o en este repositorio? No abras un issue público. Escribe a [sebasnocach@gmail.com](mailto:sebasnocach@gmail.com) con la dirección o el archivo afectado y los pasos para reproducirlo.
 
-The site is static. It has no login and stores no visitor data. The most useful reports involve dependencies, the deploy workflow, tampered links or personal data published by mistake.
+El sitio es estático: no tiene inicio de sesión ni guarda datos de visitantes en un servidor. Los avisos más útiles son sobre dependencias, la publicación, enlaces alterados o datos personales publicados por error.
 
-Only the version published at [aws-uepa.github.io](https://aws-uepa.github.io) receives fixes.
+Solo la versión publicada del sitio recibe correcciones.

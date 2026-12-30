@@ -17,7 +17,7 @@ describe('parseCalendar', () => {
     expect(parseCalendar(ics).map(({ id }) => id)).toEqual(['100', '200']);
   });
 
-  it('given a time in Pará, when parsed, then stores it in UTC', () => {
+  it('given a local time, when parsed, then stores it in UTC', () => {
     expect(parseCalendar(ics)[0]).toEqual({
       id: '100',
       title: 'Earlier event, with a comma',

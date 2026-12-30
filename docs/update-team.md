@@ -1,29 +1,27 @@
-# Update the team
+# Actualizar el equipo
 
-Each person has a `.yaml` file and a photo in `src/content/team`.
+Cada persona tiene un archivo `.yaml` y una foto en `src/content/team`. La página "Equipo" aparece en el menú cuando hay al menos una persona.
 
-1. Prepare a square photo, with the face in the center:
+1. Prepara una foto cuadrada, con la cara en el centro:
 
    ```sh
-   npm run photo -- ~/Downloads/photo.jpg src/content/team/first-last.jpg
+   npm run photo -- ~/Descargas/foto.jpg src/content/team/nombre-apellido.jpg
    ```
 
-2. Create `first-last.yaml`:
+2. Crea `nombre-apellido.yaml`:
 
    ```yaml
-   name: First Last
-   order: 7                      # position on the page
-   role: { pt: Marketing, en: Marketing }
-   photo: ./first-last.jpg
-   certifications: [CLF]         # remove when there are none
-   links:                        # all optional
-     linkedin: https://www.linkedin.com/in/user/
-     github: https://github.com/user
-     builderCenter: https://builder.aws.com/community/@user
+   name: Nombre Apellido
+   order: 1                      # posición en la página
+   role: { es: Comunicación, en: Communications }
+   photo: ./nombre-apellido.jpg
+   certifications: [CLF]         # bórralo si no tiene
+   links:                        # todos son opcionales; si no hay, escribe links: {}
+     linkedin: https://www.linkedin.com/in/usuario/
+     github: https://github.com/usuario
+     builderCenter: https://builder.aws.com/community/@usuario
    ```
 
-`certifications` accepts `CLF`, `AIF`, `SAA` and `eJPT`. To include another one, add its code and name to `src/lib/catalog.ts` and its badge to `src/assets/certs` and `src/views/Team.astro`.
+`certifications` acepta `CLF`, `AIF` y `SAA`. Para incluir otra, agrega su código y nombre en `src/lib/catalog.ts`, y su insignia en `src/assets/certs` y `src/views/Team.astro`.
 
-The number of certified people in `src/data/site.yaml` also counts those outside the team. Update it too, with the date.
-
-To remove someone, delete both files. Ask for permission before publishing a photo or a profile.
+Para quitar a alguien, borra sus dos archivos. Pide permiso antes de publicar una foto o un perfil.

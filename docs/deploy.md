@@ -1,26 +1,34 @@
-# Deploy
+# Publicación
 
-The site is hosted on GitHub Pages and published by the `deploy.yml` workflow:
+El sitio está en GitHub Pages y lo publica el flujo `deploy.yml`:
 
-- on every change to `main`;
-- every day at 06:17 in Belém, to refresh the agenda and move past events to the history;
-- when someone clicks **Run workflow**, in the **Actions** tab.
+- con cada cambio en `main`;
+- cada seis horas, para actualizar la agenda y pasar los eventos terminados al historial;
+- cuando alguien hace clic en **Run workflow**, en la pestaña **Actions**.
 
-The deploy goes through the same checks as a pull request. If one fails, the published version stays online.
+Antes de publicar se ejecutan las mismas revisiones que en un pull request. Si una falla, queda en línea la versión anterior.
 
-## The agenda stopped updating
+## La primera vez
 
-1. Open the **Actions** tab and look at the latest **Deploy** run.
-2. No recent runs? GitHub turns off scheduled workflows in public repositories without activity for 60 days. Click **Enable workflow**.
-3. If the log shows `Meetup calendar unavailable`, the build used the copy in `src/data/meetup-snapshot.json`. Check whether the Meetup address in `src/data/site.yaml` still opens.
-4. To refresh the copy, run `npm run events:sync` and send the result in a pull request.
+1. El sitio funciona en la raíz de una dirección. Nombra el repositorio `<usuario>.github.io` o usa un dominio propio.
+2. Escribe esa dirección en `url`, en `src/data/site.yaml`.
+3. En **Settings > Pages**, elige **GitHub Actions** como origen.
 
-## Undo a change
+## La agenda dejó de actualizarse
 
-Click **Revert** on the pull request in GitHub and merge the new one. The deploy takes a few minutes.
+1. Abre la pestaña **Actions** y mira la última ejecución de **Deploy**.
+2. ¿No hay ejecuciones recientes? GitHub apaga los flujos programados de los repositorios públicos sin actividad durante 60 días. Haz clic en **Enable workflow**.
+3. Si el registro dice `Meetup calendar unavailable` o `Meetup history unavailable`, el sitio usó las copias guardadas en `src/data`. Revisa que la dirección de Meetup en `src/data/site.yaml` siga abriendo.
+4. Para actualizar las copias, ejecuta `npm run events:sync` y publica el resultado.
 
-## Search engines
+## Deshacer un cambio
 
-Every deploy tells Bing and the other engines of [IndexNow](https://www.indexnow.org) which pages to visit. Google needs a step by hand, once.
+Haz clic en **Revert** en el pull request de GitHub y acepta el nuevo. La publicación tarda unos minutos.
 
-Add the site to [Search Console](https://search.google.com/search-console) as a URL prefix and paste the token of the "HTML tag" option into `googleSiteVerification`, in `src/data/site.yaml`. After the deploy, submit `/sitemap-index.xml` under **Sitemaps**.
+## Buscadores
+
+Cada publicación avisa a Bing y a los demás buscadores de [IndexNow](https://www.indexnow.org) qué páginas visitar. Google necesita un paso manual, una sola vez:
+
+1. Agrega el sitio a [Search Console](https://search.google.com/search-console) como prefijo de URL.
+2. Copia el código de la opción "Etiqueta HTML" en `googleSiteVerification`, en `src/data/site.yaml`.
+3. Después de publicar, envía `/sitemap-index.xml` en **Sitemaps**.

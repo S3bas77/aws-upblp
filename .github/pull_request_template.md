@@ -1,10 +1,10 @@
-## What this does
+## Qué hace este cambio
 
-<!-- One or two sentences. If it changes the look, add a screenshot on a phone and one on a computer. -->
+<!-- Una o dos frases. Si cambia el aspecto, agrega una captura en celular y otra en computadora. -->
 
-## For the reviewer
+## Para quien revisa
 
-<!-- CI checks formatting, types, translations, links, accessibility and performance. Answer only what applies. -->
+<!-- GitHub ya revisa el formato, los tipos, las traducciones, los enlaces, la accesibilidad y el rendimiento. Responde solo lo que corresponda. -->
 
-- Where do the new dates, numbers and names come from?
-- Did the people in new photos agree to be published?
+- ¿De dónde salen las fechas, los números y los nombres nuevos?
+- ¿Las personas de las fotos nuevas aceptaron que se publiquen?

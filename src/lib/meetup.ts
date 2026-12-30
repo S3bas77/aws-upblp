@@ -41,7 +41,7 @@ function toMeetupEvent(component: ICAL.Component): MeetupEvent {
 }
 
 /**
- * Meetup's feed still carries the daylight saving rules Brazil abolished in 2019, which would
+ * Meetup's feed still carries outdated daylight saving rules for some time zones, which would
  * move summer events by one hour. The time zone name is right, so the offset comes from the system.
  */
 function toUtc(component: ICAL.Component, field: 'dtstart' | 'dtend'): string {

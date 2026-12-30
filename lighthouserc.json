@@ -7,9 +7,9 @@
       "url": [
         "http://localhost:4332/",
         "http://localhost:4332/en",
-        "http://localhost:4332/eventos/game-day-2026",
-        "http://localhost:4332/equipe",
-        "http://localhost:4332/faq"
+        "http://localhost:4332/eventos",
+        "http://localhost:4332/road-to-certification",
+        "http://localhost:4332/preguntas"
       ]
     },
     "assert": {

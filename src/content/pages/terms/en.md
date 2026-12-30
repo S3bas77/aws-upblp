@@ -6,7 +6,7 @@ updated: 2026-12-29
 
 ## Content and code
 
-The code uses the MIT license. This site is based on the open project of [AWS Student Builder Group UEPA](https://github.com/aws-uepa/aws-uepa.github.io), whose texts use the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license and were translated and adapted.
+The code uses the MIT license and the texts use the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license. The site is based on an open source project, translated and adapted. Credits are in the [license file](https://github.com/S3bas77/upb.lp.sbg/blob/main/LICENSE).
 
 The licenses do not include photos of people, the group's logo, the UPB mark or the trademarks of Amazon Web Services.
 

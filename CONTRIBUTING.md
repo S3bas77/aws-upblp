@@ -1,17 +1,17 @@
-# Contributing
+# Cómo colaborar
 
-Everyone is welcome, from any university or any country. By taking part, you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Issues and pull requests can be in Portuguese or English.
+Toda persona es bienvenida. Al participar aceptas el [Código de Conducta](CODE_OF_CONDUCT.md).
 
-## Fix a text
+## Corregir un texto
 
-Open the file on GitHub, click the pencil and propose the change. The [documentation](docs/README.md) tells you which file to edit. If you would rather not touch a file, [open an issue](https://github.com/aws-uepa/aws-uepa.github.io/issues/new/choose).
+Abre el archivo en GitHub, haz clic en el lápiz y propón el cambio. La [documentación](docs/README.md) indica qué archivo editar. Si prefieres no tocar archivos, [abre un issue](https://github.com/S3bas77/upb.lp.sbg/issues/new/choose).
 
-## Change the code
+## Cambiar el código
 
-1. Read [docs/tech.md](docs/tech.md) and [docs/structure.md](docs/structure.md).
-2. Create a branch from `main`.
-3. Run `npm ci` and `npm run dev`.
-4. Before opening the pull request, run the checks:
+1. Lee [docs/tech.md](docs/tech.md) y [docs/structure.md](docs/structure.md).
+2. Crea una rama desde `main`.
+3. Ejecuta `npm ci` y `npm run dev`.
+4. Antes de abrir el pull request, ejecuta las revisiones:
 
 ```sh
 npm run lint
@@ -22,20 +22,21 @@ npm run test:site
 npm run test:e2e
 ```
 
-The first time, `test:e2e` needs a browser: `npx --no-install playwright install chromium`. To fix the formatting, run `npm run format`.
+La primera vez, `test:e2e` necesita un navegador: `npx --no-install playwright install chromium`. Para corregir el formato, usa `npm run format`.
 
-CI runs the same commands plus Lighthouse, and blocks the pull request when one fails. For large changes, open an issue first so we can agree on the approach.
+GitHub ejecuta las mismas revisiones y Lighthouse, y bloquea el pull request si alguna falla. Para un cambio grande, abre antes un issue y lo conversamos.
 
-## Conventions
+## Convenciones
 
-- Code, comments, file names and commit messages are in English. What visitors read is in Portuguese and English.
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org), with one change each:
+- Lo que leen los visitantes va siempre en español y en inglés.
+- La documentación va en español.
+- Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es), con un solo cambio en cada uno:
 
 ```
-feat(events): add the 2027 cloud CTF
-fix(faq): correct the minimum age
+feat(eventos): agrega el taller de Bedrock
+fix(preguntas): corrige la edad mínima
 ```
 
-## License of your contribution
+## Licencia de tu aporte
 
-Code goes under the MIT license and texts under CC BY 4.0. Only send photos you are allowed to publish, with permission from the people in them.
+El código queda con licencia MIT y los textos, con CC BY 4.0. Envía solo fotos que puedas publicar y con permiso de las personas que aparecen.

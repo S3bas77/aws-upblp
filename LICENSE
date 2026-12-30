@@ -1,6 +1,7 @@
 MIT License
 
-Copyright (c) 2026 AWS Student Builder Group UEPA
+Copyright (c) 2026 AWS Student Builder Group UEPA (https://github.com/aws-uepa/aws-uepa.github.io)
+Copyright (c) 2026 AWS Student Builder Group UPB La Paz
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +20,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+The original site texts by AWS Student Builder Group UEPA are licensed under
+CC BY 4.0 (see LICENSE-CONTENT). They were translated and adapted by AWS Student
+Builder Group UPB La Paz.

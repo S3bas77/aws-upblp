@@ -1,44 +1,47 @@
-# Structure
+# Estructura
 
 ```
 src/
   assets/
     brand/               logos
-    certs/               certification badges
-    photos/hero.jpg      photo at the top of the home page
+    certs/               insignias de certificación
+    fonts/               tipografía de las imágenes para redes
+    photos/<carpeta>/    fotos de los viajes y del Road to Certification
   content/
-    events/<address>/    event.yaml, pt.md, en.md and photos
-    team/                one .yaml and one photo per person
-    highlights/          awards and milestones, with photos
-    projects/            open source projects
-    faq/                 one question per file
-    pages/               about, conduct, privacy and terms
+    events/<dirección>/  event.yaml, es.md, en.md y fotos
+    team/                un .yaml y una foto por persona
+    highlights/          premios y logros, con fotos
+    projects/            proyectos abiertos
+    gallery/             fotos sueltas de la portada
+    faq/                 una pregunta por archivo
+    pages/               nosotros, conducta, privacidad y términos
   data/
-    site.yaml            address, names, links, numbers and deadlines
-    meetup-snapshot.json copy of the Meetup calendar
-  i18n/                  interface texts and the table of addresses
-  pages/                 one file per address, without logic
-  views/                 the content of each page, used in both languages
-  components/            reusable parts
-  layouts/Base.astro     common structure and metadata
-  lib/                   rules: agenda, dates, structured data, images
-  styles/global.css      colors, fonts and base styles
-  content.config.ts      schema of each type of content
-scripts/                 helper commands
-tests/unit               rules of src/lib and translations
-tests/site               the HTML in dist/
-tests/e2e                navigation and accessibility in a browser
+    site.yaml            dirección, nombres, redes, plazos y ventana emergente
+    eventos-pasados.json historial de eventos
+    meetup-snapshot.json copia del calendario de Meetup
+  i18n/                  textos cortos y la tabla de direcciones
+  pages/                 un archivo por dirección, sin lógica
+  views/                 el contenido de cada página, en los dos idiomas
+  components/            piezas reutilizables
+  layouts/Base.astro     estructura común y metadatos
+  lib/                   reglas: agenda, historial, fechas, iconos, imágenes
+  styles/global.css      colores, tipografías y estilos base
+  content.config.ts      campos de cada tipo de contenido
+scripts/                 comandos de ayuda
+tests/unit               reglas de src/lib y traducciones
+tests/site               el HTML de dist/
+tests/e2e                navegación y accesibilidad en un navegador
 ```
 
-## How a page is built
+## Cómo se arma una página
 
-`src/pages/eventos.astro` only sets the language and calls `src/views/Events.astro`. The view gets the data from `src/lib`, the texts from `src/i18n`, and uses `src/layouts/Base.astro` for the title, the description and the metadata.
+`src/pages/eventos.astro` solo define el idioma y llama a `src/views/Events.astro`. La vista toma los datos de `src/lib` y los textos de `src/i18n`, y usa `src/layouts/Base.astro` para el título, la descripción y los metadatos.
 
-## Add a page
+## Agregar una página
 
-1. Add the address in both languages to `src/i18n/routes.ts`.
-2. Add the texts to `src/i18n/pt.json` and `src/i18n/en.json`.
-3. Create the view in `src/views` and the two files in `src/pages` and `src/pages/en`.
-4. Add the title of the social image to `src/pages/og/[...path].png.ts`.
+1. Agrega la dirección en los dos idiomas en `src/i18n/routes.ts`.
+2. Agrega los textos en `src/i18n/es.json` y `src/i18n/en.json`.
+3. Crea la vista en `src/views` y los dos archivos en `src/pages` y `src/pages/en`.
+4. Agrega el título de la imagen para redes en `src/pages/og/[...path].png.ts`.
 
-Accessibility and link tests find new pages in `dist/` by themselves.
+Las pruebas de accesibilidad y de enlaces encuentran solas las páginas nuevas.
