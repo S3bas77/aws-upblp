@@ -1,7 +1,9 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
+import savedHistory from '../data/eventos-pasados.json';
 import snapshot from '../data/meetup-snapshot.json';
 import { LOCALES, type Locale } from '../i18n/locales.ts';
-import { fetchCalendar, loadMeetupEvents, type MeetupEvent } from './meetup.ts';
+import { mergeHistory, type PastMeetupEvent, parseHistory, parsePastPage } from './history.ts';
+import { fetchCalendar, fetchPastPage, loadMeetupEvents, type MeetupEvent } from './meetup.ts';
 import { splitByDate } from './schedule.ts';
 import { site } from './site.ts';
 
@@ -21,6 +23,41 @@ const meetupEvents = () => {
     ? loadMeetupEvents({ fetchCalendar: () => fetchCalendar(group), snapshot, warn: console.warn })
     : Promise.resolve([]);
   return calendar;
+};
+
+/** Un evento de Meetup que no tiene página propia en el sitio. */
+export interface MeetupItem {
+  id: string;
+  title: string;
+  start: Date;
+  end: Date;
+  url: string;
+  place?: string | undefined;
+  registrations?: number | undefined;
+}
+
+const toItem = (event: PastMeetupEvent): MeetupItem => ({
+  ...event,
+  start: new Date(event.start),
+  end: new Date(event.end),
+});
+
+let history: Promise<PastMeetupEvent[]> | undefined;
+
+/** Lo escrito a mano gana; Meetup agrega lo que terminó desde la última vez. */
+const meetupHistory = () => {
+  history ??= (async () => {
+    const saved = parseHistory(savedHistory);
+    const group = site.links.meetup;
+    if (!group) return saved;
+    try {
+      return mergeHistory(saved, parsePastPage(await fetchPastPage(group)));
+    } catch (error) {
+      console.warn(`Meetup history unavailable, using eventos-pasados.json. ${error}`);
+      return saved;
+    }
+  })();
+  return history;
 };
 
 export async function getSiteEvents(): Promise<SiteEvent[]> {
@@ -54,10 +91,15 @@ export async function getSiteEvents(): Promise<SiteEvent[]> {
 export async function getAgenda(now = new Date()) {
   const events = await getSiteEvents();
   const known = new Set(events.map(({ data }) => data.meetupId));
+  const own = splitByDate(events, now);
+  const all = mergeHistory(await meetupHistory(), await meetupEvents());
+  const others = splitByDate(all.filter(({ id }) => !known.has(id)).map(toItem), now);
   return {
-    ...splitByDate(events, now),
-    /** Published on Meetup but without a page on this site yet. */
-    onlyOnMeetup: (await meetupEvents()).filter((event) => !known.has(event.id)),
+    upcoming: own.upcoming,
+    /** Publicados en Meetup, todavía sin página en este sitio. */
+    onlyOnMeetup: others.upcoming,
+    /** Todo lo que ya pasó, con o sin página, del más reciente al más antiguo. */
+    past: [...own.past, ...others.past].sort((a, b) => b.start.getTime() - a.start.getTime()),
   };
 }
 

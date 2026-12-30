@@ -29,7 +29,7 @@ const { type, venue, online } = event.data;
     />
   </div>
   <p class:list={['flex items-center gap-2 px-5 py-2 font-mono font-bold', vividClass(type)]}>
-    <Glyph shape={EVENT_SHAPES[type]} class="size-6" />
+    <span class="size-6 bg-night text-cream"><Glyph shape={EVENT_SHAPES[type]} /></span>
     {t.types[type].tag}
   </p>
   <div class="px-5 pt-5 pb-7">

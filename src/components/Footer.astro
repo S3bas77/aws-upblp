@@ -19,6 +19,7 @@ const hasTeam = (await getCollection('team')).length > 0;
 const pages: RouteKey[] = [
   'about',
   'events',
+  'certification',
   ...(hasTeam ? (['team'] as const) : []),
   'builderCenter',
   'startGroup',

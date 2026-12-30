@@ -4,6 +4,7 @@
 |---|---|
 | [Make it yours](make-it-yours.md) | Use this project for another group |
 | [Content rules](content-rules.md) | Know who the site is for and how to write for it |
+| [Guía rápida (español)](guia-rapida.md) | Agregar eventos, fotos, enlaces y números |
 | [Add an event](add-event.md) | Create the page of an event or add its photos |
 | [Update the team](update-team.md) | Add or remove people and certifications |
 | [Edit texts, numbers and links](edit-texts.md) | Change questions, highlights, projects, deadlines or contacts |

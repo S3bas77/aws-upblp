@@ -36,6 +36,15 @@ const siteSchema = z.strictObject({
     eventSurvey: z.url().optional(),
     satisfactionSurvey: z.url().optional(),
   }),
+  popup: z
+    .strictObject({
+      id: z.string(),
+      until: z.coerce.date(),
+      url: z.url(),
+      infoUrl: z.url(),
+    })
+    .optional(),
+  certification: z.strictObject({ examUrl: z.url(), skillBuilderUrl: z.url() }),
   startGroup: z.strictObject({
     deadline: z.coerce.date(),
     applicationUrl: z.url(),

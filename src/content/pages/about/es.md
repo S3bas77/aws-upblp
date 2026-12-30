@@ -1,10 +1,12 @@
 ---
-title: El primer SBG de Bolivia
+title: El primer SBG de la UPB La Paz
 description: Quiénes somos en el AWS Student Builder Group UPB La Paz, qué hacemos y cómo nos relacionamos con AWS y la Universidad Privada Boliviana.
 updated: 2026-12-29
 ---
 
-Somos el AWS Student Builder Group de la Universidad Privada Boliviana en La Paz: una comunidad de estudiantes que aprende, enseña y construye en la nube con AWS. Y somos el primer SBG de Bolivia.
+Somos el AWS Student Builder Group de la Universidad Privada Boliviana en La Paz: una comunidad de estudiantes que aprende, enseña y construye en la nube con AWS. Empezamos el 27 de mayo de 2026 y somos el primer SBG de la Universidad Privada Boliviana La Paz.
+
+Hoy nos siguen más de 400 personas en Meetup, más de 300 en Instagram y más de 50 en LinkedIn. Llevamos más de 12 eventos registrados, con más de 30 asistentes en promedio. Puedes verlos todos en [Eventos](/eventos).
 
 ## Por qué existimos
 

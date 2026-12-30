@@ -1,0 +1,184 @@
+---
+import FactTiles from '../components/FactTiles.astro';
+import MeetupCard from '../components/MeetupCard.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Steps from '../components/Steps.astro';
+import Weeks from '../components/Weeks.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { getAgenda } from '../lib/events.ts';
+import { photosOf } from '../lib/photos.ts';
+import { joinUrl, site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const texts = useTexts(locale);
+const t = texts.certification;
+const { examUrl, skillBuilderUrl } = site.certification;
+const [photo] = photosOf('road-to-certification');
+const join = joinUrl(ROUTES.home[locale]);
+const sessions = (await getAgenda()).onlyOnMeetup.filter(({ title }) =>
+  /road to certification/i.test(title),
+);
+const resources = [
+  { name: 'AWS Certified AI Practitioner', url: examUrl },
+  { name: t.skillBuilder, url: skillBuilderUrl },
+  { name: t.studentRewards, url: site.studentRewards.officialUrl },
+  { name: t.builderCenter, url: site.links.builderCenter },
+];
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.certification}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: texts.nav.certification, path: ROUTES.certification[locale] }]}
+  type="article"
+>
+  <PageHeader
+    title={t.title}
+    intro={t.lede}
+    seed="certification"
+    color="green"
+    photo={photo && { src: photo, alt: t.photoAlt }}
+  >
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={join} class="button button-solid">{t.register}</a>
+      <a href={examUrl} class="button button-line">{t.about}</a>
+      <a href="#voucher" class="button button-line">{t.voucherLink}</a>
+    </div>
+  </PageHeader>
+
+  <section class="frame" aria-label={t.detailsTitle}><FactTiles facts={t.facts} /></section>
+
+  {
+    sessions.length > 0 && (
+      <section class="frame pad pt-16">
+        <h2 class="text-title mb-8">{t.introTitle}</h2>
+        <ul class="grid gap-6 md:grid-cols-2">
+          {sessions.map((event, index) => <MeetupCard event={event} locale={locale} index={index} />)}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="frame pad pad-y">
+    <h2 class="text-title mb-10">{t.scheduleTitle}</h2>
+    <Weeks labels={t.schedule.map((_, index) => fill(texts.home.certWeek, { number: index + 1 }))} />
+    <ol class="mt-10 grid gap-4 lg:grid-cols-5">
+      {
+        t.schedule.map(({ dates, text }) => (
+          <li class="reveal bg-dusk p-5">
+            <p class="font-mono font-bold text-green">{dates}</p>
+            <p class="mt-2 leading-snug">{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <h2 class="text-heading mt-14">{t.detailsTitle}</h2>
+    <dl class="mt-4 grid gap-x-10 sm:grid-cols-2">
+      {
+        t.details.map(({ term, text }) => (
+          <div class="border-t border-line py-4">
+            <dt class="font-mono text-soft">{term}</dt>
+            <dd class="text-lg">{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-4 text-soft">{t.detailsNote}</p>
+  </section>
+
+  <section class="light bg-cream">
+    <div class="frame pad pad-y grid gap-14 lg:grid-cols-2">
+      <div>
+        <h2 class="text-title mb-8">{t.domainsTitle}</h2>
+        <ul class="grid gap-5">
+          {
+            t.domains.map(({ name, weight }) => (
+              <li>
+                <p class="flex justify-between gap-4 font-bold"><span>{name}</span><span class="font-mono">{weight}</span></p>
+                <span class="meter" aria-hidden="true"><span style={`width:${weight}`} /></span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-title mb-8">{t.topicsTitle}</h2>
+        <ul class="flex flex-wrap gap-3">
+          {t.topics.map((topic) => <li class="border-2 border-night px-3 py-1.5 font-mono font-bold">{topic}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="frame pad pad-y grid gap-14 lg:grid-cols-2">
+    <section>
+      <h2 class="text-title">{t.benefitsTitle}</h2>
+      <ul class="mt-6 grid list-[square] gap-2 pl-5 text-soft">{t.benefits.map((item) => <li>{item}</li>)}</ul>
+    </section>
+    <section>
+      <h2 class="text-title">{t.whoTitle}</h2>
+      <p class="mt-6 text-lg text-soft">{t.who}</p>
+    </section>
+  </div>
+
+  <section id="voucher" class="border-t border-line">
+    <div class="frame pad pad-y">
+      <h2 class="text-title">{t.voucherTitle}</h2>
+      <p class="mt-4 mb-8 max-w-[60ch] text-lg text-soft">{t.voucherText}</p>
+      <Steps steps={t.voucherSteps} />
+      <p class="mt-5 text-sm text-soft">{t.voucherNote}</p>
+      <h2 class="text-heading mt-14 mb-4">{t.linksTitle}</h2>
+      <ul class="flex flex-wrap gap-x-8 gap-y-3">
+        {resources.map(({ name, url }) => <li><a href={url} class="link">{name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="light bg-purple">
+    <div class="frame pad pad-y">
+      <h2 class="text-title">{t.endTitle}</h2>
+      <a href={join} class="button button-ink mt-8">{t.join}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .meter {
+    display: block;
+    height: 1.25rem;
+    margin-top: 0.5rem;
+    background: rgb(22 14 48 / 0.12);
+  }
+
+  .meter span {
+    display: block;
+    height: 100%;
+    background: var(--color-purple);
+    transform-origin: left;
+  }
+
+  @keyframes fill-up {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .meter span {
+        animation: fill-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+    }
+  }
+</style>

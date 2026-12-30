@@ -18,7 +18,8 @@ const { type, index, locale } = Astro.props;
 const { tag, title, text } = useTexts(locale).events.types[type];
 const color = EVENT_COLORS[type];
 const shape = EVENT_SHAPES[type];
-const partner = SHAPE_NAMES[(index * 3 + 4) % SHAPE_NAMES.length] ?? 'punto';
+const others = SHAPE_NAMES.filter((name) => name !== shape);
+const partner = others[(index * 4 + 3) % others.length] ?? 'punto';
 const accent = color === 'green' ? 'bg-purple' : 'bg-green';
 ---
 
@@ -64,8 +65,8 @@ const accent = color === 'green' ? 'bg-purple' : 'bg-green';
       box-shadow 220ms;
   }
 
-  .spin {
-    transition: rotate 400ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  .spin :global(svg) {
+    transition: rotate 600ms cubic-bezier(0.3, 1.5, 0.5, 1);
   }
 
   .poster:hover {
@@ -73,7 +74,7 @@ const accent = color === 'green' ? 'bg-purple' : 'bg-green';
     box-shadow: 10px 10px 0 var(--color-line);
   }
 
-  .poster:hover .spin {
-    rotate: 90deg;
+  .poster:hover .spin :global(svg) {
+    rotate: 180deg;
   }
 </style>

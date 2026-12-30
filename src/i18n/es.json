@@ -10,6 +10,7 @@
     "faq": "Preguntas",
     "startGroup": "Crea un SBG",
     "builderCenter": "Beneficios",
+    "certification": "Certificación",
     "links": "Enlaces y QR",
     "conduct": "Código de Conducta",
     "privacy": "Privacidad",
@@ -18,12 +19,38 @@
     "join": "Únete"
   },
   "home": {
+    "certTag": "road to certification 2027",
+    "certTitle": "Cinco semanas para llegar a tu certificación de AWS",
+    "certText": "Un programa gratuito para preparar el examen AWS Certified AI Practitioner, desde los fundamentos y en grupo.",
+    "certDates": "11 de enero al 12 de febrero de 2027",
+    "certLink": "Ver el programa",
+    "certWeek": "semana {number}",
+    "tripsTag": "fuera del campus",
+    "tripsTitle": "Dónde estuvimos",
+    "tripsPhoto": "Foto {number} de {title}",
+    "trips": [
+      {
+        "title": "AWS Community Leadership Summit",
+        "date": "12 y 13 de noviembre de 2026",
+        "place": "Bogotá, Colombia"
+      },
+      {
+        "title": "Student Community Day",
+        "date": "10 de octubre de 2026",
+        "place": "Cochabamba, Bolivia"
+      },
+      {
+        "title": "Community Day Bolivia",
+        "date": "29 de agosto de 2026",
+        "place": "Santa Cruz, Bolivia"
+      }
+    ],
     "pause": "Pausar el movimiento",
     "resume": "Reanudar el movimiento",
-    "metaTitle": "AWS Student Builder Group UPB La Paz, el primer SBG de Bolivia",
-    "metaDescription": "El primer AWS Student Builder Group de Bolivia. Estudiantes de la UPB en La Paz que aprenden, enseñan y construyen en la nube con AWS.",
-    "definition": "AWS Student Builder Group UPB La Paz es la comunidad de estudiantes de la Universidad Privada Boliviana que aprende y enseña computación en la nube con AWS. Es el primer AWS Student Builder Group de Bolivia.",
-    "tag": "primer sbg de bolivia",
+    "metaTitle": "AWS Student Builder Group UPB La Paz: aprende y construye en la nube",
+    "metaDescription": "El primer AWS Student Builder Group de la Universidad Privada Boliviana La Paz. Estudiantes de la UPB en La Paz que aprenden, enseñan y construyen en la nube con AWS.",
+    "definition": "AWS Student Builder Group UPB La Paz es la comunidad de estudiantes de la Universidad Privada Boliviana que aprende y enseña computación en la nube con AWS. Es el primer AWS Student Builder Group de la UPB La Paz y empezó el 27 de mayo de 2026.",
+    "tag": "primer sbg de la upb la paz",
     "titleStart": "Construimos",
     "titleAccent": "la nube",
     "titleEnd": "desde La Paz",
@@ -32,13 +59,33 @@
     "seeFormats": "Mira lo que hacemos",
     "tickerLabel": "Formatos del grupo",
     "claimTag": "quiénes somos",
-    "claim": "A 3.600 metros, la nube nos queda más cerca. Por eso abrimos en la UPB el *primer AWS Student Builder Group de Bolivia*: un lugar para romper cosas, volver a armarlas y *construir en comunidad*.",
+    "claim": "A 3.600 metros, la nube nos queda más cerca. Por eso el 27 de mayo de 2026 abrimos el *primer AWS Student Builder Group de la Universidad Privada Boliviana La Paz*: un lugar para romper cosas, volver a armarlas y *construir en comunidad*.",
     "factsTitle": "El grupo en datos",
     "facts": [
-      { "value": "1.º", "label": "AWS Student Builder Group de Bolivia" },
-      { "value": "3.600 m", "label": "sobre el nivel del mar, más cerca de la nube" },
-      { "value": "8", "label": "formatos para aprender y enseñar" },
-      { "value": "0", "label": "experiencia necesaria para empezar" }
+      {
+        "value": "400+",
+        "label": "miembros en Meetup"
+      },
+      {
+        "value": "300+",
+        "label": "seguidores en Instagram"
+      },
+      {
+        "value": "50+",
+        "label": "contactos en LinkedIn"
+      },
+      {
+        "value": "12+",
+        "label": "eventos registrados en Meetup"
+      },
+      {
+        "value": "30+",
+        "label": "asistentes en promedio por evento"
+      },
+      {
+        "value": "1.º",
+        "label": "AWS SBG de la UPB La Paz, desde el 27 de mayo de 2026"
+      }
     ],
     "formatsTag": "qué hacemos",
     "formatsTitle": "Ocho formas de subir a la nube",
@@ -105,11 +152,11 @@
     "galleryTitle": "La comunidad en fotos",
     "photoSlot": "[FOTO]",
     "photoSlotHint": "Agrega una en src/content/gallery",
-    "rewardsTag": "road to certification",
+    "rewardsTag": "beneficios",
     "rewardsTitle": "12 meses de Skill Builder premium, gratis",
     "rewardsText": "Para estudiantes con matrícula verificada en AWS Builder Center.",
     "rewardsLink": "Ver los beneficios",
-    "startTag": "que no seamos los únicos",
+    "startTag": "para otras universidades",
     "startTitle": "Lleva un SBG a tu universidad",
     "startDeadline": "Postulaciones hasta el {date}.",
     "startText": "Te contamos qué pide AWS y cómo postular.",
@@ -132,12 +179,16 @@
     "joinBuilder": "Crear cuenta en Builder Center"
   },
   "events": {
+    "sections": "Secciones de eventos",
+    "seeGroup": "Nuestro grupo en Meetup",
+    "ended": "ya pasó",
+    "open": "inscripciones abiertas",
     "metaTitle": "Eventos de AWS en La Paz, Bolivia",
     "metaDescription": "Agenda e historial de charlas, talleres, hackathons y sesiones de certificación del AWS Student Builder Group UPB La Paz.",
     "title": "Eventos",
     "intro": "Charlas, talleres, hackathons y todo lo que se nos ocurra conectar.",
     "upcoming": "Próximos",
-    "past": "Ya pasaron",
+    "past": "Pasados",
     "none": "Todavía no hay eventos publicados. Únete para enterarte del próximo.",
     "online": "En línea",
     "registrations": "{count} inscripciones en Meetup",
@@ -204,9 +255,9 @@
   },
   "team": {
     "metaTitle": "El equipo del AWS Student Builder Group UPB La Paz",
-    "metaDescription": "Conoce a los estudiantes que organizan el AWS Student Builder Group UPB La Paz, el primer SBG de Bolivia, y qué hace cada uno.",
+    "metaDescription": "Conoce a los estudiantes que organizan el AWS Student Builder Group UPB La Paz, y qué hace cada uno.",
     "title": "Quiénes lo hacen posible",
-    "intro": "Estudiantes de la UPB que organizan el primer SBG de Bolivia.",
+    "intro": "Estudiantes de la UPB que organizan el primer SBG de la universidad en La Paz.",
     "soon": "Muy pronto te presentamos a todo el equipo.",
     "certifications": "Certificaciones",
     "profileOn": "{name} en {network}"
@@ -231,6 +282,7 @@
       "meetup": { "name": "Meetup", "text": "Agenda e inscripción a los eventos." },
       "whatsapp": { "name": "WhatsApp", "text": "Avisos, dudas y conversación del día a día." },
       "instagram": { "name": "Instagram", "text": "Fotos, anuncios y noticias." },
+      "linkedin": { "name": "LinkedIn", "text": "Logros del grupo y contactos profesionales." },
       "eventSurvey": {
         "name": "Encuesta de AWS",
         "text": "Encuesta oficial del evento. En el nombre del grupo escribe: {officialName}."
@@ -241,11 +293,196 @@
       }
     }
   },
+  "popup": {
+    "close": "Cerrar",
+    "tag": "hackathon de aws",
+    "title": "Amplify Your Ideas",
+    "lead": "Esa idea de app que te da vueltas puede ganar hasta US$ 15.000. Constrúyela con el nuevo AWS Amplify y publícala.",
+    "facts": [
+      {
+        "value": "US$ 100.000",
+        "label": "en premios en efectivo"
+      },
+      {
+        "value": "10",
+        "label": "proyectos ganadores en 5 categorías"
+      },
+      {
+        "value": "15 ene",
+        "label": "cierre, 23:59 hora del Pacífico (3:59 del 16 en Bolivia)"
+      }
+    ],
+    "rules": "Desde los 18 años y con perfil en AWS Builder Center. Algunos países no pueden participar: revisa las reglas antes de empezar.",
+    "join": "Participar",
+    "info": "Leer el anuncio",
+    "later": "Ahora no"
+  },
+  "certification": {
+    "metaTitle": "Road to Certification 2027: AWS Certified AI Practitioner",
+    "metaDescription": "Programa gratuito de cinco semanas en la UPB La Paz para preparar el examen AWS Certified AI Practitioner (AIF-C01), del 11 de enero al 12 de febrero de 2027.",
+    "title": "Road to Certification 2027",
+    "lede": "AWS Certified AI Practitioner Edition. Cinco semanas para aprender, construir y prepararte para una certificación internacional de Amazon Web Services.",
+    "register": "Inscríbete al programa",
+    "about": "Conoce la certificación",
+    "photoAlt": "Road to Certification 2027 en la UPB La Paz",
+    "facts": [
+      {
+        "value": "5 semanas",
+        "label": "del 11 de enero al 12 de febrero de 2027"
+      },
+      {
+        "value": "0 Bs",
+        "label": "participar es gratuito"
+      },
+      {
+        "value": "0",
+        "label": "experiencia previa necesaria"
+      },
+      {
+        "value": "Hasta 25",
+        "label": "vouchers para estudiantes elegibles"
+      }
+    ],
+    "introTitle": "Empieza por aquí",
+    "detailsTitle": "El programa en detalle",
+    "details": [
+      {
+        "term": "Certificación",
+        "text": "AWS Certified AI Practitioner (AIF-C01), nivel Foundational"
+      },
+      {
+        "term": "Lugar",
+        "text": "Universidad Privada Boliviana, La Paz"
+      },
+      {
+        "term": "Modalidad prevista",
+        "text": "Presencial, con apoyo virtual y grabaciones"
+      },
+      {
+        "term": "Frecuencia propuesta",
+        "text": "3 a 4 sesiones por semana, de 90 minutos"
+      }
+    ],
+    "detailsNote": "Los horarios, los ambientes y la modalidad definitiva se comunicarán antes del inicio.",
+    "scheduleTitle": "Cronograma propuesto",
+    "schedule": [
+      {
+        "dates": "11–15 de enero",
+        "text": "Fundamentos de AWS, inteligencia artificial y machine learning"
+      },
+      {
+        "dates": "18–22 de enero",
+        "text": "IA generativa y modelos fundacionales"
+      },
+      {
+        "dates": "25–29 de enero",
+        "text": "Aplicaciones de modelos fundacionales, Amazon Bedrock, RAG y prompt engineering"
+      },
+      {
+        "dates": "1–5 de febrero",
+        "text": "IA responsable, seguridad, cumplimiento y gobernanza"
+      },
+      {
+        "dates": "8–12 de febrero",
+        "text": "Repaso integral, simulacros y preparación para el examen"
+      }
+    ],
+    "domainsTitle": "Qué evalúa el examen",
+    "domains": [
+      {
+        "name": "Fundamentos de IA y machine learning",
+        "weight": "20%"
+      },
+      {
+        "name": "Fundamentos de IA generativa",
+        "weight": "24%"
+      },
+      {
+        "name": "Aplicaciones de modelos fundacionales",
+        "weight": "28%"
+      },
+      {
+        "name": "Directrices de IA responsable",
+        "weight": "14%"
+      },
+      {
+        "name": "Seguridad, cumplimiento y gobernanza",
+        "weight": "14%"
+      }
+    ],
+    "topicsTitle": "Qué aprenderás",
+    "topics": [
+      "IA, machine learning y deep learning",
+      "IA generativa y modelos de lenguaje (LLM)",
+      "Amazon Bedrock y Amazon SageMaker AI",
+      "Prompt engineering",
+      "Retrieval-Augmented Generation (RAG)",
+      "Modelos fundacionales y fine-tuning",
+      "Agentes de IA",
+      "Evaluación y selección de modelos",
+      "IA responsable y ética",
+      "Seguridad, privacidad y gobernanza en AWS",
+      "Estrategias para el examen"
+    ],
+    "benefitsTitle": "Qué te llevas",
+    "benefits": [
+      "Formación gratuita orientada a una certificación internacional",
+      "Recursos oficiales de aprendizaje de AWS",
+      "Sesiones teóricas y demostraciones prácticas",
+      "Acompañamiento y grupos de estudio",
+      "Evaluaciones y preguntas de práctica",
+      "Contacto con estudiantes y profesionales",
+      "Orientación sobre los beneficios de AWS para estudiantes",
+      "La oportunidad de solicitar un voucher para el examen"
+    ],
+    "whoTitle": "Para quién es",
+    "who": "Para estudiantes universitarios con interés en la inteligencia artificial, la nube, los datos, el desarrollo de software o la innovación. No necesitas conocer AWS ni tener experiencia en IA: empezamos desde los fundamentos.",
+    "voucherTitle": "Cómo obtener un voucher",
+    "voucherText": "El grupo dispone inicialmente de hasta 25 vouchers. Cada uno puede cubrir el costo del examen, con un valor de referencia de US$ 100.",
+    "voucherSteps": [
+      {
+        "title": "Estudia en la UPB",
+        "text": "Debes tener matrícula vigente en la Universidad Privada Boliviana."
+      },
+      {
+        "title": "Participa en el grupo",
+        "text": "Sé miembro activo de nuestro AWS Student Builder Group."
+      },
+      {
+        "title": "Crea tu cuenta en AWS Builder Center",
+        "text": "Regístrate y completa tu verificación estudiantil."
+      },
+      {
+        "title": "Completa el Road to Certification",
+        "text": "Participa en las sesiones del programa."
+      },
+      {
+        "title": "Aprueba el examen de práctica",
+        "text": "Obtén al menos 70% en el examen oficial de práctica de AWS Skill Builder."
+      },
+      {
+        "title": "Solicita tu voucher",
+        "text": "Llena el formulario individual de solicitud."
+      },
+      {
+        "title": "Agenda tu examen",
+        "text": "Hazlo dentro de los plazos que establece AWS."
+      }
+    ],
+    "voucherNote": "Los vouchers están sujetos a disponibilidad, al cumplimiento de los requisitos y a la aprobación de AWS.",
+    "voucherLink": "Consulta los requisitos del voucher",
+    "linksTitle": "Recursos oficiales",
+    "skillBuilder": "AWS Skill Builder",
+    "studentRewards": "AWS Student Rewards",
+    "builderCenter": "Explora AWS Builder Center",
+    "endTitle": "Aprende. Construye. Certifícate.",
+    "join": "Únete a nuestra comunidad"
+  },
   "startGroup": {
     "metaTitle": "Cómo crear un AWS Student Builder Group en tu universidad",
-    "metaDescription": "Requisitos, plazo, beneficios y pasos para liderar un AWS Student Builder Group en Bolivia, explicados por el primer SBG del país.",
+    "metaDescription": "Requisitos, plazo, beneficios y pasos para liderar un AWS Student Builder Group en Bolivia, explicados por el SBG de la UPB La Paz.",
     "title": "Lleva un SBG a tu universidad",
-    "lede": "Fuimos los primeros en Bolivia y no queremos ser los únicos. Cualquier estudiante de educación superior puede postular, sin experiencia previa en AWS.",
+    "lede": "Empezamos el nuestro el 27 de mayo de 2026 y nos encantaría que haya más. Cualquier estudiante de educación superior puede postular, sin experiencia previa en AWS.",
     "deadlineTitle": "Postulaciones abiertas",
     "deadlineText": "Para crear un grupo nuevo, envía tu postulación hasta el {date}, 23:59 hora del Pacífico. En Bolivia, eso es a las {time} del día siguiente.",
     "closedText": "Las postulaciones de la última convocatoria cerraron el {date}. Revisa la página oficial para la siguiente.",

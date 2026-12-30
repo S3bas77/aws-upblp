@@ -7,6 +7,8 @@ export interface Tile {
   fill: string;
   ink: string;
   shape: Shape;
+  /** El ícono por el que se cambia al animarse. */
+  next: Shape;
 }
 
 interface MosaicOptions {
@@ -23,17 +25,25 @@ interface MosaicOptions {
 export function mosaic({ seed, columns, rows, density, color }: MosaicOptions): Tile[] {
   const random = seededRandom(seed);
   const colors: string[] = color
-    ? [BRAND[color], BRAND[color], BRAND.lilac]
-    : [BRAND.purple, BRAND.lilac, BRAND.purple, BRAND.green];
+    ? [...new Set([BRAND[color], BRAND.lilac, BRAND.purple, BRAND.cream])]
+    : [BRAND.purple, BRAND.lilac, BRAND.green, BRAND.cream];
   const tiles: Tile[] = [];
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < columns; x++) {
       const isFilled = random() < density;
-      const vivid = colors[Math.floor(random() * colors.length)];
-      const shape = SHAPE_NAMES[Math.floor(random() * SHAPE_NAMES.length)];
-      const isSolid = random() < 0.65;
-      if (!isFilled || !vivid || !shape) continue;
-      tiles.push({ x, y, shape, fill: isSolid ? vivid : NIGHT, ink: isSolid ? NIGHT : vivid });
+      // Ningún ícono, antes o después de cambiar, repite los de sus vecinos.
+      const near = tiles.filter((tile) => Math.abs(tile.x - x) + Math.abs(tile.y - y) === 1);
+      const beyond = tiles.find((tile) => tile.y === y && tile.x === x - 2);
+      const used = new Set(near.flatMap((tile) => [tile.shape, tile.next]));
+      if (beyond) used.add(beyond.shape);
+      const free = SHAPE_NAMES.filter((name) => !used.has(name));
+      const [shape] = free.splice(Math.floor(random() * free.length), 1);
+      const next = free[Math.floor(random() * free.length)];
+      // Todo ícono va en un cuadro de color, distinto al de sus vecinos.
+      const fills = colors.filter((name) => !near.some((tile) => tile.fill === name));
+      const fill = fills[Math.floor(random() * fills.length)];
+      if (!isFilled || !fill || !shape || !next) continue;
+      tiles.push({ x, y, shape, next, fill, ink: NIGHT });
     }
   }
   return tiles;

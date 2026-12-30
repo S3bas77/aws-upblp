@@ -70,8 +70,13 @@ function offsetAt(timestamp: number, timeZone: string): number {
   return (sign === '-' ? -1 : 1) * (Number(hours) * 60 + Number(minutes)) * 60_000;
 }
 
-export async function fetchCalendar(groupUrl: string): Promise<string> {
-  const response = await fetch(new URL('events/ical/', groupUrl), {
+export const fetchCalendar = (groupUrl: string) => fetchText(new URL('events/ical/', groupUrl));
+
+export const fetchPastPage = (groupUrl: string) =>
+  fetchText(new URL('events/?type=past', groupUrl));
+
+async function fetchText(url: URL): Promise<string> {
+  const response = await fetch(url, {
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error(`Meetup answered ${response.status}`);

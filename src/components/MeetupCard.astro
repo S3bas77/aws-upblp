@@ -1,0 +1,147 @@
+---
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import type { MeetupItem } from '../lib/events.ts';
+import { formatDate, formatTime, formatWeekday } from '../lib/format.ts';
+import { SHAPE_NAMES } from '../lib/shapes.ts';
+import Glyph from './Glyph.astro';
+
+/** Un evento de Meetup. Los próximos van en verde; los pasados, en tonos apagados. */
+interface Props {
+  event: MeetupItem;
+  locale: Locale;
+  index?: number;
+}
+
+const { event, locale, index = 0 } = Astro.props;
+const t = useTexts(locale).events;
+const { title, start, end, url, place, registrations } = event;
+const isPast = end <= new Date();
+const shape = SHAPE_NAMES[index % SHAPE_NAMES.length] ?? 'punto';
+const sameDay = formatDate(start, locale) === formatDate(end, locale);
+---
+
+<li class:list={['card', isPast ? 'past reveal' : 'next']}>
+  <p class="flex items-center justify-between gap-3 font-mono font-bold">
+    <span>&gt; {isPast ? t.ended : t.open}<span class="cursor" aria-hidden="true">_</span></span>
+    <span class="icon"><Glyph shape={shape} /></span>
+  </p>
+  <h3 class="text-heading mt-5" lang="es">{title}</h3>
+  <p class="when">
+    <time datetime={start.toISOString()}>{formatDate(start, locale)}</time>
+    {!sameDay && <> – <time datetime={end.toISOString()}>{formatDate(end, locale)}</time></>}
+  </p>
+  <p class="detail">
+    <span class="inline-block first-letter:uppercase">{formatWeekday(start, locale)}</span>{', '}{fill(t.timeRange, { start: formatTime(start, locale), end: formatTime(end, locale) })}
+    {isPast && <><br />{place ?? t.online}</>}
+    {isPast && registrations !== undefined && registrations > 0 && <><br />{fill(t.registrations, { count: registrations })}</>}
+  </p>
+  <a href={url} class="go">
+    {isPast ? t.seeOnMeetup : t.register}<span class="sr-only">: <span lang="es">{title}</span></span>{' '}<span aria-hidden="true">→</span>
+  </a>
+</li>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 2px solid var(--edge);
+    transition:
+      translate 220ms,
+      box-shadow 220ms,
+      border-color 220ms;
+  }
+
+  .card:hover {
+    translate: -6px -6px;
+    box-shadow: 8px 8px 0 var(--color-purple);
+  }
+
+  .next {
+    --edge: var(--color-green);
+    --focus: var(--color-night);
+    background: var(--color-green);
+    color: var(--color-night);
+  }
+
+  .past {
+    --edge: #45366f;
+    background: var(--color-dusk);
+    color: var(--color-cream);
+  }
+
+  .past:hover {
+    border-color: var(--color-purple);
+  }
+
+  .past > p:first-child {
+    color: var(--color-lilac);
+  }
+
+  .icon {
+    flex: none;
+    width: 2.75rem;
+    background: var(--color-night);
+    color: var(--color-green);
+  }
+
+  .past .icon {
+    background: var(--color-purple);
+    color: var(--color-night);
+  }
+
+  .icon :global(svg) {
+    transition: rotate 500ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .card:hover .icon :global(svg) {
+    rotate: 180deg;
+  }
+
+  .when {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .past .when {
+    color: var(--color-purple);
+  }
+
+  .detail {
+    margin-bottom: 1.5rem;
+  }
+
+  .past .detail {
+    color: #d6c5e6;
+  }
+
+  .go {
+    width: fit-content;
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .go::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .next .go {
+    padding: 0.75rem 1.25rem;
+    background: var(--color-night);
+    color: var(--color-cream);
+    text-decoration: none;
+  }
+
+  .cursor {
+    animation: blink 1.1s steps(1) infinite;
+  }
+</style>

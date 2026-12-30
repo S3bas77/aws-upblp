@@ -1,0 +1,120 @@
+---
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { site } from '../lib/site.ts';
+import Mosaic from './Mosaic.astro';
+
+/** Ventana emergente de la portada. Vuelve a salir tres días después de cerrarla. */
+interface Props {
+  locale: Locale;
+}
+
+const t = useTexts(Astro.props.locale).popup;
+const { popup } = site;
+---
+
+{
+  popup && popup.until > new Date() && (
+    <dialog
+      class="popup"
+      aria-labelledby="popup-title"
+      data-popup={popup.id}
+      data-until={popup.until.toISOString()}
+    >
+      <Mosaic seed="popup-amplify" columns={10} rows={1} density={1} class="block w-full" />
+      <button type="button" class="close" data-close aria-label={t.close}><span aria-hidden="true">×</span></button>
+      <div class="p-6 sm:p-9">
+        <p class="font-mono font-bold text-green">&gt; {t.tag}_</p>
+        <h2 id="popup-title" class="text-title mt-3">{t.title}</h2>
+        <p class="mt-4 text-lg leading-snug">{t.lead}</p>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-3">
+          {t.facts.map(({ value, label }, index) => (
+            <li class:list={['p-4 text-night', ['bg-green', 'bg-purple', 'bg-lilac'][index]]}>
+              <b class="block font-mono text-xl leading-tight">{value}</b>
+              <span class="mt-1 block text-sm leading-snug">{label}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 text-sm text-soft">{t.rules}</p>
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a href={popup.url} class="button button-solid">{t.join}</a>
+          <a href={popup.infoUrl} class="link">{t.info}</a>
+          <button type="button" class="link" data-close>{t.later}</button>
+        </div>
+      </div>
+    </dialog>
+  )
+}
+
+<script>
+  const REST_MS = 3 * 24 * 60 * 60 * 1000;
+  const DELAY_MS = 1800;
+  const dialog = document.querySelector<HTMLDialogElement>('[data-popup]');
+
+  if (dialog) {
+    const key = `popup:${dialog.dataset.popup}`;
+    const read = () => {
+      try {
+        return Number(localStorage.getItem(key));
+      } catch {
+        return 0;
+      }
+    };
+    const isOpen = new Date(dialog.dataset.until ?? 0) > new Date();
+    if (isOpen && Date.now() - read() > REST_MS) setTimeout(() => dialog.showModal(), DELAY_MS);
+
+    dialog.addEventListener('close', () => {
+      try {
+        localStorage.setItem(key, String(Date.now()));
+      } catch {
+        // Sin almacenamiento, la ventana vuelve a salir en la próxima visita.
+      }
+    });
+    dialog.addEventListener('click', ({ target }) => {
+      const isBackdrop = target === dialog;
+      if (isBackdrop || (target instanceof Element && target.closest('[data-close]'))) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .popup {
+    width: min(44rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    background: var(--color-night);
+    border: 3px solid var(--color-green);
+    box-shadow: 12px 12px 0 var(--color-purple);
+    color: var(--color-cream);
+  }
+
+  .popup[open] {
+    animation: open 520ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .popup::backdrop {
+    background: rgb(22 14 48 / 0.8);
+  }
+
+  .close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--color-night);
+    border: 2px solid var(--color-cream);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  @keyframes open {
+    from {
+      opacity: 0;
+      scale: 0.7;
+      rotate: -3deg;
+    }
+  }
+</style>

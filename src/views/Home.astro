@@ -6,8 +6,10 @@ import Board from '../components/Board.astro';
 import EventCard from '../components/EventCard.astro';
 import Faq from '../components/Faq.astro';
 import Glyph from '../components/Glyph.astro';
+import MeetupCard from '../components/MeetupCard.astro';
 import NextEvent from '../components/NextEvent.astro';
 import Pins from '../components/Pins.astro';
+import Popup from '../components/Popup.astro';
 import Poster from '../components/Poster.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import RoutePicker from '../components/RoutePicker.astro';
@@ -16,13 +18,15 @@ import SocialIcon from '../components/SocialIcon.astro';
 import Tag from '../components/Tag.astro';
 import Ticker from '../components/Ticker.astro';
 import Traces from '../components/Traces.astro';
+import Trips from '../components/Trips.astro';
+import Weeks from '../components/Weeks.astro';
 import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { ROUTES } from '../i18n/routes.ts';
 import Base from '../layouts/Base.astro';
 import { EVENT_TYPES } from '../lib/catalog.ts';
 import { getAgenda } from '../lib/events.ts';
-import { formatDeadline } from '../lib/format.ts';
+import { formatDate, formatDeadline, formatTime } from '../lib/format.ts';
 import { COMMUNITY_LINKS, joinUrl, site } from '../lib/site.ts';
 
 interface Props {
@@ -34,9 +38,12 @@ const PHOTO_SLOTS = 5;
 
 const { locale } = Astro.props;
 const t = useTexts(locale).home;
-const { upcoming, past } = await getAgenda();
+const { upcoming, onlyOnMeetup, past } = await getAgenda();
 const next = upcoming[0];
-const held = past.filter(({ data }) => data.role !== 'supporter').slice(0, PAST_EVENTS);
+const nextOnMeetup = onlyOnMeetup[0];
+const held = past
+  .filter((event) => !('slug' in event) || event.data.role !== 'supporter')
+  .slice(0, PAST_EVENTS);
 const highlights = (await getCollection('highlights')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
@@ -56,8 +63,36 @@ const claim = t.claim.split('*').flatMap((part, index) =>
     .filter(Boolean)
     .map((word) => ({ word, strong: index % 2 === 1 })),
 );
-const FACT_STYLES = ['bg-night text-green', 'bg-purple', 'bg-lilac', 'bg-green'];
-const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
+// Con un evento confirmado, la terminal muestra sus datos en lugar de los preparativos.
+const events = useTexts(locale).events;
+const agendaLines = nextOnMeetup
+  ? [
+      formatDate(nextOnMeetup.start, locale),
+      fill(events.timeRange, {
+        start: formatTime(nextOnMeetup.start, locale),
+        end: formatTime(nextOnMeetup.end, locale),
+      }),
+      events.open,
+      ...t.agendaLines.slice(-1),
+    ]
+  : t.agendaLines;
+const FACT_STYLES = [
+  'bg-night text-green',
+  'bg-purple',
+  'bg-lilac',
+  'bg-green',
+  'bg-night text-lilac',
+  'bg-purple',
+];
+const FACT_TILES = [
+  'bg-green text-night',
+  'bg-night text-purple',
+  'bg-night text-lilac',
+  'bg-night text-green',
+  'bg-lilac text-night',
+  'bg-night text-purple',
+];
+const FACT_SHAPES = ['cinco', 'mitades', 'nodo', 'estrella', 'tres', 'arco'] as const;
 ---
 
 <Base locale={locale} paths={ROUTES.home} title={t.metaTitle} description={t.metaDescription}>
@@ -90,17 +125,17 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
       <h2 class="contents"><Tag>{t.claimTag}</Tag></h2>
       <p class="claim">
         {claim.map(({ word, strong }, index) => (
-          <><span class:list={['word', strong && 'strong']} style={`--i:${index}`}>{word}</span>{' '}</>
+          <><span class:list={['word', strong && 'strong']} style={`--i:${index}`}>{word}</span>{/^[.,:;]/.test(claim[index + 1]?.word ?? '') ? '' : ' '}</>
         ))}
       </p>
       <h2 class="sr-only">{t.factsTitle}</h2>
-      <ul class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {
           t.facts.map(({ value, label }, index) => (
             <li class:list={['fact reveal', FACT_STYLES[index]]}>
-              <Glyph shape={FACT_SHAPES[index] ?? 'punto'} class="glyph size-16" />
+              <span class:list={['size-16', FACT_TILES[index]]}><Glyph shape={FACT_SHAPES[index] ?? 'punto'} class="glyph" /></span>
               <p class="mt-auto">
-                <span class="block font-mono text-5xl font-bold tracking-tighter">{value}</span>{' '}
+                <span class="block font-mono text-4xl font-bold tracking-tighter sm:text-5xl" data-count>{value}</span>{' '}
                 <span class="mt-2 block leading-snug">{label}</span>
               </p>
             </li>
@@ -141,21 +176,35 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
         <div class="frame pad pad-y grid items-center gap-12 lg:grid-cols-2">
           <div>
             <Tag class="bg-green">{t.agendaTag}</Tag>
-            <h2 class="text-title mt-5 max-w-[16ch]">{t.agendaTitle}</h2>
+            <h2 class="text-title mt-5 max-w-[20ch]">{nextOnMeetup ? t.next : t.agendaTitle}</h2>
+            {nextOnMeetup && <p class="text-heading mt-5 font-mono font-bold" lang="es">{nextOnMeetup.title}</p>}
             <div class="mt-7">
               <Traces shape="medio" line="var(--color-night)" dot="var(--color-cream)" />
             </div>
-            <p class="mt-6 mb-8 max-w-[44ch] text-lg">{t.agendaText}</p>
-            <a href={join} class="button button-ink">{t.join}</a>
+            {nextOnMeetup ? (
+              <>
+                <p class="mt-6 mb-8 font-mono text-xl font-bold">
+                  <time datetime={nextOnMeetup.start.toISOString()}>
+                    {formatDate(nextOnMeetup.start, locale)}, {formatTime(nextOnMeetup.start, locale)}
+                  </time>
+                </p>
+                <a href={nextOnMeetup.url} class="button button-ink">{events.register}</a>
+              </>
+            ) : (
+              <>
+                <p class="mt-6 mb-8 max-w-[44ch] text-lg">{t.agendaText}</p>
+                <a href={join} class="button button-ink">{t.join}</a>
+              </>
+            )}
           </div>
           <div class="terminal">
             <p class="bar"><span class="bg-purple" /><span class="bg-lilac" /><span class="bg-green" />sbg@upb-lapaz</p>
             <p class="px-6 pt-6"><span class="text-green">$</span> sbg deploy agenda</p>
             <ul class="px-6 pt-3 pb-8">
-              {t.agendaLines.map((line, index) => (
+              {agendaLines.map((line, index) => (
                 <li class="log" style={`--i:${index}`}>
-                  <span class={index === t.agendaLines.length - 1 ? 'text-green' : 'text-purple'} aria-hidden="true">
-                    {index === t.agendaLines.length - 1 ? '[ ]' : '[~]'}
+                  <span class={index === agendaLines.length - 1 ? 'text-green' : 'text-purple'} aria-hidden="true">
+                    {index === agendaLines.length - 1 ? '[ ]' : nextOnMeetup ? '[x]' : '[~]'}
                   </span>{' '}
                   {line}
                 </li>
@@ -180,18 +229,41 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
   {
     held.length > 0 && (
       <section>
-        <div class="frame overflow-hidden pb-20">
+        <div class="frame pb-20">
           <div class="pad flex flex-wrap items-end justify-between gap-4 pb-8">
             <h2 class="text-title">{t.eventsTitle}</h2>
             <a href={ROUTES.events[locale]} class="link font-mono">{t.allEvents}</a>
           </div>
-          <ul class="grid sm:grid-cols-2 lg:grid-cols-3">
-            {held.map((event) => <EventCard event={event} locale={locale} />)}
+          <ul class="pad grid gap-5 md:grid-cols-3">
+            {held.map((event, index) => 'slug' in event
+              ? <EventCard event={event} locale={locale} />
+              : <MeetupCard event={event} locale={locale} index={index} />)}
           </ul>
         </div>
       </section>
     )
   }
+
+  <section class="border-t border-line">
+    <div class="frame pad pad-y">
+      <Tag>{t.tripsTag}</Tag>
+      <h2 class="text-title mt-5 mb-10">{t.tripsTitle}</h2>
+      <Trips locale={locale} />
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-dusk">
+    <div class="frame pad pad-y grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <Tag class="bg-green text-night">{t.certTag}</Tag>
+        <h2 class="text-title mt-5">{t.certTitle}</h2>
+        <p class="mt-5 max-w-[48ch] text-lg text-soft">{t.certText}</p>
+        <p class="mt-5 font-mono text-xl font-bold text-green">{t.certDates}</p>
+        <a href={ROUTES.certification[locale]} class="button button-solid mt-8">{t.certLink}</a>
+      </div>
+      <Weeks labels={[1, 2, 3, 4, 5].map((number) => fill(t.certWeek, { number }))} />
+    </div>
+  </section>
 
   {
     photos.length + slots > 0 && (
@@ -273,7 +345,6 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
       <h2 class="text-title max-w-[14ch]">{t.rewardsTitle}</h2>
       <p class="mt-4 max-w-[40ch]">{t.rewardsText}</p>
       <span class="go">{t.rewardsLink} <span aria-hidden="true">→</span></span>
-      <Glyph shape="arco" class="ghost" />
     </a>
     <a href={ROUTES.startGroup[locale]} class="promo bg-green">
       <span class="kicker">&gt; {t.startTag}_</span>
@@ -283,7 +354,6 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
         {isApplicationOpen && fill(t.startDeadline, { date: formatDeadline(deadline, locale) })}
       </p>
       <span class="go">{t.startLink} <span aria-hidden="true">→</span></span>
-      <Glyph shape="tres" class="ghost" />
     </a>
   </section>
 
@@ -345,6 +415,7 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
       <div class="socket" aria-hidden="true"><span set:html={chip} /></div>
     </div>
   </section>
+  <Popup locale={locale} />
 </Base>
 
 <script>
@@ -360,6 +431,28 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
       const still = root.toggleAttribute('data-still');
       button.textContent = still ? (button.dataset.resume ?? '') : pause;
     });
+  }
+
+  // Los números de la comunidad cuentan hasta su valor la primera vez que se ven.
+  const COUNT_MS = 1200;
+  if (!calm.matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        const final = target.textContent ?? '';
+        const goal = Number.parseInt(final, 10);
+        const begin = performance.now();
+        const tick = (now: number) => {
+          const progress = Math.min(Math.max((now - begin) / COUNT_MS, 0), 1);
+          const value = Math.round(goal * (1 - (1 - progress) ** 3));
+          target.textContent = progress < 1 ? final.replace(String(goal), String(value)) : final;
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    });
+    for (const number of document.querySelectorAll('[data-count]')) observer.observe(number);
   }
 
   // La placa se inclina un poco hacia el puntero.
@@ -451,14 +544,17 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
     font-size: 0.875rem;
   }
 
+  :global(html[data-still]) .board > :global(svg) {
+    transition: none;
+  }
+
   @media (min-width: 64rem) {
     .hero-grid {
       grid-template-columns: 1.15fr 1fr;
     }
 
     .board {
-      width: 112%;
-      max-width: 42rem;
+      max-width: 38rem;
     }
   }
 
@@ -481,8 +577,8 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
   .fact {
     display: flex;
     flex-direction: column;
-    min-height: 17rem;
-    padding: 1.5rem;
+    min-height: clamp(12rem, 30vw, 17rem);
+    padding: clamp(1rem, 3vw, 1.5rem);
   }
 
   .fact :global(.glyph) {
@@ -490,7 +586,7 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
   }
 
   .fact:hover :global(.glyph) {
-    rotate: 90deg;
+    rotate: 180deg;
   }
 
   .stage {
@@ -615,19 +711,6 @@ const FACT_SHAPES = ['estrella', 'mitades', 'cinco', 'arco'] as const;
 
   .promo > * {
     position: relative;
-  }
-
-  .promo > :global(.ghost) {
-    position: absolute;
-    right: -3rem;
-    bottom: -4rem;
-    width: 22rem;
-    opacity: 0.12;
-    transition: rotate 700ms cubic-bezier(0.3, 1.4, 0.5, 1);
-  }
-
-  .promo:hover > :global(.ghost) {
-    rotate: 90deg;
   }
 
   .kicker {

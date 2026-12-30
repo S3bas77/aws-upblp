@@ -197,6 +197,68 @@
   }
 }
 
+/* Un ícono gira, se encoge y deja su lugar a otro. Los dos vuelven a cero, así que no hay saltos.
+   --swap es la vuelta completa (dos cambios) y --at, el retraso. */
+.swap,
+.swap-next {
+  transform-origin: 50px 50px;
+  animation: swap-out var(--swap, 14s) var(--at, 0s) infinite backwards;
+}
+
+.swap-next {
+  scale: 0;
+  animation-name: swap-in;
+}
+
+@keyframes swap-out {
+  0%,
+  10% {
+    rotate: 0deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+
+  12.5% {
+    rotate: 120deg;
+    scale: 0;
+  }
+
+  12.51%,
+  62.5% {
+    rotate: -120deg;
+    scale: 0;
+    animation-timing-function: cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+
+  68%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes swap-in {
+  0%,
+  12.5% {
+    rotate: -120deg;
+    scale: 0;
+    animation-timing-function: cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+
+  18%,
+  60% {
+    rotate: 0deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+
+  62.5%,
+  100% {
+    rotate: 120deg;
+    scale: 0;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;

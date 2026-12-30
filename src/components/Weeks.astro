@@ -1,0 +1,109 @@
+---
+import type { Shape } from '../lib/shapes.ts';
+import Glyph from './Glyph.astro';
+
+/** Cinco semanas como paradas de una pista: un pulso las recorre y enciende cada una. */
+interface Props {
+  labels: string[];
+}
+
+const SHAPES: Shape[] = ['punto', 'nodo', 'cinco', 'arco', 'estrella'];
+---
+
+<ol class="weeks">
+  {
+    Astro.props.labels.map((label, index) => (
+      <li style={`--i:${index}`}>
+        <span class="stop"><Glyph shape={SHAPES[index % SHAPES.length] ?? 'punto'} /></span>
+        <span class="font-mono text-sm font-bold">{label}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .weeks {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    text-align: center;
+  }
+
+  .weeks::before,
+  .weeks::after {
+    content: "";
+    position: absolute;
+    top: calc(clamp(2.5rem, 9vw, 4.5rem) / 2 - 2px);
+    left: 10%;
+    width: 80%;
+    height: 4px;
+    background: var(--color-purple);
+  }
+
+  .weeks::after {
+    background: var(--color-green);
+    transform-origin: left;
+    animation: charge 10s linear infinite;
+  }
+
+  li {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    line-height: 1.2;
+  }
+
+  .stop {
+    position: relative;
+    z-index: 1;
+    width: clamp(2.5rem, 9vw, 4.5rem);
+    background: var(--color-purple);
+    color: var(--color-night);
+    animation: arrive 10s linear calc(var(--i) * 1.5s) infinite;
+  }
+
+  .stop :global(svg) {
+    display: block;
+  }
+
+  @keyframes charge {
+    0% {
+      transform: scaleX(0);
+    }
+
+    60%,
+    92% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes arrive {
+    0% {
+      scale: 1;
+      background: var(--color-purple);
+    }
+
+    3% {
+      scale: 1.2;
+      background: var(--color-green);
+    }
+
+    7%,
+    30% {
+      scale: 1;
+      background: var(--color-green);
+    }
+
+    36%,
+    100% {
+      scale: 1;
+      background: var(--color-purple);
+    }
+  }
+</style>

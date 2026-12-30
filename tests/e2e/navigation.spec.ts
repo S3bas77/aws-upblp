@@ -1,5 +1,26 @@
 import { expect, test } from '@playwright/test';
 
+const POPUP_KEY = 'popup:amplify-your-ideas';
+
+test.describe('popup', () => {
+  test('given a first visit, when the popup is closed, then it stays closed', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-01-05T12:00:00Z'));
+    await page.goto('/');
+    const popup = page.getByRole('dialog', { name: 'Amplify Your Ideas' });
+    await expect(popup).toBeVisible();
+    await popup.getByRole('button', { name: 'Ahora no' }).click();
+    await expect(popup).toBeHidden();
+    await page.reload();
+    await page.waitForTimeout(2500);
+    await expect(popup).toBeHidden();
+  });
+});
+
+test.beforeEach(async ({ page }, { titlePath }) => {
+  if (titlePath.includes('popup')) return;
+  await page.addInitScript((key) => localStorage.setItem(key, String(Date.now())), POPUP_KEY);
+});
+
 test('given an inner page, when switching language, then stays on the same page', async ({
   page,
   isMobile,

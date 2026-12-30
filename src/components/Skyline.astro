@@ -40,11 +40,13 @@ const RIDE = 44;
   {
     CABINS.map(({ shape, fill }, index) => (
       <g class="cabin" style={`--at:-${(index * RIDE) / CABINS.length}s`}>
+        <g class="sway">
         <path d="M0 0V18" stroke={BRAND.purple} stroke-width="3" />
         <svg x="-22" y="18" width="44" height="44" viewBox="0 0 100 100">
           <path d="M0 0h100v100H0z" fill={fill} />
           <path d={SHAPES[shape]} fill={NIGHT} />
         </svg>
+        </g>
       </g>
     ))
   }
@@ -79,6 +81,20 @@ const RIDE = 44;
   .cabin {
     transform: translate(720px, 204px);
     animation: ride var(--ride) linear var(--at) infinite;
+  }
+
+  .sway {
+    animation: sway 3.4s ease-in-out var(--at) infinite alternate;
+  }
+
+  @keyframes sway {
+    from {
+      transform: rotate(-7deg);
+    }
+
+    to {
+      transform: rotate(7deg);
+    }
   }
 
   @keyframes glint {

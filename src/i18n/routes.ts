@@ -4,6 +4,7 @@ export const ROUTES = {
   home: { es: '/', en: '/en' },
   about: { es: '/nosotros', en: '/en/about' },
   events: { es: '/eventos', en: '/en/events' },
+  certification: { es: '/road-to-certification', en: '/en/road-to-certification' },
   team: { es: '/equipo', en: '/en/team' },
   faq: { es: '/preguntas', en: '/en/faq' },
   startGroup: { es: '/crear-un-sbg', en: '/en/start-a-group' },

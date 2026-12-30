@@ -20,7 +20,7 @@ const { types } = useTexts(Astro.props.locale).events;
           {EVENT_TYPES.map((type) => (
             <span class="flex items-center gap-6 pr-6 font-mono text-xl font-bold whitespace-nowrap sm:text-2xl">
               &gt; {types[type].tag}_
-              <Glyph shape={EVENT_SHAPES[type]} class="size-7" />
+              <span class="size-8 bg-night text-green"><Glyph shape={EVENT_SHAPES[type]} /></span>
             </span>
           ))}
         </div>

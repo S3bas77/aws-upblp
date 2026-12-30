@@ -80,7 +80,7 @@ const title = text.data.title;
     <div class="frame grid lg:grid-cols-[22rem_1fr]">
       <div class="border-line max-lg:border-b lg:border-r">
         <p class:list={['flex items-center gap-3 px-5 py-4 font-mono', vividClass(data.type)]}>
-          <Glyph shape={EVENT_SHAPES[data.type]} class="size-7" />
+          <span class="size-7 bg-night text-cream"><Glyph shape={EVENT_SHAPES[data.type]} /></span>
           {t.types[data.type].tag}
         </p>
         <dl class="facts">

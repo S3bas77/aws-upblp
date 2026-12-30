@@ -3,6 +3,7 @@ import en from '../../src/i18n/en.json';
 import es from '../../src/i18n/es.json';
 import { fill } from '../../src/i18n/index.ts';
 import { ROUTES } from '../../src/i18n/routes.ts';
+import { NIGHT } from '../../src/lib/catalog.ts';
 import { formatDate, formatDeadline } from '../../src/lib/format.ts';
 import { mosaic } from '../../src/lib/mosaic.ts';
 
@@ -49,6 +50,20 @@ describe('mosaic', () => {
 
   it('given the same seed, when drawn twice, then the picture is the same', () => {
     expect(mosaic(options)).toEqual(mosaic(options));
+  });
+
+  it('given any picture, when icons swap, then no neighbours ever share an icon', () => {
+    const tiles = mosaic({ seed: 'vecinos', columns: 24, rows: 8, density: 1 });
+    const repeated = tiles.filter((a) =>
+      tiles.some(
+        (b) =>
+          Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1 &&
+          [a.shape, a.next].some((shape) => shape === b.shape || shape === b.next),
+      ),
+    );
+    expect(tiles).toHaveLength(24 * 8);
+    expect(repeated).toEqual([]);
+    expect(tiles.filter(({ fill }) => fill === NIGHT)).toEqual([]);
   });
 
   it('given another seed, when drawn, then the picture changes', () => {

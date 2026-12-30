@@ -31,6 +31,7 @@ async function listCards(): Promise<Card[]> {
         title: `${t.home.titleStart} ${t.home.titleAccent} ${t.home.titleEnd}`,
       },
       { path: ROUTES.events[locale], title: t.events.metaTitle },
+      { path: ROUTES.certification[locale], title: t.certification.title, color: 'green' },
       { path: ROUTES.team[locale], title: t.team.title },
       { path: ROUTES.faq[locale], title: t.faq.title },
       { path: ROUTES.links[locale], title: t.links.title },

@@ -7,7 +7,7 @@ name: AWS Student Builder Group UPB La Paz
 shortName: AWS SBG UPB
 # Nombre exacto con el que AWS registró al grupo (se usa en la encuesta oficial de eventos).
 officialName: AWS Student Builder Group UPB La Paz
-# foundedIn: "2026-01"
+foundedIn: "2026-05-27"
 timeZone: America/La_Paz
 # email: correo@ejemplo.com
 
@@ -31,15 +31,27 @@ indexNowKey: d5ea6f9647136617eec7a0e904cbd861
 
 links:
   builderCenter: https://builder.aws.com
-  # meetup: https://www.meetup.com/nombre-del-grupo/
-  # whatsapp: https://chat.whatsapp.com/codigo
-  # instagram: https://www.instagram.com/usuario
-  # linkedin: https://www.linkedin.com/company/usuario/
+  # La dirección de Meetup debe terminar en /
+  meetup: https://www.meetup.com/aws-sbg-at-bolivian-private-university-campus-fernando/
+  whatsapp: https://chat.whatsapp.com/IbqM7Ig7EwQBw4zNskkiBl
+  instagram: https://www.instagram.com/aws_upb_lpz/
+  linkedin: https://www.linkedin.com/in/aws-upb-la-paz-a7545a450
   # youtube: https://www.youtube.com/@usuario
   # github: https://github.com/organizacion
   # drive: https://drive.google.com/drive/folders/id
   # eventSurvey: https://pulse.amazon/survey/ID
   # satisfactionSurvey: https://forms.gle/ID
+# Ventana emergente de la portada. Desaparece sola en la fecha de "until".
+# Para quitarla antes, borra este bloque. Sus textos están en "popup", en src/i18n.
+popup:
+  id: amplify-your-ideas
+  until: 2027-01-15T23:59:00-08:00
+  url: https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas
+  infoUrl: https://builder.aws.com/content/3Nf3J1dL47nHYBNjnDDww7EGWuQ/that-app-idea-you-keep-coming-back-to-could-win-dollar15000
+
+certification:
+  examUrl: https://aws.amazon.com/certification/certified-ai-practitioner/
+  skillBuilderUrl: https://skillbuilder.aws
 
 startGroup:
   deadline: 2027-01-24T23:59:00-08:00

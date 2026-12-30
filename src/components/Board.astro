@@ -8,19 +8,19 @@ const TILE = 72;
 const CYCLE = 6;
 const { purple, lilac, green, cream } = BRAND;
 
-const wires: { d: string; x: number; y: number; shape: Shape; fill: string }[] = [
-  { d: 'M340 290V230L270 160V126', x: 270, y: 90, shape: 'tres', fill: green },
-  { d: 'M380 290V80', x: 380, y: 44, shape: 'nodo', fill: purple },
-  { d: 'M420 290V240L500 160V146', x: 500, y: 110, shape: 'mitades', fill: cream },
-  { d: 'M470 340H530L610 260H654', x: 690, y: 260, shape: 'estrella', fill: purple },
-  { d: 'M470 380H684', x: 720, y: 380, shape: 'arco', fill: green },
-  { d: 'M470 420H520L600 500H634', x: 670, y: 500, shape: 'cinco', fill: lilac },
-  { d: 'M420 470V520L510 610V634', x: 510, y: 670, shape: 'anillo', fill: purple },
-  { d: 'M380 470V680', x: 380, y: 716, shape: 'punto', fill: green },
-  { d: 'M340 470V530L260 610V624', x: 260, y: 660, shape: 'hueso', fill: cream },
-  { d: 'M290 420H230L150 500H136', x: 100, y: 500, shape: 'medio', fill: purple },
-  { d: 'M290 380H76', x: 40, y: 380, shape: 'cinco', fill: lilac },
-  { d: 'M290 340H240L170 270H126', x: 90, y: 270, shape: 'tres', fill: purple },
+const wires: { d: string; x: number; y: number; shape: Shape; next: Shape; fill: string }[] = [
+  { d: 'M340 290V230L270 160V126', x: 270, y: 90, shape: 'tres', next: 'estrella', fill: green },
+  { d: 'M380 290V80', x: 380, y: 44, shape: 'nodo', next: 'punto', fill: purple },
+  { d: 'M420 290V240L500 160V146', x: 500, y: 110, shape: 'mitades', next: 'cinco', fill: cream },
+  { d: 'M470 340H530L610 260H654', x: 690, y: 260, shape: 'estrella', next: 'hueso', fill: purple },
+  { d: 'M470 380H684', x: 720, y: 380, shape: 'arco', next: 'tres', fill: green },
+  { d: 'M470 420H520L600 500H634', x: 670, y: 500, shape: 'cinco', next: 'medio', fill: lilac },
+  { d: 'M420 470V520L510 610V634', x: 510, y: 670, shape: 'anillo', next: 'nodo', fill: purple },
+  { d: 'M380 470V680', x: 380, y: 716, shape: 'punto', next: 'mitades', fill: green },
+  { d: 'M340 470V530L260 610V624', x: 260, y: 660, shape: 'hueso', next: 'arco', fill: cream },
+  { d: 'M290 420H230L150 500H136', x: 100, y: 500, shape: 'medio', next: 'estrella', fill: purple },
+  { d: 'M290 380H76', x: 40, y: 380, shape: 'cinco', next: 'anillo', fill: lilac },
+  { d: 'M290 340H240L170 270H126', x: 90, y: 270, shape: 'nodo', next: 'arco', fill: purple },
 ];
 const strays = [
   'M560 60H620L660 100V150',
@@ -50,11 +50,15 @@ const delay = (index: number) => (((index * 5) % wires.length) / wires.length) *
     ))
   }
   {
-    wires.map(({ x, y, shape, fill }, index) => (
+    wires.map(({ x, y, shape, next, fill }, index) => (
       <svg x={x - TILE / 2} y={y - TILE / 2} width={TILE} height={TILE} viewBox="0 0 100 100" overflow="visible">
+        <path d="M0 0h100v100H0z" class="burst" stroke={fill} style={`--at:${delay(index)}s`} />
         <g class="tile" style={`--at:${delay(index)}s;--in:${index * 60 + 500}ms`}>
           <path d="M0 0h100v100H0z" fill={fill} />
-          <path d={SHAPES[shape]} fill={NIGHT} class="glyph" />
+          <g style={`--swap:${CYCLE * 2}s;--at:${delay(index) + 1.4}s`}>
+            <path d={SHAPES[shape]} fill={NIGHT} class="swap" />
+            <path d={SHAPES[next]} fill={NIGHT} class="swap-next" />
+          </g>
         </g>
       </svg>
     ))
@@ -101,9 +105,13 @@ const delay = (index: number) => (((index * 5) % wires.length) / wires.length) *
       hit var(--cycle) linear calc(var(--at) + 1.4s) infinite;
   }
 
-  .glyph {
+  /* El pulso llega y suelta una onda. */
+  .burst {
+    fill: none;
+    stroke-width: 6;
     transform-origin: 50px 50px;
-    animation: turn var(--cycle) cubic-bezier(0.5, 0, 0.2, 1) calc(var(--at) + 1.4s) infinite;
+    opacity: 0;
+    animation: burst var(--cycle) ease-out calc(var(--at) + 1.4s) infinite;
   }
 
   .chip {
@@ -136,25 +144,27 @@ const delay = (index: number) => (((index * 5) % wires.length) / wires.length) *
   @keyframes hit {
     0%,
     20%,
-    36%,
+    34%,
     100% {
       transform: scale(1);
     }
 
-    25% {
-      transform: scale(1.22);
+    24% {
+      transform: scale(1.14);
     }
   }
 
-  @keyframes turn {
+  @keyframes burst {
     0%,
     20% {
-      transform: rotate(0);
+      opacity: 0.9;
+      transform: scale(1);
     }
 
     34%,
     100% {
-      transform: rotate(90deg);
+      opacity: 0;
+      transform: scale(1.75);
     }
   }
 </style>

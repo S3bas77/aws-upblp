@@ -1,5 +1,7 @@
 # Add an event
 
+Most events need no work: publish them on Meetup and the site lists them, first as upcoming and then as past. See [the quick guide in Spanish](guia-rapida.md). The steps below are for events that deserve their own page.
+
 Each event is a folder in `src/content/events`. The name of the folder becomes the address: `game-day-2026` opens at `/eventos/game-day-2026` and `/en/events/game-day-2026`.
 
 ## Before the event
@@ -7,7 +9,7 @@ Each event is a folder in `src/content/events`. The name of the folder becomes t
 Publish it on Meetup first. It appears in the agenda of the site within a day, with a link to Meetup. Then create its page:
 
 ```sh
-npm run events:sync
+npm run events:sync -- --pages
 ```
 
 The command creates a folder for each Meetup event that has no page yet, with the date and the number of the event. Open the folder and complete it. The draft says the event is online, so change `online` and `venue` when it is in person.
@@ -15,7 +17,7 @@ The command creates a folder for each Meetup event that has no page yet, with th
 **`event.yaml`**
 
 ```yaml
-type: meetup            # meetup, ctf, game-day, certification or community-day
+type: charla            # see EVENT_TYPES in src/lib/catalog.ts
 role: organizer         # organizer, co-organizer or supporter
 start: 2026-11-11T08:00:00-03:00
 end: 2026-11-11T12:00:00-03:00
@@ -27,7 +29,7 @@ venue:                  # remove when online
 meetupId: "317168552"
 ```
 
-**`pt.md`** and **`en.md`**
+**`es.md`** and **`en.md`**
 
 ```markdown
 ---
@@ -44,7 +46,7 @@ Until the event happens, the date and time on Meetup replace the ones in the fil
 
 ## After the event
 
-1. Tell what happened in `pt.md` and `en.md`: topics, speakers and materials.
+1. Tell what happened in `es.md` and `en.md`: topics, speakers and materials.
 2. Write the number of Meetup sign-ups in `registrations`.
 3. Choose one to four photos. This command shrinks a photo and removes the location saved by the phone:
 
@@ -58,12 +60,12 @@ Until the event happens, the date and time on Meetup replace the ones in the fil
    cover:
      src: ./cover.jpg
      alt:
-       pt: Participantes do Game Day segurando a bandeira do grupo
+       es: Participantes del Game Day con la bandera del grupo
        en: Game Day participants holding the group's flag
    gallery:
      - src: ./match.jpg
        alt:
-         pt: Equipe jogando AWS Builder Cards
+         es: Un equipo juega AWS Builder Cards
          en: A team playing AWS Builder Cards
    ```
 
