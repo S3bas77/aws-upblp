@@ -40,13 +40,30 @@ const t = useTexts(locale).certification.form;
 ---
 
 <form action={endpoint} method="post" class="signup" data-signup>
-  <label class="wide">
-    <span>{t.name}</span>
-    <input name="nombre" autocomplete="name" maxlength="120" required />
+  <p class="wide text-sm">{t.required}</p>
+  <label>
+    <span>{t.firstName}</span>
+    <input name="nombres" autocomplete="given-name" maxlength="120" required />
   </label>
-  <label class="wide">
+  <label>
+    <span>{t.lastName}</span>
+    <input name="apellidos" autocomplete="family-name" maxlength="120" required />
+  </label>
+  <label>
     <span>{t.email}</span>
-    <input name="correo" type="email" autocomplete="email" maxlength="120" required />
+    <input name="correo" type="email" autocomplete="email" maxlength="120" required data-invalid={t.invalidEmail} />
+  </label>
+  <label>
+    <span>{t.phone}</span>
+    <input
+      name="telefono"
+      type="tel"
+      autocomplete="tel"
+      maxlength="25"
+      pattern="\+?(?:[ \-]?[0-9]){7,15}"
+      required
+      data-invalid={t.invalidPhone}
+    />
   </label>
   <fieldset>
     <legend>{t.isUpb}</legend>
@@ -55,9 +72,13 @@ const t = useTexts(locale).certification.form;
       <label><input type="radio" name="upb" value="No" /><span>{t.no}</span></label>
     </div>
   </fieldset>
-  <label data-code>
+  <label data-when="Sí">
     <span>{t.code}</span>
     <input name="codigo" inputmode="numeric" autocomplete="off" maxlength="20" required />
+  </label>
+  <label data-when="No" hidden>
+    <span>{t.university}</span>
+    <input name="universidad" autocomplete="organization" maxlength="120" required disabled />
   </label>
   <label>
     <span>{t.career}</span>
@@ -79,7 +100,7 @@ const t = useTexts(locale).certification.form;
   <p class="wide">{t.privacy} <a href={ROUTES.privacy[locale]} class="link">{t.privacyLink}</a></p>
   <div class="wide flex flex-wrap items-center gap-5">
     <button class="button button-ink" data-sending={t.sending}>{t.send}</button>
-    <p role="alert" class="font-bold" data-error={fill(t.error, { email: site.email ?? '' })}></p>
+    <p role="alert" class="problem" data-missing={t.missing} data-required={t.requiredField} data-error={fill(t.error, { email: site.email ?? '' })}></p>
   </div>
 </form>
 <div class="done" tabindex="-1" hidden data-signup-done>
@@ -94,22 +115,68 @@ const t = useTexts(locale).certification.form;
   const done = document.querySelector<HTMLElement>('[data-signup-done]');
   const button = form?.querySelector('button');
   const error = form?.querySelector<HTMLElement>('[data-error]');
-  const code = form?.querySelector<HTMLElement>('[data-code]');
-  const codeInput = code?.querySelector('input');
+  type Field = HTMLInputElement | HTMLSelectElement;
+  const fields = [...(form?.querySelectorAll<Field>('[required]:not([type="radio"])') ?? [])];
 
-  // El código solo se pide a estudiantes de la UPB.
-  const syncCode = () => {
-    if (!form || !code || !codeInput) return;
-    const isUpb = new FormData(form).get('upb') === 'Sí';
-    code.hidden = !isUpb;
-    codeInput.disabled = !isUpb;
+  // A la UPB se le pide el código; a los demás, su universidad.
+  const syncUniversity = () => {
+    if (!form) return;
+    const answer = new FormData(form).get('upb');
+    for (const label of form.querySelectorAll<HTMLElement>('[data-when]')) {
+      label.hidden = label.dataset.when !== answer;
+      const input = label.querySelector('input');
+      if (input) input.disabled = label.hidden;
+    }
   };
-  form?.addEventListener('change', syncCode);
-  syncCode();
+  form?.addEventListener('change', syncUniversity);
+  syncUniversity();
+
+  // Con JavaScript, los avisos van en rojo debajo de cada campo y no en globos del navegador.
+  if (form) form.noValidate = true;
+  const notes = new Map(
+    fields.map((field) => {
+      const note = document.createElement('span');
+      note.className = 'problem';
+      note.id = `aviso-${field.name}`;
+      field.after(note);
+      return [field, note];
+    }),
+  );
+  const check = (field: Field) => {
+    const note = notes.get(field);
+    if (!note) return true;
+    // Un espacio no cuenta como respuesta.
+    const isEmpty = field.value.trim() === '';
+    const isValid = field.disabled || (!isEmpty && field.validity.valid);
+    note.textContent = isValid
+      ? ''
+      : ((isEmpty ? error?.dataset.required : field.dataset.invalid) ?? '');
+    if (isValid) {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    } else {
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', note.id);
+    }
+    return isValid;
+  };
+  for (const field of fields) {
+    field.addEventListener('input', () => {
+      if (!field.hasAttribute('aria-invalid')) return;
+      check(field);
+      if (error && !form?.querySelector('[aria-invalid]')) error.textContent = '';
+    });
+  }
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!button || !error || !done || button.disabled) return;
+    const wrong = fields.filter((field) => !check(field));
+    if (wrong[0]) {
+      error.textContent = error.dataset.missing ?? '';
+      wrong[0].focus();
+      return;
+    }
     const label = button.textContent;
     button.disabled = true;
     button.textContent = button.dataset.sending ?? label;
@@ -137,7 +204,9 @@ const t = useTexts(locale).certification.form;
 
 <style>
   .signup {
+    --problem: #b8001f;
     display: grid;
+    align-items: start;
     gap: 1.5rem;
     max-width: 52rem;
     padding: clamp(1.25rem, 4vw, 2.5rem);
@@ -168,6 +237,22 @@ const t = useTexts(locale).certification.form;
     border-radius: 0;
     color: var(--color-night);
     font: inherit;
+  }
+
+  .signup :global(:is(input, select)[aria-invalid][aria-invalid]) {
+    border-color: var(--problem);
+    box-shadow: 0 0 0 1px var(--problem);
+  }
+
+  .signup :global(.problem) {
+    margin: 0;
+    color: var(--problem);
+    font-family: inherit;
+    font-weight: 700;
+  }
+
+  .signup :global(label > .problem:not(:empty)) {
+    margin-top: 0.4rem;
   }
 
   .signup :is(input, select):focus-visible {

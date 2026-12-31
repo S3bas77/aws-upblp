@@ -527,7 +527,6 @@
     "carnival": "El 8 y 9 de febrero es Carnaval y no avanzamos. Retomamos el 10 y el 12, y el 13 cerramos con el agasajo y el día final para las pruebas.",
     "finalPlace": "Postgrado UPB, por confirmar",
     "form": {
-      "name": "Nombre completo",
       "email": "Correo electrónico",
       "isUpb": "¿Eres de la UPB?",
       "yes": "Sí",
@@ -545,7 +544,16 @@
       "error": "No se pudo enviar. Revisa tu conexión e inténtalo otra vez, o escríbenos a {email}.",
       "doneTitle": "Inscripción recibida",
       "doneText": "Ya estás en la lista de inscritos. Entra al grupo de WhatsApp: ahí avisamos los ambientes y cualquier cambio.",
-      "whatsapp": "Unirme al WhatsApp"
+      "whatsapp": "Unirme al WhatsApp",
+      "firstName": "Nombre(s)",
+      "lastName": "Apellido(s)",
+      "phone": "Número de teléfono",
+      "university": "¿De qué universidad eres?",
+      "required": "Todos los campos son obligatorios.",
+      "requiredField": "Completa este campo.",
+      "invalidEmail": "Escribe un correo válido, como nombre@correo.com.",
+      "invalidPhone": "Escribe un teléfono válido, con 7 a 15 números.",
+      "missing": "Revisa los campos en rojo."
     }
   },
   "startGroup": {

@@ -527,7 +527,6 @@
     "carnival": "February 8 and 9 are Carnival, so there are no sessions. We return on the 10th and 12th, and close on the 13th with a celebration and the final day for the tests.",
     "finalPlace": "UPB Postgraduate campus, to be confirmed",
     "form": {
-      "name": "Full name",
       "email": "Email",
       "isUpb": "Are you from UPB?",
       "yes": "Yes",
@@ -545,7 +544,16 @@
       "error": "It could not be sent. Check your connection and try again, or write to {email}.",
       "doneTitle": "Registration received",
       "doneText": "You are on the registration list. Join the WhatsApp group: we announce the rooms and any change there.",
-      "whatsapp": "Join the WhatsApp group"
+      "whatsapp": "Join the WhatsApp group",
+      "firstName": "First name(s)",
+      "lastName": "Last name(s)",
+      "phone": "Phone number",
+      "university": "Which university are you from?",
+      "required": "All fields are required.",
+      "requiredField": "Fill in this field.",
+      "invalidEmail": "Enter a valid email, like name@email.com.",
+      "invalidPhone": "Enter a valid phone number, with 7 to 15 digits.",
+      "missing": "Check the fields in red."
     }
   },
   "startGroup": {

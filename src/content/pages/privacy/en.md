@@ -8,7 +8,7 @@ This site does not use cookies or visitor analytics tools. It only receives pers
 
 ## Road to Certification registration
 
-The form asks for your name, email, degree, semester and, if you are from UPB, your code. It is stored in a Google spreadsheet or form managed by the organizing team, and Google applies its own [privacy policy](https://policies.google.com/privacy).
+The form asks for your first and last name, email, phone number, degree, semester and your UPB code or the name of your university. It is stored in a Google spreadsheet or form managed by the organizing team, and Google applies its own [privacy policy](https://policies.google.com/privacy).
 
 The team uses this data only to run the program and contact you. To see, correct or delete it, write to [aws.upblpz@gmail.com](mailto:aws.upblpz@gmail.com).
 

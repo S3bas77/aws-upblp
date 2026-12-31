@@ -15,6 +15,6 @@ El formulario propio está en la página "Certificación" y guarda cada inscripc
 
 ## Cambios
 
-- **Código de Apps Script:** después de editarlo, ve a **Implementar → Gestionar implementaciones**, pulsa el lápiz y elige **Nueva versión**. Así la dirección no cambia.
+- **Código de Apps Script:** después de editarlo, ve a **Implementar → Gestionar implementaciones**, pulsa el lápiz y elige **Nueva versión**. Así la dirección no cambia. Si cambian las columnas, la pestaña anterior se guarda con otro nombre y se crea una nueva.
 - **Preguntas y carreras:** están en `src/components/SignupForm.astro`, y sus textos en `certification.form`, en `src/i18n`. Una pregunta nueva también necesita su columna en Apps Script.
 - **Cerrar inscripciones:** pon un `#` delante de `formEndpoint` y de `formUrl`. El botón "Inscríbete" vuelve a llevar a Meetup.

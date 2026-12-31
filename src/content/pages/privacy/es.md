@@ -8,7 +8,7 @@ Este sitio no usa cookies ni herramientas de análisis de visitas. Solo recibe d
 
 ## Inscripción al Road to Certification
 
-El formulario pide tu nombre, correo, carrera, semestre y, si eres de la UPB, tu código. Se guardan en una hoja de cálculo o un formulario de Google que administra el equipo organizador, y Google aplica su propia [política de privacidad](https://policies.google.com/privacy).
+El formulario pide tu nombre, apellido, correo, teléfono, carrera, semestre y tu código de la UPB o el nombre de tu universidad. Se guardan en una hoja de cálculo o un formulario de Google que administra el equipo organizador, y Google aplica su propia [política de privacidad](https://policies.google.com/privacy).
 
 El equipo usa esos datos solo para organizar el programa y comunicarse contigo. Para verlos, corregirlos o borrarlos, escribe a [aws.upblpz@gmail.com](mailto:aws.upblpz@gmail.com).
 
