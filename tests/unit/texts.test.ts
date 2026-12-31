@@ -5,7 +5,7 @@ import { fill } from '../../src/i18n/index.ts';
 import { ROUTES } from '../../src/i18n/routes.ts';
 import { NIGHT } from '../../src/lib/catalog.ts';
 import { formatDate, formatDeadline } from '../../src/lib/format.ts';
-import { mosaic } from '../../src/lib/mosaic.ts';
+import { looseMosaic, mosaic } from '../../src/lib/mosaic.ts';
 
 /** Lists every text as "path: placeholders", so lists of different sizes also differ. */
 const shape = (value: unknown, path = ''): string[] =>
@@ -68,5 +68,22 @@ describe('mosaic', () => {
 
   it('given another seed, when drawn, then the picture changes', () => {
     expect(mosaic(options)).not.toEqual(mosaic({ ...options, seed: 'charla' }));
+  });
+});
+
+describe('looseMosaic', () => {
+  it('hides every moving tile behind one that stays still', () => {
+    for (const seed of ['start-upb', 'builder', 'team', 'guide', 'events', 'faq']) {
+      const tiles = looseMosaic({ seed, columns: 5, rows: 6 });
+      const fixed = tiles.filter(({ hide }) => !hide);
+      const movers = tiles.filter(({ hide }) => hide);
+      expect(movers.length).toBeGreaterThan(2);
+      expect(tiles.slice(0, movers.length)).toEqual(movers);
+      for (const { x, y, hide } of movers) {
+        expect(
+          fixed.some((tile) => tile.x === x + (hide?.x ?? 0) && tile.y === y + (hide?.y ?? 0)),
+        ).toBe(true);
+      }
+    }
   });
 });

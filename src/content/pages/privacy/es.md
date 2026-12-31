@@ -1,12 +1,18 @@
 ---
 title: Política de privacidad
-description: Este sitio no recoge datos personales, no usa cookies y no tiene herramientas de análisis. Mira qué pasa con los enlaces externos.
-updated: 2026-12-29
+description: Este sitio no usa cookies ni herramientas de análisis. Mira qué pasa con los datos de tu inscripción y con los enlaces externos.
+updated: 2026-12-31
 ---
 
-Este sitio no recoge datos personales. No tiene formularios propios, registro, cookies ni herramientas de análisis de visitas.
+Este sitio no usa cookies ni herramientas de análisis de visitas. Solo recibe datos personales si te inscribes al Road to Certification.
 
-El formulario de inscripción al Road to Certification, cuando está abierto, pertenece a Google Forms o Microsoft Forms. Lo que escribas ahí lo recibe el equipo del grupo, y ese servicio aplica su propia política de privacidad.
+## Inscripción al Road to Certification
+
+El formulario pide tu nombre, correo, carrera, semestre y, si eres de la UPB, tu código. Se guardan en una hoja de cálculo o un formulario de Google que administra el equipo organizador, y Google aplica su propia [política de privacidad](https://policies.google.com/privacy).
+
+El equipo usa esos datos solo para organizar el programa y comunicarse contigo. Para verlos, corregirlos o borrarlos, escribe a [aws.upblpz@gmail.com](mailto:aws.upblpz@gmail.com).
+
+## Ventana emergente
 
 Si cierras la ventana emergente de la portada, tu navegador guarda la fecha para no mostrarla de nuevo enseguida. Ese dato queda en tu equipo y no nos llega.
 

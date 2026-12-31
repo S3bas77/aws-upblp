@@ -95,6 +95,7 @@ const delay = (index: number) => (((index * 5) % wires.length) / wires.length) *
     stroke-width: 7;
     stroke-dasharray: 0.14 2;
     stroke-dashoffset: 0.14;
+    opacity: 0;
     animation: travel var(--cycle) linear calc(var(--at) + 1.4s) infinite;
   }
 
@@ -124,19 +125,27 @@ const delay = (index: number) => (((index * 5) % wires.length) / wires.length) *
     }
   }
 
+  /* Usa scale, y no transform, para no pelear con el golpe del pulso. */
   @keyframes land {
     from {
-      transform: scale(0);
+      scale: 0;
     }
   }
 
   @keyframes travel {
     0% {
+      opacity: 1;
       stroke-dashoffset: 0.14;
     }
 
-    22%,
+    22% {
+      opacity: 1;
+      stroke-dashoffset: -1.01;
+    }
+
+    22.01%,
     100% {
+      opacity: 0;
       stroke-dashoffset: -1.01;
     }
   }
@@ -154,8 +163,14 @@ const delay = (index: number) => (((index * 5) % wires.length) / wires.length) *
     }
   }
 
+  /* Invisible hasta que llega el pulso: encenderla antes hacía titilar el cuadro. */
   @keyframes burst {
     0%,
+    19.9% {
+      opacity: 0;
+      transform: scale(1);
+    }
+
     20% {
       opacity: 0.9;
       transform: scale(1);

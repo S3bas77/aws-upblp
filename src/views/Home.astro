@@ -39,9 +39,8 @@ const PAST_EVENTS = 3;
 
 const { locale } = Astro.props;
 const t = useTexts(locale).home;
-const { upcoming, onlyOnMeetup, past } = await getAgenda();
+const { upcoming, nextOnMeetup, past } = await getAgenda();
 const next = upcoming[0];
-const nextOnMeetup = onlyOnMeetup[0];
 const held = past
   .filter((event) => !('slug' in event) || event.data.role !== 'supporter')
   .slice(0, PAST_EVENTS);
@@ -76,6 +75,7 @@ const agendaLines = nextOnMeetup
       ...t.agendaLines.slice(-1),
     ]
   : t.agendaLines;
+const mark = nextOnMeetup ? '[x]' : '[~]';
 const FACT_STYLES = [
   'bg-night text-green',
   'bg-purple',
@@ -197,16 +197,17 @@ const FACT_SHAPES = ['cinco', 'mitades', 'nodo', 'estrella', 'tres', 'arco'] as 
               </>
             )}
           </div>
-          <div class="terminal">
+          <div class="terminal" data-terminal>
             <p class="bar"><span class="bg-purple" /><span class="bg-lilac" /><span class="bg-green" />sbg@upb-lapaz</p>
-            <p class="px-6 pt-6"><span class="text-green">$</span> sbg deploy agenda</p>
+            <p class="px-6 pt-6"><span class="text-green">$</span> <span data-command class="inline-block">sbg deploy agenda</span></p>
             <ul class="px-6 pt-3 pb-8">
               {agendaLines.map((line, index) => (
                 <li class="log" style={`--i:${index}`}>
-                  <span class={index === agendaLines.length - 1 ? 'text-green' : 'text-purple'} aria-hidden="true">
-                    {index === agendaLines.length - 1 ? '[ ]' : nextOnMeetup ? '[x]' : '[~]'}
-                  </span>{' '}
+                  {index === agendaLines.length - 1
+                    ? <span class="text-green" aria-hidden="true">[ ]</span>
+                    : <span class="text-purple" aria-hidden="true" data-check={mark}>{mark}</span>}{' '}
                   {line}
+                  {index === agendaLines.length - 1 && <span class="caret" aria-hidden="true" />}
                 </li>
               ))}
             </ul>
@@ -441,13 +442,65 @@ const FACT_SHAPES = ['cinco', 'mitades', 'nodo', 'estrella', 'tres', 'arco'] as 
     for (const number of document.querySelectorAll('[data-count]')) observer.observe(number);
   }
 
-  // La placa se inclina un poco hacia el puntero.
-  if (hero && matchMedia('(hover: hover)').matches && !calm.matches) {
-    hero.addEventListener('pointermove', ({ clientX, clientY }) => {
+  // La placa se inclina hacia el puntero. El giro se aplica solo a ella, cuadro a cuadro:
+  // con variables en la sección, el navegador recalculaba toda la portada en cada movimiento.
+  const board = hero?.querySelector<SVGElement>('.board > svg');
+  if (hero && board && matchMedia('(hover: hover)').matches && !calm.matches) {
+    const TILT = 16;
+    const EASE = 0.12;
+    const goal = { x: 0, y: 0 };
+    const now = { x: 0, y: 0 };
+    let frame = 0;
+    const step = () => {
+      now.x += (goal.x - now.x) * EASE;
+      now.y += (goal.y - now.y) * EASE;
+      const isMoving = Math.hypot(goal.x - now.x, goal.y - now.y) > 0.002;
+      const isFlat = !isMoving && goal.x === 0 && goal.y === 0;
+      board.style.transform = isFlat
+        ? ''
+        : `rotateX(${(-now.y * TILT).toFixed(2)}deg) rotateY(${(now.x * TILT).toFixed(2)}deg)`;
+      frame = isMoving ? requestAnimationFrame(step) : 0;
+    };
+    const aim = (x: number, y: number) => {
       if (root.hasAttribute('data-still')) return;
-      hero.style.setProperty('--px', String(clientX / innerWidth - 0.5));
-      hero.style.setProperty('--py', String(clientY / innerHeight - 0.5));
-    });
+      goal.x = x;
+      goal.y = y;
+      frame ||= requestAnimationFrame(step);
+    };
+    hero.addEventListener('pointermove', ({ clientX, clientY }) =>
+      aim((clientX / innerWidth - 0.5) * 2, (clientY / innerHeight - 0.5) * 2),
+    );
+    hero.addEventListener('pointerleave', () => aim(0, 0));
+  }
+
+  // La terminal escribe su comando y procesa cada línea: [|] [/] [-] [\] hasta marcarla [x].
+  const terminal = document.querySelector<HTMLElement>('[data-terminal]');
+  const command = terminal?.querySelector<HTMLElement>('[data-command]');
+  if (terminal && command && !calm.matches) {
+    const FRAMES = ['[|]', '[/]', '[-]', '[\\]'];
+    const TICK_MS = 110;
+    const WORK = 11;
+    const HOLD = 45;
+    const checks = [...terminal.querySelectorAll<HTMLElement>('[data-check]')];
+    const typing = command.textContent?.length ?? 0;
+    const total = typing + checks.length * WORK + HOLD;
+    let tick = 0;
+    let timer = 0;
+    const draw = () => {
+      if (root.hasAttribute('data-still')) return;
+      command.style.clipPath = tick < typing ? `inset(0 ${100 - (tick / typing) * 100}% 0 0)` : '';
+      checks.forEach((check, index) => {
+        const elapsed = tick - typing - index * WORK;
+        const text =
+          elapsed < 0 ? '[ ]' : elapsed < WORK ? FRAMES[elapsed % FRAMES.length] : check.dataset.check;
+        if (text && check.textContent !== text) check.textContent = text;
+      });
+      tick = (tick + 1) % total;
+    };
+    new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (entry?.isIntersecting) timer = window.setInterval(draw, TICK_MS);
+    }).observe(terminal);
   }
 </script>
 
@@ -514,11 +567,6 @@ const FACT_SHAPES = ['cinco', 'mitades', 'nodo', 'estrella', 'tres', 'arco'] as 
     perspective: 60rem;
   }
 
-  .board > :global(svg) {
-    transform: rotateX(calc(var(--py, 0) * -14deg)) rotateY(calc(var(--px, 0) * 14deg));
-    transition: transform 300ms ease-out;
-  }
-
   .pause {
     position: absolute;
     right: clamp(1.25rem, 4vw, 3.5rem);
@@ -528,10 +576,6 @@ const FACT_SHAPES = ['cinco', 'mitades', 'nodo', 'estrella', 'tres', 'arco'] as 
     border: 1px solid var(--color-purple);
     font-family: var(--font-mono);
     font-size: 0.875rem;
-  }
-
-  :global(html[data-still]) .board > :global(svg) {
-    transition: none;
   }
 
   @media (min-width: 64rem) {
@@ -628,6 +672,22 @@ const FACT_SHAPES = ['cinco', 'mitades', 'nodo', 'estrella', 'tres', 'arco'] as 
 
   .log {
     padding-block: 0.3rem;
+  }
+
+  .caret {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    margin-left: 0.25em;
+    vertical-align: text-bottom;
+    background: var(--color-green);
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
   }
 
   .promo {

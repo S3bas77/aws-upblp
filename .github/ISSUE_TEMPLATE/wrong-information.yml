@@ -6,7 +6,7 @@ body:
     id: page
     attributes:
       label: ¿En qué página?
-      placeholder: https://s3bas77.github.io/eventos
+      placeholder: https://main.d1ksteggg1btgp.amplifyapp.com/eventos
     validations:
       required: true
   - type: textarea

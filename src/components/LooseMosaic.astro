@@ -1,0 +1,73 @@
+---
+import type { BrandColor } from '../lib/catalog.ts';
+import { looseMosaic } from '../lib/mosaic.ts';
+import { SHAPES } from '../lib/shapes.ts';
+
+/** Cuadros sueltos de los encabezados: unos se esconden detrás de otros y vuelven a salir. */
+interface Props {
+  seed: string;
+  color?: BrandColor | undefined;
+}
+
+const COLUMNS = 5;
+const ROWS = 6;
+const CYCLE = 21;
+const { seed, color } = Astro.props;
+const tiles = looseMosaic({ seed, color, columns: COLUMNS, rows: ROWS });
+// Un retraso negativo distinto para cada uno: siempre hay algunos a la vista y otros escondidos.
+const phase = (index: number) => -(((index * 0.618) % 1) * CYCLE).toFixed(2);
+---
+
+{/* "meet" muestra siempre los cuadros enteros: ninguno queda cortado junto al texto. */}
+<svg
+  viewBox={`0 0 ${COLUMNS * 100} ${ROWS * 100}`}
+  preserveAspectRatio="xMaxYMid meet"
+  class="absolute inset-0 h-full w-full"
+  aria-hidden="true"
+  data-stage
+>
+  {
+    tiles.map(({ x, y, fill, ink, shape, next, hide }, index) => (
+      <g transform={`translate(${x * 100} ${y * 100})`} style={`--swap:${CYCLE}s;--at:${((index * 5.3) % CYCLE).toFixed(1)}s`}>
+        <g
+          class:list={{ slide: hide }}
+          style={hide && `--x:${hide.x * 100}px;--y:${hide.y * 100}px;--phase:${phase(index)}s;--cycle:${CYCLE}s`}
+        >
+          <path d="M0 0h100v100H0z" fill={fill} />
+          <path d={SHAPES[shape]} fill={ink} class="swap" />
+          <path d={SHAPES[next]} fill={ink} class="swap-next" />
+        </g>
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  .slide {
+    transform-origin: 50px 50px;
+    animation: slide var(--cycle) var(--phase) infinite;
+  }
+
+  [data-stage]:not([data-visible]) .slide {
+    animation-play-state: paused;
+  }
+
+  /* Escondido mide un poco menos, para que no asome por los bordes del que lo tapa. */
+  @keyframes slide {
+    0%,
+    46% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    }
+
+    53%,
+    92% {
+      transform: translate(var(--x), var(--y)) scale(0.94);
+      animation-timing-function: cubic-bezier(0.2, 0, 0.1, 1);
+    }
+
+    100% {
+      transform: none;
+    }
+  }
+</style>

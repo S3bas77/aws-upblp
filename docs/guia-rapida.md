@@ -6,7 +6,9 @@ Antes de cualquier comando, abre la carpeta del proyecto y ejecuta `nvm use 26`.
 
 **Próximos.** Publícalos en Meetup. El sitio lee el calendario cada seis horas y los muestra solo.
 
-**Cambios.** Edita el evento en Meetup. Para verlo antes de seis horas, en GitHub ve a Actions → Deploy → Run workflow. Las fechas repetidas salen juntas en una tarjeta; Meetup solo publica las diez próximas.
+**Cambios.** Edita el evento en Meetup. Para verlo antes de seis horas, en GitHub ve a Actions → Deploy → Run workflow.
+
+**Road to Certification.** Sus fechas y horas están en `src/data/road-to-certification.yaml`, no en Meetup. Si algo cambia, edita ese archivo y también el evento de Meetup. Cada fecha enlaza sola al evento de ese día mientras su título diga "Road to Certification". Las sesiones se marcan en morado al terminar.
 
 **Pasados.** Al terminar, pasan solos a "Pasados". Meetup solo publica los diez últimos, así que guarda el historial una vez al mes:
 
@@ -53,14 +55,11 @@ Con dos o más fotos, la carpeta se muestra como carrusel, en orden alfabético.
 
 ## Capturas de la guía de Builder Center
 
-Guárdalas en `src/assets/photos/guia-builder-center` con el nombre de su paso: `cuenta-1.png` a `cuenta-5.png`, `verificacion-1.png` a `verificacion-5.png` y `premio-1.png` a `premio-3.png`. Aparecen solas debajo de cada paso. Tapa antes tu correo, tus códigos y tus documentos.
+Guárdalas en `src/assets/photos/guia-builder-center` con el nombre de su paso: `cuenta-1.png` a `cuenta-6.png`, `verificacion-1.png` a `verificacion-6.png` y `premio-1.png` a `premio-3.png`. Para una segunda captura en el mismo paso, agrega una `b`: `verificacion-4b.png`. Aparecen solas debajo de cada paso. Tapa antes, con un cuadro sólido, los nombres, correos, alias, fechas y códigos.
 
 ## Formulario del Road to Certification
 
-1. En Google Forms, abre el formulario publicado y copia la dirección larga: `https://docs.google.com/forms/d/e/.../viewform`. La corta (`forms.gle`) no sirve.
-2. En `src/data/site.yaml`, quita el `#` de `formUrl` y pega la dirección.
-
-El formulario aparece dentro de la página "Certificación" y el botón "Inscríbete" lleva a él.
+El formulario propio guarda cada inscripción en Google Sheets. Los pasos para conectarlo, cambiarlo o cerrarlo están en [formulario.md](formulario.md).
 
 ## Enlaces, números y textos
 

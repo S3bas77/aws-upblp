@@ -7,6 +7,9 @@ const formatter = (locale: Locale, options: Intl.DateTimeFormatOptions) =>
 export const formatDate = (date: Date, locale: Locale) =>
   formatter(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 
+export const formatDayMonth = (date: Date, locale: Locale) =>
+  formatter(locale, { day: 'numeric', month: 'long' }).format(date);
+
 export const formatMonth = (date: Date, locale: Locale) =>
   formatter(locale, { month: 'long', year: 'numeric' }).format(date);
 

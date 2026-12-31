@@ -48,6 +48,13 @@ const siteSchema = z.strictObject({
   certification: z.strictObject({
     examUrl: z.url(),
     skillBuilderUrl: z.url(),
+    formEndpoint: z
+      .url()
+      .regex(
+        /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/,
+        'formEndpoint: usa la dirección de la aplicación web de Apps Script, que termina en /exec',
+      )
+      .optional(),
     formUrl: z
       .url()
       .regex(

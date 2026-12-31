@@ -23,7 +23,7 @@
     "certTag": "road to certification 2027",
     "certTitle": "Five weeks to reach your AWS certification",
     "certText": "A free program to prepare for the AWS Certified AI Practitioner exam, from the basics and as a group.",
-    "certDates": "January 11 to February 12, 2027",
+    "certDates": "January 11 to February 13, 2027",
     "certLink": "See the program",
     "certWeek": "week {number}",
     "tripsTag": "off campus",
@@ -373,7 +373,7 @@
   },
   "certification": {
     "metaTitle": "Road to Certification 2027: AWS Certified AI Practitioner at UPB",
-    "metaDescription": "Free five-week program at UPB La Paz to prepare for the AWS Certified AI Practitioner exam (AIF-C01), from January 11 to February 12, 2027.",
+    "metaDescription": "Free five-week program at UPB La Paz to prepare for the AWS Certified AI Practitioner exam (AIF-C01), from January 11 to February 13, 2027.",
     "title": "Road to Certification 2027",
     "lede": "AWS Certified AI Practitioner Edition. Five weeks to learn, build and get ready for an international Amazon Web Services certification.",
     "register": "Join the program",
@@ -382,7 +382,7 @@
     "facts": [
       {
         "value": "5 weeks",
-        "label": "from January 11 to February 12, 2027"
+        "label": "from January 11 to February 13, 2027"
       },
       {
         "value": "Bs 0",
@@ -397,7 +397,6 @@
         "label": "vouchers for eligible students"
       }
     ],
-    "introTitle": "Start here",
     "detailsTitle": "The program in detail",
     "details": [
       {
@@ -413,34 +412,19 @@
         "text": "In person, with online support and recordings"
       },
       {
-        "term": "Proposed frequency",
-        "text": "4 sessions a week, 2 hours each"
+        "term": "Time",
+        "text": "{start} to {end}, 4 sessions a week"
       }
     ],
-    "detailsNote": "Rooms and the final format will be announced before the start. The current times are the ones on Meetup.",
+    "detailsNote": "Rooms and the final format will be announced before the start. If a time changes, we update it here and announce it on WhatsApp.",
     "openForm": "Can't see the form? Open it on its own page",
-    "scheduleTitle": "Proposed schedule",
+    "scheduleTitle": "Full calendar",
     "schedule": [
-      {
-        "dates": "January 11–15",
-        "text": "AWS, artificial intelligence and machine learning basics"
-      },
-      {
-        "dates": "January 18–22",
-        "text": "Generative AI and foundation models"
-      },
-      {
-        "dates": "January 25–29",
-        "text": "Applications of foundation models, Amazon Bedrock, RAG and prompt engineering"
-      },
-      {
-        "dates": "February 1–5",
-        "text": "Responsible AI, security, compliance and governance"
-      },
-      {
-        "dates": "February 8–12",
-        "text": "Full review, mock exams and exam preparation"
-      }
+      "AWS, artificial intelligence and machine learning basics",
+      "Generative AI and foundation models",
+      "Applications of foundation models, Amazon Bedrock, RAG and prompt engineering",
+      "Responsible AI, security, compliance and governance",
+      "Full review, mock exams and exam preparation"
     ],
     "domainsTitle": "What the exam covers",
     "domains": [
@@ -532,7 +516,37 @@
     "builderCenter": "Explore AWS Builder Center",
     "endTitle": "Learn. Build. Get certified.",
     "join": "Join our community",
-    "guideLink": "See the step-by-step guide"
+    "guideLink": "See the step-by-step guide",
+    "calendarText": "Pick a date to see it and sign up on Meetup. Each session turns purple once it ends.",
+    "legend": "Calendar colors",
+    "pending": "Coming up",
+    "done": "Finished",
+    "break": "Carnival",
+    "noSession": "No session",
+    "finalDay": "Celebration and final day for the tests",
+    "carnival": "February 8 and 9 are Carnival, so there are no sessions. We return on the 10th and 12th, and close on the 13th with a celebration and the final day for the tests.",
+    "finalPlace": "UPB Postgraduate campus, to be confirmed",
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "isUpb": "Are you from UPB?",
+      "yes": "Yes",
+      "no": "No",
+      "code": "UPB code",
+      "career": "Degree",
+      "semester": "Semester",
+      "choose": "Choose an option",
+      "other": "Another degree",
+      "graduated": "Already graduated",
+      "privacy": "The organizing team will use this data only for Road to Certification.",
+      "privacyLink": "How we look after it",
+      "send": "Send registration",
+      "sending": "Sending...",
+      "error": "It could not be sent. Check your connection and try again, or write to {email}.",
+      "doneTitle": "Registration received",
+      "doneText": "You are on the registration list. Join the WhatsApp group: we announce the rooms and any change there.",
+      "whatsapp": "Join the WhatsApp group"
+    }
   },
   "startGroup": {
     "metaTitle": "How to start an AWS Student Builder Group at your university",
@@ -612,7 +626,7 @@
         "note": "Earn 7 badges."
       },
       {
-        "value": "+ US$ 20",
+        "value": "US$ 20",
         "label": "in AWS credits",
         "note": "Earn 14 badges."
       },
@@ -689,12 +703,12 @@
         "text": "Use it for your account. AWS recommends it, and you keep the account after you graduate."
       },
       {
-        "title": "Your UPB email, if you have one",
-        "text": "Use it for the verification. AWS recommends it, but it is not required."
+        "title": "Your UPB email",
+        "text": "SheerID requires a student email to verify you. Keep yours at hand, because the link to continue arrives there."
       },
       {
         "title": "A document from this semester",
-        "text": "Only if they ask. It must show your full name, the name of the university and a date proving you study there now."
+        "text": "In case they ask for it. It must show your full name, the name or logo of the university and a date proving you study there now."
       }
     ],
     "account": {
@@ -702,23 +716,27 @@
       "steps": [
         {
           "title": "Go to AWS Builder Center",
-          "text": "Open the page and choose to sign in or sign up. The account is called AWS Builder ID, it is free and asks for no card. It is not the same as an AWS account."
+          "text": "Open the page and choose to sign in. The account is called AWS Builder ID, it is free and asks for no card. It is not the same as an AWS account."
         },
         {
           "title": "Choose how to sign up",
-          "text": "Continue with Google, Apple, GitHub or Amazon and skip to step 5. Or enter your personal email and choose “Next”."
+          "text": "Continue with Google, Apple, GitHub or Amazon and skip to step 5. Or enter your personal email and choose to continue with Builder ID."
         },
         {
           "title": "Enter your name and confirm your email",
-          "text": "Use your real name. AWS sends you a code: copy it and choose “Verify”. If it has not arrived in five minutes, check your spam and choose “Resend code”."
+          "text": "Use your real name. AWS sends you a 6-digit code that expires in 30 minutes. If it has not arrived in five, check your spam and ask for a new one."
         },
         {
           "title": "Create your password",
           "text": "8 to 64 characters, with uppercase, lowercase, a number and a symbol. Finish with “Create AWS Builder ID”."
         },
         {
-          "title": "Pick your alias",
-          "text": "It is your public username. 3 to 19 characters, only lowercase letters and numbers, starting with a letter. Think it over: it cannot be changed."
+          "title": "Pick your alias and country",
+          "text": "The alias is your public username: 3 to 19 characters, only letters and numbers. Think it over, because it cannot be changed. For country, choose Bolivia."
+        },
+        {
+          "title": "Say that you are a student",
+          "text": "When asked if you are a student, choose yes. Then enter your study program and your expected graduation date, with year and month."
         }
       ]
     },
@@ -727,23 +745,27 @@
       "steps": [
         {
           "title": "Start the verification",
-          "text": "While signed in, go to Student Rewards and choose “Verify now” or “Start verification”. It is also in your profile: “Edit profile”, “Student details”."
+          "text": "On your profile, find the notice asking you to verify that you are a student and open it. It is also in the student details when you edit your profile."
+        },
+        {
+          "title": "Choose the country and university",
+          "text": "SheerID opens, the company that verifies for AWS. Choose Bolivia first. Then type “Universidad Privada Boliviana” and pick the one in La Paz. Do not search just “UPB”, because other universities use those initials."
         },
         {
           "title": "Fill in your details",
-          "text": "SheerID opens, the company that verifies for AWS. Write your first and last name exactly as in your UPB documents, no nicknames."
+          "text": "Write your first and last name as in your UPB documents, your date of birth and your UPB email. Check everything and choose “Verify My Student Status”."
         },
         {
-          "title": "Find the university",
-          "text": "Type the full name, “Universidad Privada Boliviana”, and pick it from the list. Do not type just “UPB”, because other universities share those initials."
+          "title": "Open the link sent to your email",
+          "text": "SheerID writes from verify@sheerid.com to your UPB email. Open the message and choose “Finish Verifying”. The link expires, so do it the same day."
         },
         {
-          "title": "Enter your email and submit",
-          "text": "Use your UPB one if you have it. Check for typos before you submit. Most verifications finish in minutes."
+          "title": "Upload a document, if asked",
+          "text": "A class schedule or an enrollment certificate works. It needs the current year or term, an issue date within the last 90 days or an expiration date that has not passed."
         },
         {
-          "title": "Upload a document, only if asked",
-          "text": "A class schedule or a current enrollment certificate works. An admission letter does not. The review usually takes 24 to 48 hours and the answer arrives by email."
+          "title": "Wait for the review",
+          "text": "It usually takes a few minutes, and up to 20 at busy times. The answer arrives by email."
         }
       ]
     },
@@ -768,7 +790,7 @@
     "problems": [
       {
         "title": "My university is not listed",
-        "text": "Try the full name and also in English, “Bolivian Private University”. If it is still missing, tell us on WhatsApp: SheerID cannot verify you until it adds it."
+        "text": "Choose the country first: Bolivia. Then type the full name, “Universidad Privada Boliviana”, and look for the one in La Paz. If it is missing, tell us on WhatsApp."
       },
       {
         "title": "My document was rejected",
@@ -783,10 +805,6 @@
         "text": "Make sure your profile has a photo and a description. If a few hours go by, contact AWS support with your alias and the message you see."
       },
       {
-        "title": "I have no last name",
-        "text": "Write “No Last Name” in that field. In that case they ask for an official identity document."
-      },
-      {
         "title": "How long does it last?",
         "text": "The verification is valid for 11 months. AWS asks you to renew it 30 days before it expires."
       }
@@ -794,6 +812,9 @@
     "supportSheerId": "SheerID help (verification)",
     "supportAws": "AWS Builder Center support (rewards)",
     "faq": "AWS frequently asked questions",
-    "checkedOn": "Steps checked on the AWS and SheerID pages on {date}. Buttons may change. Nobody from the group will ask for your password or your codes."
+    "checkedOn": "Steps checked with screenshots of a real verification and the AWS and SheerID pages on {date}. Buttons may change. Nobody from the group will ask for your password or your codes.",
+    "capture": "Screenshot: {title}",
+    "captureNote": "The screenshots show the Spanish version, with personal data covered in purple. Do the same if you share yours.",
+    "seeRewards": "See what you get"
   }
 }

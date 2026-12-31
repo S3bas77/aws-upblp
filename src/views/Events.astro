@@ -3,6 +3,7 @@ import EventCard from '../components/EventCard.astro';
 import MeetupCard from '../components/MeetupCard.astro';
 import NextEvent from '../components/NextEvent.astro';
 import PageHeader from '../components/PageHeader.astro';
+import RoadCalendar from '../components/RoadCalendar.astro';
 import SeriesCard from '../components/SeriesCard.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { useTexts } from '../i18n/index.ts';
@@ -19,8 +20,8 @@ interface Props {
 const { locale } = Astro.props;
 const texts = useTexts(locale);
 const t = texts.events;
-const { upcoming, past, onlyOnMeetup } = await getAgenda();
-const hasUpcoming = upcoming.length + onlyOnMeetup.length > 0;
+const { upcoming, past, onlyOnMeetup, sessions } = await getAgenda();
+const upcomingCount = upcoming.length + onlyOnMeetup.length + sessions.length;
 ---
 
 <Base
@@ -32,7 +33,7 @@ const hasUpcoming = upcoming.length + onlyOnMeetup.length > 0;
 >
   <PageHeader title={t.title} intro={t.intro} seed="events">
     <nav aria-label={t.sections} class="mt-9 flex flex-wrap gap-3">
-      <a href="#proximos" class="button button-solid">{t.upcoming} ({upcoming.length + onlyOnMeetup.length})</a>
+      <a href="#proximos" class="button button-solid">{t.upcoming} ({upcomingCount})</a>
       <a href="#pasados" class="button button-line">{t.past} ({past.length})</a>
       {site.links.meetup && <a href={site.links.meetup} class="button button-line"><SocialIcon name="Meetup" class="size-6" />{t.seeGroup}</a>}
     </nav>
@@ -44,16 +45,27 @@ const hasUpcoming = upcoming.length + onlyOnMeetup.length > 0;
     {upcoming.map((event) => <NextEvent event={event} locale={locale} />)}
     <div class="frame">
       {
-        hasUpcoming ? (
+        onlyOnMeetup.length > 0 && (
           <ul class="pad grid gap-6 md:grid-cols-2">
             {groupSeries(onlyOnMeetup).map((sessions, index) => sessions.length > 1
               ? <SeriesCard sessions={sessions} locale={locale} />
               : sessions.map((event) => <MeetupCard event={event} locale={locale} index={index} />))}
           </ul>
-        ) : (
+        )
+      }
+      {
+        upcomingCount === 0 && (
           <p class="pad pb-10 text-soft">
             <a href={joinUrl(ROUTES.home[locale])} class="link">{t.none}</a>
           </p>
+        )
+      }
+      {
+        sessions.length > 0 && (
+          <div class="pad mt-6">
+            <h3 class="text-title mb-6"><a href={ROUTES.certification[locale]} class="link">Road to Certification</a></h3>
+            <RoadCalendar locale={locale} heading="h4" />
+          </div>
         )
       }
     </div>

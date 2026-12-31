@@ -49,6 +49,38 @@ export function mosaic({ seed, columns, rows, density, color }: MosaicOptions): 
   return tiles;
 }
 
+export interface LooseTile extends Tile {
+  /** Hacia dónde se desliza para esconderse detrás de un vecino. Sin él, se queda quieto. */
+  hide?: { x: number; y: number } | undefined;
+}
+
+const SIDES = [
+  { x: 1, y: 0 },
+  { x: 0, y: 1 },
+  { x: 0, y: -1 },
+  { x: -1, y: 0 },
+];
+
+/**
+ * Cuadros sueltos, más juntos hacia la derecha, para los encabezados. Los que se esconden van
+ * primero: así se dibujan debajo del vecino que los tapa.
+ */
+export function looseMosaic(options: Omit<MosaicOptions, 'density'>): LooseTile[] {
+  const random = seededRandom(`${options.seed}-suelto`);
+  const tiles = mosaic({ ...options, density: 1 });
+  const fixed = new Set(
+    tiles.filter(({ x }) => random() < 0.12 + (0.45 * x) / (options.columns - 1)),
+  );
+  const movers = tiles.flatMap((tile): LooseTile[] => {
+    if (fixed.has(tile) || random() > 0.6) return [];
+    const hide = SIDES.find((side) =>
+      [...fixed].some(({ x, y }) => x === tile.x + side.x && y === tile.y + side.y),
+    );
+    return hide ? [{ ...tile, hide }] : [];
+  });
+  return [...movers, ...fixed];
+}
+
 /** El mismo dibujo como SVG suelto, para las imágenes sociales. */
 export const mosaicSvg = (options: MosaicOptions): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${options.columns * 100} ${options.rows * 100}">${mosaic(

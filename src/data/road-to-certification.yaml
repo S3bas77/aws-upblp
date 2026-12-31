@@ -1,0 +1,39 @@
+# Calendario del Road to Certification. Se muestra en "Certificación" y en "Eventos".
+# Cada fecha enlaza sola a su evento de Meetup del mismo día, si el título del evento
+# contiene "Road to Certification". Al terminar, la sesión se marca en morado.
+
+# Hora de Bolivia para todas las sesiones.
+horario: 18:00-20:00
+
+# Si una sesión tiene otra hora, escríbela al lado: 2027-01-16 10:00-12:00
+sesiones:
+  - 2027-01-11
+  - 2027-01-13
+  - 2027-01-15
+  - 2027-01-16
+
+  - 2027-01-18
+  - 2027-01-20
+  - 2027-01-22
+  - 2027-01-23
+
+  - 2027-01-25
+  - 2027-01-27
+  - 2027-01-29
+  - 2027-01-30
+
+  - 2027-02-01
+  - 2027-02-03
+  - 2027-02-05
+  - 2027-02-06
+
+  - 2027-02-10
+  - 2027-02-12
+
+# Agasajo y último día para las pruebas. El lugar se escribe en "finalPlace", en src/i18n.
+diaFinal: 2027-02-13 10:00-12:00
+
+# Días sin sesión.
+carnaval:
+  - 2027-02-08
+  - 2027-02-09

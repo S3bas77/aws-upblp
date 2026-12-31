@@ -1,16 +1,16 @@
 ---
 import FactTiles from '../components/FactTiles.astro';
-import MeetupCard from '../components/MeetupCard.astro';
 import PageHeader from '../components/PageHeader.astro';
-import SeriesCard from '../components/SeriesCard.astro';
+import RoadCalendar from '../components/RoadCalendar.astro';
+import SignupForm from '../components/SignupForm.astro';
 import Steps from '../components/Steps.astro';
 import Weeks from '../components/Weeks.astro';
 import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { ROUTES } from '../i18n/routes.ts';
 import Base from '../layouts/Base.astro';
-import { getAgenda } from '../lib/events.ts';
 import { photosOf } from '../lib/photos.ts';
+import { road } from '../lib/road.ts';
 import { COMMUNITY_LINKS, certificationForm, joinUrl, site } from '../lib/site.ts';
 
 interface Props {
@@ -23,10 +23,9 @@ const t = texts.certification;
 const { examUrl, skillBuilderUrl } = site.certification;
 const [photo] = photosOf('road-to-certification');
 const join = joinUrl(ROUTES.home[locale]);
+const { formEndpoint } = site.certification;
 const form = certificationForm();
-const sessions = (await getAgenda()).onlyOnMeetup.filter(({ title }) =>
-  /road to certification/i.test(title),
-);
+const [start, end] = road.hours;
 // El paso 2 lleva a las redes del grupo; el 3, a la guía de verificación.
 const required = ['Instagram', 'WhatsApp', 'Meetup'];
 const voucherSteps = t.voucherSteps.map((step, index) => ({
@@ -62,47 +61,26 @@ const resources = [
     photo={photo && { src: photo, alt: t.photoAlt }}
   >
     <div class="mt-9 flex flex-wrap gap-3">
-      <a href={form ? '#inscripcion' : join} class="button button-solid">{t.register}</a>
+      <a href={formEndpoint || form ? '#inscripcion' : join} class="button button-solid">{t.register}</a>
       <a href={examUrl} class="button button-line">{t.about}</a>
+      <a href="#calendario" class="button button-line">{t.scheduleTitle}</a>
       <a href="#voucher" class="button button-line">{t.voucherLink}</a>
     </div>
   </PageHeader>
 
   <section class="frame" aria-label={t.detailsTitle}><FactTiles facts={t.facts} /></section>
 
-  {
-    sessions.length > 0 && (
-      <section class="frame pad pt-16">
-        <h2 class="text-title mb-8">{t.introTitle}</h2>
-        <ul class="grid gap-6 md:grid-cols-2">
-          {sessions.length > 1
-            ? <SeriesCard sessions={sessions} locale={locale} />
-            : sessions.map((event) => <MeetupCard event={event} locale={locale} />)}
-        </ul>
-      </section>
-    )
-  }
-
-  <section class="frame pad pad-y">
+  <section id="calendario" class="frame pad pad-y scroll-mt-16">
     <h2 class="text-title mb-10">{t.scheduleTitle}</h2>
     <Weeks labels={t.schedule.map((_, index) => fill(texts.home.certWeek, { number: index + 1 }))} />
-    <ol class="mt-10 grid gap-4 lg:grid-cols-5">
-      {
-        t.schedule.map(({ dates, text }) => (
-          <li class="reveal bg-dusk p-5">
-            <p class="font-mono font-bold text-green">{dates}</p>
-            <p class="mt-2 leading-snug">{text}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="mt-10"><RoadCalendar locale={locale} /></div>
     <h2 class="text-heading mt-14">{t.detailsTitle}</h2>
     <dl class="mt-4 grid gap-x-10 sm:grid-cols-2">
       {
         t.details.map(({ term, text }) => (
           <div class="border-t border-line py-4">
             <dt class="font-mono text-soft">{term}</dt>
-            <dd class="text-lg">{text}</dd>
+            <dd class="text-lg">{fill(text, { start, end })}</dd>
           </div>
         ))
       }
@@ -146,12 +124,14 @@ const resources = [
   </div>
 
   {
-    form && (
+    (formEndpoint || form) && (
       <section id="inscripcion" class="light bg-lilac">
         <div class="frame pad pad-y">
           <h2 class="text-title mb-8">{t.register}</h2>
+          {formEndpoint ? <SignupForm locale={locale} endpoint={formEndpoint} /> : <>
+          <a href={site.certification.formUrl} class="button button-ink mb-8">{t.openForm}</a>
           <iframe src={form} title={t.register} loading="lazy" class="h-[80rem] w-full bg-cream" />
-          <p class="mt-4"><a href={site.certification.formUrl} class="link">{t.openForm}</a></p>
+          </>}
         </div>
       </section>
     )

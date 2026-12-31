@@ -1,12 +1,18 @@
 ---
 title: Privacy policy
-description: This site does not collect personal data, use cookies or run analytics tools. See what happens with external links.
-updated: 2026-12-29
+description: This site does not use cookies or analytics tools. See what happens with your registration data and with external links.
+updated: 2026-12-31
 ---
 
-This site does not collect personal data. It has no forms of its own, sign-up, cookies or visitor analytics tools.
+This site does not use cookies or visitor analytics tools. It only receives personal data if you register for Road to Certification.
 
-The Road to Certification registration form, when open, belongs to Google Forms or Microsoft Forms. The group's team receives what you write there, and that service applies its own privacy policy.
+## Road to Certification registration
+
+The form asks for your name, email, degree, semester and, if you are from UPB, your code. It is stored in a Google spreadsheet or form managed by the organizing team, and Google applies its own [privacy policy](https://policies.google.com/privacy).
+
+The team uses this data only to run the program and contact you. To see, correct or delete it, write to [aws.upblpz@gmail.com](mailto:aws.upblpz@gmail.com).
+
+## Pop-up
 
 When you close the pop-up on the home page, your browser saves the date so it does not appear again right away. That stays on your device and never reaches us.
 

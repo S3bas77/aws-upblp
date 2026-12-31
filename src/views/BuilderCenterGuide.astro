@@ -9,7 +9,7 @@ import { formatPlainDate } from '../lib/format.ts';
 import { photosByName } from '../lib/photos.ts';
 import { site } from '../lib/site.ts';
 
-/** Las capturas son opcionales: src/assets/photos/guia-builder-center/<sección>-<paso>.png */
+/** Las capturas son opcionales: src/assets/photos/guia-builder-center/<sección>-<paso>.png, y con una "b" al final la segunda. */
 interface Props {
   locale: Locale;
 }
@@ -19,6 +19,11 @@ const texts = useTexts(locale);
 const t = texts.guide;
 const { verifyUrl, guide } = site.studentRewards;
 const images = photosByName('guia-builder-center');
+const capturesOf = (name: string, title: string) =>
+  [name, `${name}b`].flatMap((file) => {
+    const src = images.get(file);
+    return src ? [{ src, alt: fill(t.capture, { title }) }] : [];
+  });
 const sections = [
   { id: 'cuenta', ...t.account, link: { name: t.openBuilder, url: site.links.builderCenter } },
   { id: 'verificacion', ...t.verify, link: { name: t.openRewards, url: verifyUrl } },
@@ -46,6 +51,7 @@ const support = [
     <nav aria-label={t.index} class="mt-9 flex flex-wrap gap-3">
       {sections.map(({ id, title }, index) => <a href={`#${id}`} class:list={['button', index === 0 ? 'button-solid' : 'button-line']}>{index + 1}. {title}</a>)}
       <a href="#problemas" class="button button-line">{t.problemsTitle}</a>
+      <a href={ROUTES.builderCenter[locale]} class="button button-line">{t.seeRewards}</a>
     </nav>
   </PageHeader>
 
@@ -60,6 +66,7 @@ const support = [
           </li>
         ))}
       </ul>
+      <p class="mt-6">{t.captureNote}</p>
     </div>
   </section>
 
@@ -68,7 +75,7 @@ const support = [
       <div class="frame pad pad-y">
         <h2 class="text-title">{number + 1}. {title}</h2>
         <a href={link.url} class="button button-solid mt-6 mb-8">{link.name}</a>
-        <Steps steps={steps.map((step, index) => ({ ...step, image: images.get(`${id}-${index + 1}`) }))} />
+        <Steps steps={steps.map((step, index) => ({ ...step, images: capturesOf(`${id}-${index + 1}`, step.title) }))} />
       </div>
     </section>
   ))}

@@ -83,12 +83,17 @@ interface PageEvent {
  * El calendario iCal solo trae eventos futuros. La página pública de eventos pasados trae los
  * diez últimos con sus datos; los anteriores viven en eventos-pasados.json.
  */
-export function parsePastPage(html: string): PastMeetupEvent[] {
+export const parsePastPage = (html: string) => parseEventsPage(html, 'PAST');
+
+/** La página de próximos eventos trae hasta treinta; el calendario iCal, solo diez. */
+export const parseUpcomingPage = (html: string) => parseEventsPage(html, 'ACTIVE');
+
+function parseEventsPage(html: string, status: 'PAST' | 'ACTIVE'): PastMeetupEvent[] {
   const json = /<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s.exec(html)?.[1];
   const state = json && JSON.parse(json).props?.pageProps?.__APOLLO_STATE__;
-  if (!state) throw new Error('Meetup cambió su página de eventos pasados');
+  if (!state) throw new Error('Meetup cambió su página de eventos');
   return (Object.values(state) as PageEvent[])
-    .filter((item) => item.__typename === 'Event' && item.status === 'PAST')
+    .filter((item) => item.__typename === 'Event' && item.status === status)
     .map((event) => {
       const venue = event.venue && state[event.venue.__ref];
       return {

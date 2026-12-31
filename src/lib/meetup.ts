@@ -78,6 +78,8 @@ export const fetchCalendar = (groupUrl: string) => fetchText(new URL('events/ica
 export const fetchPastPage = (groupUrl: string) =>
   fetchText(new URL('events/?type=past', groupUrl));
 
+export const fetchUpcomingPage = (groupUrl: string) => fetchText(new URL('events/', groupUrl));
+
 async function fetchText(url: URL): Promise<string> {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),

@@ -2,14 +2,14 @@
 # exista, el sitio oculta ese enlace o dato en lugar de mostrar algo falso.
 
 # Dirección final: la que da Amplify o un dominio propio.
-url: https://s3bas77.github.io
+url: https://main.d1ksteggg1btgp.amplifyapp.com
 name: AWS Student Builder Group UPB La Paz
 shortName: AWS SBG UPB
 # Nombre exacto con el que AWS registró al grupo (se usa en la encuesta oficial de eventos).
 officialName: AWS Student Builder Group UPB La Paz
 foundedIn: "2026-05-27"
 timeZone: America/La_Paz
-email: sebasnocach@gmail.com
+email: aws.upblpz@gmail.com
 
 university:
   name: Universidad Privada Boliviana
@@ -57,8 +57,10 @@ popup:
 certification:
   examUrl: https://aws.amazon.com/certification/certified-ai-practitioner/
   skillBuilderUrl: https://skillbuilder.aws
-  # Formulario de inscripción. Al quitar el # aparece dentro de la página Certificación.
-  # formUrl: https://docs.google.com/forms/d/e/CODIGO/viewform
+  # Formulario propio, conectado a Google Sheets. Pasos en docs/formulario.md.
+  formEndpoint: https://script.google.com/macros/s/AKfycbxnrTEpB8APNKJhn5c0cmp8Obh3BHCXztxE1arD0cpKi2A_MkQEQbETUT9jtBNZCmejiQ/exec
+  # Formulario de Google, mientras no haya uno propio. Aparece dentro de la página Certificación.
+  formUrl: https://docs.google.com/forms/d/e/1FAIpQLScXrRDhZPG6hCufOkVecwknG7qSGUrcPcx-fPZGk-XuAfIlUg/viewform
 
 startGroup:
   deadline: 2027-01-24T23:59:00-08:00
@@ -75,5 +77,5 @@ studentRewards:
     faqUrl: https://builder.aws.com/faq
     supportUrl: https://builder.aws.com/support
     sheerIdUrl: https://support.sheerid.com/en-US/help-center/student
-    checkedOn: 2026-12-30
+    checkedOn: 2026-12-31
   checkedOn: 2026-12-11

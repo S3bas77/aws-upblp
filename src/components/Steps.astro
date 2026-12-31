@@ -8,17 +8,20 @@ export interface Step {
   title: string;
   text: string;
   links?: { name: string; url: string }[] | undefined;
-  image?: ImageMetadata | undefined;
+  images?: { src: ImageMetadata; alt: string }[] | undefined;
 }
 interface Props {
   steps: Step[];
 }
+/** Las capturas anchas necesitan más espacio para leerse; las altas ocuparían toda la pantalla. */
+const widthOf = ({ width, height }: ImageMetadata) =>
+  Math.min(width / height > 1.6 ? 44 : 28, Math.floor(width / 16));
 const isNetwork = (name: string): name is SocialNetwork => name in SOCIAL_ICONS;
 ---
 
 <ol class="border-b border-line">
   {
-    Astro.props.steps.map(({ title, text, links = [], image }, index) => (
+    Astro.props.steps.map(({ title, text, links = [], images = [] }, index) => (
       <li class="grid grid-cols-[3rem_1fr] border-t border-line py-5">
         <span class="text-heading font-mono" aria-hidden="true">{index + 1}</span>
         <div>
@@ -36,14 +39,19 @@ const isNetwork = (name: string): name is SocialNetwork => name in SOCIAL_ICONS;
               ))}
             </ul>
           )}
-          {image && (
-            <Image
-              src={image}
-              alt={title}
-              widths={[360, 720, 1100].filter((width) => width <= image.width)}
-              sizes="(min-width: 64rem) 44rem, 90vw"
-              class="mt-5 h-auto w-full max-w-[44rem] border-2 border-line"
-            />
+          {images.length > 0 && (
+            <div class="mt-5 flex flex-wrap items-start gap-4">
+              {images.map(({ src, alt }) => (
+                <Image
+                  src={src}
+                  alt={alt}
+                  widths={[...[360, 720].filter((width) => width < src.width), src.width]}
+                  sizes={`(min-width: 64rem) ${widthOf(src)}rem, 80vw`}
+                  class="h-auto w-full border-2 border-line"
+                  style={`max-width:${widthOf(src)}rem`}
+                />
+              ))}
+            </div>
           )}
         </div>
       </li>
